@@ -1,3 +1,8 @@
+Question: 
+In Medea, betrayal drives both destruction and justice. Discuss
+
+
+Essay:
 In the play "Medea", Greek writer Euripides the audience of his time to reflect on how betrayal drives both destruction and Justice. Medea is a play written in 431BC in Ancient greek times and follows the story of Jason and the argonauts. Medea who is married to her husband Jason, They had to flee her home to corinth after. betraying her Father and Killing her brother. When Medea no longer holds any value to Jason, he betrays her and marry's Glauche the princess of Corinth and daughter of King Creon. This betrayal sends Medea to seek revenye as it drives her to get her Justice, which she believes is deserved. no matter what it takes.
 
 Euripides positions the audience to side with Medea following Jasons betrayal even in an era where men were in charge and womens expectations were to submit. Euripides does this in the prologue by using the nurse to describe Medeas grief "...like a cloud ready to ignite into a great flame", which uses writing techniques as such as similes and foreshadowing to build imagery of a growing cloud which represents her grief and the destruction that will come once it ignites into a great flame. Euripides does this to share the emotions of grief and how emotion can be so damaging to someone especially after the betrayal of her husband who she loves so dearly. Euripides uses the chorus to speak directly to the audience in order to influence the way they see and understand the play. He uses the chorus to describe how "revenge is a bottomless well", he uses this metaphor to describe it as limitless or infinite. Whatever goes in may never come out and that is why it is so destructive.
