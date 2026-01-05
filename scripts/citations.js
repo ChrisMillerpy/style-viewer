@@ -23,6 +23,9 @@
         document.getElementById('example2-btn').addEventListener('click', () => {
             switchExample('example2');
         });
+        document.getElementById('example3-btn').addEventListener('click', () => {
+            switchExample('example3');
+        });
         
         // Style toggles
         document.getElementById('styleA-btn').addEventListener('click', () => {
@@ -189,8 +192,6 @@
                 processedText = processedText.replace(regex, 
                     `<span class="essay-highlight" data-highlight="${highlight.id}" data-type="${highlight.type}" ${commentAttr}>$1</span>`
                 );
-            } else {
-                console.warn(`Highlight text not found: "${highlight.text}"`);
             }
         });
         
@@ -229,8 +230,8 @@
     
     // Process <cite> tags into citation circles
     function processCiteTags(content) {
-        // Check if content has any <cite> tags - if not, return as-is without wrapping in divs
-        if (!/<cite/.test(content)) {
+        // Check if content has any <cite> tags or color spans - if not, return as-is without wrapping in divs
+        if (!/<cite/.test(content) && !/<span class="text-/.test(content)) {
             return content;
         }
         
@@ -244,6 +245,10 @@
             const hasGreen = /<cite data-cite="\d+" data-type="green">/.test(line);
             const hasAmber = /<cite data-cite="\d+" data-type="amber">/.test(line);
             
+            // Detect if line has colored span without citation
+            const hasGreenSpan = /<span class="text-green">/.test(line);
+            const hasAmberSpan = /<span class="text-amber">/.test(line);
+            
             // Replace cite tags with citation circles
             let processedLine = line.replace(/<cite data-cite="(\d+)" data-type="(green|amber)">(.*?)<\/cite>/g, 
                 (match, citeId, type, text) => {
@@ -252,11 +257,11 @@
                 }
             );
             
-            // Wrap line with appropriate color class only for Style B (when content starts with " - " before trimming)
+            // Wrap line with appropriate color class only for Style B (when content starts with " - ")
             if (line.startsWith(' - ')) {
-                if (hasGreen) {
+                if (hasGreen || hasGreenSpan) {
                     return `<div class="feedback-point feedback-positive">${processedLine}</div>`;
-                } else if (hasAmber) {
+                } else if (hasAmber || hasAmberSpan) {
                     return `<div class="feedback-point feedback-constructive">${processedLine}</div>`;
                 }
             }
@@ -340,6 +345,12 @@
                     const parser = new DOMParser();
                     const decodedString = parser.parseFromString(comment, 'text/html').documentElement.textContent;
                     bubble.textContent = decodedString;
+                    
+                    // Add wider class for long text to prevent tall skinny bubbles
+                    if (decodedString.length > 60) {
+                        bubble.classList.add('bubble-long-text');
+                    }
+                    
                     highlight.appendChild(bubble);
                     
                     // Position bubble to avoid collisions
@@ -414,6 +425,10 @@
         const bubbleRect = bubble.getBoundingClientRect();
         let totalCollisionArea = 0;
         
+        // Get essay column boundaries
+        const essayColumn = document.querySelector('.essay-column');
+        const essayRect = essayColumn ? essayColumn.getBoundingClientRect() : null;
+        
         // Check collision with other bubbles
         document.querySelectorAll('.highlight-bubble').forEach(otherBubble => {
             if (otherBubble !== bubble) {
@@ -432,7 +447,20 @@
             }
         });
         
-        // Penalize if bubble goes off-screen
+        // Penalize if bubble goes outside essay column boundaries
+        if (essayRect) {
+            if (bubbleRect.left < essayRect.left) {
+                totalCollisionArea += Math.abs(bubbleRect.left - essayRect.left) * bubbleRect.height * 2;
+            }
+            if (bubbleRect.right > essayRect.right) {
+                totalCollisionArea += (bubbleRect.right - essayRect.right) * bubbleRect.height * 2;
+            }
+            if (bubbleRect.top < essayRect.top) {
+                totalCollisionArea += Math.abs(bubbleRect.top - essayRect.top) * bubbleRect.width * 2;
+            }
+        }
+        
+        // Also check viewport boundaries (backup)
         const viewportWidth = window.innerWidth;
         if (bubbleRect.left < 0) {
             totalCollisionArea += Math.abs(bubbleRect.left) * bubbleRect.height;
