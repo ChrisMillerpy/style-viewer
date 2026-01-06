@@ -415,6 +415,376 @@ Ultimately Mandel explores the concepts of art and go and merry while attributin
                 ]
             }
         }
+    },
+    
+    example67: {
+        question: "How does Euripides use Medea's suffering to challenge the expectations placed on women in ancient Greek society?",
+        text: `Euripides' "Medea" is a play written during ancient Greek times in approximately 600 BC. The play aimed to entertain and satisfy the qualities that were demanded by the Athenian audience. During this time period, societal expectations included inequalities that were favourable to males, such as the the event of a man having multiple wives being considered normal, and that women are expected to allow these acts to happen out of respect for their husbands. Euripides uses Medea both a play and a tragedy that tells the story of a spurred woman who is wronged by her husband, to criticize and challenge the expectations placed on women in ancient Greek society. It is through themes of revenge, Justice and Gender aims to highlight that Euripides aims to highlight the unjust limitations of female roles during this era.
+
+Euripides utilises the concept of revenge to criticize the predispositions of women in ancient Greek society by presenting Medea as being equally capable of performing savage, ruthless and so-called 'male' activities. During the time period of Medea' being written, it was common for male conflicts and disputes to be settled with violent acts, such as murder. Furthermore, Conflicts between females were expected to be handled by males, such as fathers or partners, because women were Pecieved as being physically incapable resolving issues with violence. However, Medea, whilst Seeking revenge on her husband States that a "wronged woman" is capable of becoming "the most savage creatuve." Implying that She is capable of performing heinous crimes, that are have been revealed later in the text to consist of killing her children in order by bringing suffering upon Jason. Euripides aims to Provoke reflection upon the audience, and to make them reconsider the true strength of the female sex. It is through Medea's unwaivering determination to strike back at Jason that Euripides endorses the idea of indifferent Physical strength between man and between and simultaneously opposes the unjust norms placed on women.
+
+Justice refers to the event of achieving an outcome that is morally right. Euripides uses the theme of injustice to provide clarity and an alternative viewpoint on the expectations placed on women for the predominantly male audience. In the text, the Chorus aims to resemble the thoughts and opinions of the audience. In response to Jason trying to justify his disloyalty towards Medea, the chorus responds to Jason, rebuking that he has "acted wrongly" and is "mistreating" his wife. This implication of the Chorus attempts to persuade the audience to consider a parallel situation where a female mistreats her husband, with the intent of questioning the audience on what truly makes one situation acceptable but not the other? Euripides aims to separate the audience's expectations on women from Medea's situation, and to provide a clear lack of contrast between two situations, endorses that both events should be equally unacceptable without the unjust restrictions of the role of women in society.
+
+Additionally, Euripides utilises the theme of gender to highlight the importance for women despite their expected roles. After discovering Jason's affair, Medea states that women are the "most miserable creatures" due to their lack of a freedom during the Ancient Greek period. Euripides uses Medea's grief in order to spark emotions of empathy and understanding across the audience, and to highlight the negative effects that are a result of the expectations of women in society.
+
+Ultimately, Euripides uses his play 'Medea' to shine a light on the unequal expectations between genders in ancient Greek society, particularly through the use of revenge, justice and gender, but predominantly through Medea's suffering. Euripides fights for a call to action and a reconsidering of the role of women in society, as he believes they are limited by these implications.`,
+        
+        styleA: {
+            feedback: [
+                {
+                    title: "What's working",
+                    content: `You've <cite data-cite="1" data-type="green">understood the question</cite>, and you're <cite data-cite="2" data-type="green">showing good knowledge of the text</cite>. Great job on <cite data-cite="3" data-type="green">sticking to the "how" command term by showing "how" Euripides uses themes to achieve his goal</cite>, and <cite data-cite="4" data-type="green">working in authorial intent with context!</cite>`
+                },
+                {
+                    title: "Include techniques, not just themes",
+                    subtitle: "To improve",
+                    content: `Themes are good for answering a "how" question, but we need technique analysis as well. <cite data-cite="5" data-type="amber">You've built your 3 body paragraphs each around a theme, when at least one of these should be around technique.</cite> Brush up on the kinds of techniques playwrights can use (e.g. story structure, form, characterisation, stage directions, literary devices) and take notes on what the author has used to build your confidence in lead up to the exam.`
+                },
+                {
+                    title: "Use more evidence",
+                    subtitle: null,
+                    content: `Aim for two pieces of evidence per paragraph. <cite data-cite="6" data-type="amber">You're currently using one main piece of evidence per paragraph</cite>, which is great so far, but the next step is to aim for two unique pieces of evidence per paragraph. Try to pull the two pieces from different characters and explain how they both prove the same point.`
+                },
+                {
+                    title: null,
+                    subtitle: null,
+                    content: `Also, <cite data-cite="7" data-type="amber">your 3rd paragraph is quite underdeveloped</cite> - did you run out of time, or were you not sure what to say?`
+                }
+            ],
+            highlights: {
+                1: [
+                    { text: 'How does Euripides use Medea\'s suffering to challenge the expectations placed on women', type: 'green', comment: null },
+                    { text: 'It is through themes of revenge, Justice and Gender', type: 'green', comment: null }
+                ],
+                2: [
+                    { text: 'During this time period, societal expectations included inequalities that were favourable to males', type: 'green', comment: null },
+                    { text: 'In response to Jason trying to justify his disloyalty towards Medea, the chorus responds to Jason, rebuking that he has "acted wrongly" and is "mistreating" his wife.', type: 'green', comment: null }
+                ],
+                3: [
+                    { text: 'Euripides utilises the concept of revenge to criticize the predispositions of women', type: 'green', comment: '"How" - using revenge' },
+                    { text: 'Euripides uses the theme of injustice to provide clarity', type: 'green', comment: '"How" - using injustice' },
+                    { text: 'Euripides utilises the theme of gender to highlight the importance for women', type: 'green', comment: '"How" - using gender' }
+                ],
+                4: [
+                    { text: 'Euripides aims to Provoke reflection upon the audience', type: 'green', comment: null },
+                    { text: 'Euripides uses Medea\'s grief in order to spark emotions of empathy', type: 'green', comment: null }
+                ],
+                5: [
+                    { text: 'Euripides utilises the concept of revenge to criticize the predispositions of women in ancient Greek society by presenting Medea as being equally capable of performing savage, ruthless and so-called \'male\' activities.', type: 'amber', comment: 'Paragraph 1: theme-based' },
+                    { text: 'Justice refers to the event of achieving an outcome that is morally right. Euripides uses the theme of injustice to provide clarity and an alternative viewpoint on the expectations placed on women for the predominantly male audience.', type: 'amber', comment: 'Paragraph 2: theme-based' },
+                    { text: 'Additionally, Euripides utilises the theme of gender to highlight the importance for women despite their expected roles.', type: 'amber', comment: 'Paragraph 3: theme-based' }
+                ],
+                6: [
+                    { text: 'Medea, whilst Seeking revenge on her husband States that a "wronged woman" is capable of becoming "the most savage creatuve."', type: 'amber', comment: 'Two quotes, but they make the same point = one piece of evidence. Try using quotes that make different points.' },
+                    { text: 'In response to Jason trying to justify his disloyalty towards Medea, the chorus responds to Jason, rebuking that he has "acted wrongly" and is "mistreating" his wife.', type: 'amber', comment: 'Two quotes making the same point again = one piece of evidence' }
+                ],
+                7: [
+                    { text: 'Additionally, Euripides utilises the theme of gender to highlight the importance for women despite their expected roles. After discovering Jason\'s affair, Medea states that women are the "most miserable creatures" due to their lack of a freedom during the Ancient Greek period. Euripides uses Medea\'s grief in order to spark emotions of empathy and understanding across the audience, and to highlight the negative effects that are a result of the expectations of women in society.', type: 'amber', comment: 'Short paragraph - needs development' }
+                ]
+            }
+        },
+        
+        styleB: {
+            feedback: [
+                {
+                    title: "Coherent response to the topic",
+                    content: ` - <cite data-cite="1" data-type="amber">"How" questions need both themes AND techniques - you're only using themes</cite>
+ - <cite data-cite="2" data-type="amber">Aim for two pieces of evidence per paragraph from different sources</cite>`
+                },
+                {
+                    title: "Understanding of the text",
+                    content: ` - <cite data-cite="3" data-type="green">Good understanding of the question and command term</cite>
+ - <cite data-cite="4" data-type="green">Strong knowledge of text and context</cite>`
+                },
+                {
+                    title: "Evidence from the text",
+                    content: ` - <cite data-cite="5" data-type="green">Good use of quotes to support points</cite>
+ - <cite data-cite="6" data-type="green">Excellent framing through authorial intent</cite>`
+                },
+                {
+                    title: "Fluent expression",
+                    content: ` - <cite data-cite="7" data-type="amber">Third paragraph needs more development</cite>
+ - <cite data-cite="8" data-type="amber">Remember to stick to TEEL - first sentence should always be the topic sentence</cite>`
+                },
+                {
+                    title: "Overall",
+                    content: ` - Strong thematic understanding, but include technique analysis and aim for two distinct pieces of evidence per paragraph (aim for quotes about/by different characters). Otherwise, flesh out that 3rd paragraph and this could go up a grade.`
+                }
+            ],
+            highlights: {
+                1: [
+                    { text: 'Euripides utilises the concept of revenge', type: 'amber', comment: 'Theme' },
+                    { text: 'Euripides uses the theme of injustice', type: 'amber', comment: 'Theme' },
+                    { text: 'Euripides utilises the theme of gender', type: 'amber', comment: 'Theme' }
+                ],
+                2: [
+                    { text: 'Medea, whilst Seeking revenge on her husband States that a "wronged woman" is capable of becoming "the most savage creatuve."', type: 'amber', comment: 'Two quotes, same point = one piece of evidence' },
+                    { text: 'In response to Jason trying to justify his disloyalty towards Medea, the chorus responds to Jason, rebuking that he has "acted wrongly" and is "mistreating" his wife.', type: 'amber', comment: 'Two quotes, same point = one piece of evidence' }
+                ],
+                3: [
+                    { text: 'Euripides utilises the concept of revenge to criticize the predispositions of women', type: 'green', comment: '"How" - using revenge' },
+                    { text: 'Euripides uses the theme of injustice to provide clarity', type: 'green', comment: '"How" - using injustice' },
+                    { text: 'Euripides utilises the theme of gender to highlight the importance for women', type: 'green', comment: '"How" - using gender' }
+                ],
+                4: [
+                    { text: 'During this time period, societal expectations included inequalities that were favourable to males', type: 'green', comment: null },
+                    { text: 'women were Pecieved as being physically incapable', type: 'green', comment: null }
+                ],
+                5: [
+                    { text: '"wronged woman"', type: 'green', comment: null },
+                    { text: '"the most savage creatuve."', type: 'green', comment: null },
+                    { text: '"acted wrongly"', type: 'green', comment: null },
+                    { text: '"mistreating"', type: 'green', comment: null },
+                    { text: '"most miserable creatures"', type: 'green', comment: null }
+                ],
+                6: [
+                    { text: 'Euripides aims to Provoke reflection upon the audience', type: 'green', comment: null },
+                    { text: 'Euripides uses Medea\'s grief in order to spark emotions of empathy', type: 'green', comment: null }
+                ],
+                7: [
+                    { text: 'Additionally, Euripides utilises the theme of gender to highlight the importance for women despite their expected roles. After discovering Jason\'s affair, Medea states that women are the "most miserable creatures" due to their lack of a freedom during the Ancient Greek period.', type: 'amber', comment: 'Short - needs more development' }
+                ],
+                8: [
+                    { text: 'Justice refers to the event of achieving an outcome that is morally right.', type: 'amber', comment: 'This says your paragraph is about justice, which is good, but it\'s a definition, rather than stating your stance.' }
+                ]
+            }
+        }
+    },
+    
+    example06: {
+        question: "'Not if you see things calmly, rationally, as I do.' In Oedipus the King, attempts to see things calmly and rationally are unsuccessful. Do you agree?",
+        text: `Sophocles Oedipus the King explores the great control and support and attributes a leader requires to have control of it's people. As so Sophocles expands upon seeing having the ability to act calmly and rationally are the great characteristics of a leader. Revealing to the Athenian audience that when a leader is posed with aggressive nature they find themselve unbalanced. Sophocles explores Oedipus' downfall as his inability to act calmly and with reason led to his and Thebes tragedy.
+
+Sophocles reveals to the that when leadership is consumed by excessive pride and control leaders fail to see the actions they need to take. Oedipus' downfall highlights his lack of rationality as he fails to see things calmly. Intially he is seen as a good leader, stating to his people "I'm ready to help, I'll do anything," expressing to the people of Thebes that he will solve this raging plague. But due to Oedipus' inability to see the truth he is constantly stuck obsessed with the great power and control. in the attempt to protect the city of Thebes he puts himself first, instead of acting rationally when he is warned by Creon "don't harvest it, don't nurse it in your soil, root it out!" He intially goes back to the murder of Laius. Instead of reasuring his people he assures Thebes that this needs to be solved "as the same violent hand may murder me," Highlighting his own seffish desires and authority is much more important than the people praying at his feet for help. Demonstrating Oedipus' lack of care for his people as he is too consumed with his reputation that he needs to continue, to be the highest of leaders. But when Oedipus dismisses all warnings he starts to reveal his own selfish desires.
+
+Sophocles expands upon that when leaders act to calmly they are unable to make correct decisions. Oedipus highlights that his willingness to seek the truth is the only thing that is important, dismissing all warnings from Tiresias that "The pain knowing the truth is "painful for you and me," highlighting that Oedipus' willingness to solve the murder is not acting calmly, it is putting more ~~pressure~~ onto his equilibrium and is bound to break his stability at any moment. Due to Oedipus' determination to see the truth he revels in bringing everything to light, stating "I must bring what is dark to light" revealing that his selfish desires are not calm or rational. When Oedipus is challenged for his leadership, he acts aggressively. Due to Oedipus' persisience blindness to the truth his willingness to solve the murder of Laius creates tensions between leaders. Tiresias acts rationally stating to Oedipus "you bear your burdens, I'll burden mine," that if Oedipus doesn't dismiss the investigation he will steer Thebes into the raging storm of death. Oedipus dismisses all warning and thinks that this is an attempt to steal his power, putting aside all cwe for his people to uncover the murder, enflicting all of his determination to solve the case because he had been previously been successful. Sophocles states that when leaders dismiss all warnings it leads to the destruction of Thebes.
+
+Sophocles persues that self-desires demonstrate the inability to act calmly leads to destruction and death. Despite "Thebes dying" Oedipus constantly continues to put his own self-desires first, putting aside the people of Thebes. Evoking vivid imagery of their heads drowning on the surface, of being hit by "red waves of death" creating an illusion of laching leadership battling in the eye of the storm, whilst Oedipus continues to seek the truth "I must know the truth, I must see it all," highlighting his poor leadership and selfish desires. Leading to him being warned by Jocasta "It's all chance, chance rules our lives," expressing ~~her~~ begging Oedipus to stop the search at once as the pain will be unbearable. In all warning and signs of death Oedipus continues to show his lack of reasoning and "stands revealed at last." This willingness to seek the truth has led him to be revealed to the light and all the pain that comes with it. As the Chorus reinforces "the pain we inflict upon ourselves, but most of all," that Oedipus' actions ~~both~~ where due to a lack of reasoning, this inability to care for his people led to becoming an unsucessful hero, restoring Sophocles message that a wise leader requires to be calm and act rationally to be sucessful.
+
+Sophocles explores Oedipus' downfall to reveal that when leaders fail to make the right decisions they cause destruction. By reinforcing that selfish desires effect leadership as leaders fail to see the problems that occur in the city, Revealing Thebes required a leader that was able to be calm and care for its people, not one that lacks the ability to be caring, as it results in destruction.`,
+        
+        styleA: {
+            feedback: [
+                {
+                    title: "What's working",
+                    content: `You're <cite data-cite="1" data-type="green">weaving in the theme of leadership</cite>, which is great flavour to add on top of what the question is asking. You're also <cite data-cite="2" data-type="green">using multiple pieces of evidence in every paragraph</cite>, and <cite data-cite="3" data-type="green">showing interactions between characters</cite>, which shows you really understand the text.`
+                },
+                {
+                    title: "Focus on keywords",
+                    subtitle: "To improve",
+                    content: `<cite data-cite="4" data-type="amber">The question's keywords of "calmly and rationally" need tight alignment. Your focus on leadership is a great angle to take, however "calmly and rationally" should be the main focus (leadership should be extra flavour, not the central focus), and you sometimes confuse "seeing calmly and rationally" for "seeing truth."</cite> When planning, highlight the key words and make sure you keep a tight focus on them.`
+                },
+                {
+                    title: "Provide a counterargument",
+                    subtitle: null,
+                    content: `<cite data-cite="5" data-type="amber">The question's command term is "Do you agree?" which requires you to present arguments for and against, in this case showing both successful and unsuccessful attempts. All of your paragraphs argue the unsuccessful side</cite>, when you could be working in successful attempts, especially from other characters (always good to analyse many characters). Whenever you see a command term like this, try planning out your paragraphs in a "Yes, No, Maybe" structure, for example:
+BP1 (yes): Oedipus is unsuccessful
+BP2 (no): Creon is successful
+BP3 (maybe): Jocasta has mixed success
+Conclusion: State your stance`
+                }
+            ],
+            highlights: {
+                1: [
+                    { text: 'a leader requires to have control', type: 'green', comment: null },
+                    { text: 'the great characteristics of a leader', type: 'green', comment: null },
+                    { text: 'leadership is consumed by excessive pride', type: 'green', comment: null },
+                    { text: 'a good leader', type: 'green', comment: null },
+                    { text: 'the highest of leaders', type: 'green', comment: null },
+                    { text: 'When Oedipus is challenged for his leadership, he acts aggressively', type: 'green', comment: null },
+                    { text: 'laching leadership battling in the eye of the storm', type: 'green', comment: null },
+                    { text: 'his poor leadership', type: 'green', comment: null }
+                ],
+                2: [
+                    { text: '"I\'m ready to help, I\'ll do anything,"', type: 'green', comment: null },
+                    { text: '"don\'t harvest it, don\'t nurse it in your soil, root it out!"', type: 'green', comment: null },
+                    { text: '"as the same violent hand may murder me,"', type: 'green', comment: null },
+                    { text: '"The pain knowing the truth is "painful for you and me,"', type: 'green', comment: null },
+                    { text: '"I must bring what is dark to light"', type: 'green', comment: null },
+                    { text: '"you bear your burdens, I\'ll burden mine,"', type: 'green', comment: null },
+                    { text: '"Thebes dying"', type: 'green', comment: null },
+                    { text: '"red waves of death"', type: 'green', comment: null },
+                    { text: '"I must know the truth, I must see it all,"', type: 'green', comment: null },
+                    { text: '"It\'s all chance, chance rules our lives,"', type: 'green', comment: null },
+                    { text: '"stands revealed at last."', type: 'green', comment: null },
+                    { text: '"the pain we inflict upon ourselves, but most of all,"', type: 'green', comment: null }
+                ],
+                3: [
+                    { text: 'In response to Jason trying to justify his disloyalty towards Medea, the chorus responds to Jason', type: 'green', comment: 'Character interaction' },
+                    { text: 'dismissing all warnings from Tiresias', type: 'green', comment: 'Character interaction' },
+                    { text: 'Tiresias acts rationally stating to Oedipus', type: 'green', comment: 'Character interaction' }
+                ],
+                4: [
+                    { text: 'seek the truth', type: 'amber', comment: 'Not "calmly and rationally"' },
+                    { text: 'see the truth', type: 'amber', comment: 'Confused with keywords' },
+                    { text: 'bringing everything to light', type: 'amber', comment: 'Truth focus, not calm/rational' }
+                ],
+                5: [
+                    { text: 'Sophocles reveals to the that when leadership is consumed by excessive pride and control leaders fail to see the actions they need to take. Oedipus\' downfall highlights his lack of rationality as he fails to see things calmly.', type: 'amber', comment: 'Paragraph 1: unsuccessful' },
+                    { text: 'Sophocles expands upon that when leaders act to calmly they are unable to make correct decisions.', type: 'amber', comment: 'Paragraph 2: unsuccessful' },
+                    { text: 'Sophocles persues that self-desires demonstrate the inability to act calmly leads to destruction and death.', type: 'amber', comment: 'Paragraph 3: unsuccessful' }
+                ],
+                6: [
+                    { text: 'Medea, whilst Seeking revenge on her husband States that a "wronged woman" is capable of becoming "the most savage creatuve."', type: 'amber', comment: 'Two quotes, but they make the same point = one piece of evidence. Try using quotes that make different points.' },
+                    { text: 'In response to Jason trying to justify his disloyalty towards Medea, the chorus responds to Jason, rebuking that he has "acted wrongly" and is "mistreating" his wife.', type: 'amber', comment: 'Two quotes making the same point again = one piece of evidence' }
+                ],
+                7: [
+                    { text: 'Additionally, Euripides utilises the theme of gender to highlight the importance for women despite their expected roles. After discovering Jason\'s affair, Medea states that women are the "most miserable creatures" due to their lack of a freedom during the Ancient Greek period. Euripides uses Medea\'s grief in order to spark emotions of empathy and understanding across the audience, and to highlight the negative effects that are a result of the expectations of women in society.', type: 'amber', comment: 'Short - needs more development' }
+                ]
+            }
+        },
+        
+        styleB: {
+            feedback: [
+                {
+                    title: "Coherent response to the topic",
+                    content: ` - <cite data-cite="2" data-type="amber">Focus tightly on "calmly and rationally" keywords - avoid confusing with "truth"</cite>
+ - <cite data-cite="1" data-type="amber">"Do you agree?" requires arguments for AND against - present both successful and unsuccessful attempts</cite>`
+                },
+                {
+                    title: "Understanding of the text",
+                    content: ` - <cite data-cite="3" data-type="green">Strong use of leadership as extra thematic flavour</cite>, just be careful it doesn't distract from your focus on the question's keywords.
+ - <cite data-cite="4" data-type="green">Good understanding shown through character interactions</cite>`
+                },
+                {
+                    title: "Evidence from the text",
+                    content: ` - <cite data-cite="5" data-type="green">Great evidence weaving - multiple relevant quotes per paragraph</cite>`
+                },
+                {
+                    title: "Fluent expression",
+                    content: ` - <span class="text-green">Generally good expression throughout</span>`
+                },
+                {
+                    title: "Overall",
+                    content: ` - Good evidence and thematic focus, but stick to question keywords and include counterarguments for "Do you agree?" questions.`
+                }
+            ],
+            highlights: {
+                1: [
+                    { text: 'Oedipus\' downfall highlights his lack of rationality', type: 'amber', comment: 'Unsuccessful' },
+                    { text: 'Oedipus highlights that his willingness to seek the truth', type: 'amber', comment: 'Unsuccessful' },
+                    { text: 'self-desires demonstrate the inability to act calmly', type: 'amber', comment: 'Unsuccessful' }
+                ],
+                2: [
+                    { text: 'seek the truth', type: 'amber', comment: 'Not "calmly and rationally"' },
+                    { text: 'see the truth', type: 'amber', comment: null },
+                    { text: 'bringing everything to light', type: 'amber', comment: null },
+                    { text: 'willingness to seek the truth', type: 'amber', comment: null }
+                ],
+                3: [
+                    { text: 'leadership is consumed by excessive pride', type: 'green', comment: null },
+                    { text: 'a good leader', type: 'green', comment: null },
+                    { text: 'the highest of leaders', type: 'green', comment: null },
+                    { text: 'challenged for his leadership', type: 'green', comment: null },
+                    { text: 'his poor leadership', type: 'green', comment: null }
+                ],
+                4: [
+                    { text: 'In response to Jason trying to justify his disloyalty towards Medea, the chorus responds to Jason', type: 'green', comment: null },
+                    { text: 'dismissing all warnings from Tiresias', type: 'green', comment: null },
+                    { text: 'Tiresias acts rationally stating to Oedipus', type: 'green', comment: null }
+                ],
+                5: [
+                    { text: '"I\'m ready to help, I\'ll do anything,"', type: 'green', comment: null },
+                    { text: '"don\'t harvest it, don\'t nurse it in your soil, root it out!"', type: 'green', comment: null },
+                    { text: '"as the same violent hand may murder me,"', type: 'green', comment: null },
+                    { text: '"The pain knowing the truth is "painful for you and me,"', type: 'green', comment: null },
+                    { text: '"I must bring what is dark to light"', type: 'green', comment: null },
+                    { text: '"you bear your burdens, I\'ll burden mine,"', type: 'green', comment: null },
+                    { text: '"Thebes dying"', type: 'green', comment: null },
+                    { text: '"red waves of death"', type: 'green', comment: null },
+                    { text: '"I must know the truth, I must see it all,"', type: 'green', comment: null },
+                    { text: '"It\'s all chance, chance rules our lives,"', type: 'green', comment: null },
+                    { text: '"stands revealed at last."', type: 'green', comment: null },
+                    { text: '"the pain we inflict upon ourselves, but most of all,"', type: 'green', comment: null }
+                ]
+            }
+        }
+    },
+    
+    example66: {
+        question: '"Oh Oedipus, king of the land, our greatest power!" How does Sophocles explore the limits of power in Oedipus the King?',
+        text: `Written by Sophocles in Ancient Athenian times, first performed in 429BC, Oedipus The King explores the limits of power one can have. Sophocles explores the limits of power, showcasing that the true power comes from the Gods. Exceeding your limits of power leads to hubris. Not knowing who yeilds the true power leads to ones fate. Ones fate shows they have no power.
+
+Sophocles demonstrates through the use of the chorus, how boosting ones confidence usually fulfils ones ego leading to hubris. "Oh Oedipus, king of the Land, our greatest power!" As a king during ancient athenian times, Oedipus showed how the king had power over his people, but the Omnipower of the Gods was still at the highest regard. This was shown as irrelevant to Oedipus as he believed that he himself had power like the Gods due to his hubris.`,
+        
+        styleA: {
+            feedback: [
+                {
+                    title: "What's working",
+                    content: `You've made a start - <cite data-cite="1" data-type="green">identifying important ideas about power, hubris, and fate</cite>, so you're clearly thinking about the question.`
+                },
+                {
+                    title: "Try fitting in a new quote",
+                    subtitle: "To improve",
+                    content: `<cite data-cite="2" data-type="amber">You've used the quote from the question, but you need to show you've read the play by knowing who said it, or bringing in something of your own.</cite> If you're pressed for time, including some relevant quotes can be a good way to show your understanding and boost your mark. Try building up a bank of quotes from the text which you can use for different purposes in the exam.`
+                },
+                {
+                    title: null,
+                    subtitle: null,
+                    content: `But just <cite data-cite="3" data-type="amber">writing more (even another paragraph)</cite> could boost you a mark. Did you run out of time?`
+                }
+            ],
+            highlights: {
+                1: [
+                    { text: 'power', type: 'green', comment: null },
+                    { text: 'hubris', type: 'green', comment: null },
+                    { text: 'fate', type: 'green', comment: null }
+                ],
+                2: [
+                    { text: '"Oh Oedipus, king of the Land, our greatest power!"', type: 'amber', comment: 'Quote from question - who said this?' }
+                ],
+                3: [
+                    { text: 'Sophocles demonstrates through the use of the chorus, how boosting ones confidence usually fulfils ones ego leading to hubris. "Oh Oedipus, king of the Land, our greatest power!" As a king during ancient athenian times, Oedipus showed how the king had power over his people, but the Omnipower of the Gods was still at the highest regard. This was shown as irrelevant to Oedipus as he believed that he himself had power like the Gods due to his hubris.', type: 'amber', comment: 'Very short - needs more development' }
+                ]
+            }
+        },
+        
+        styleB: {
+            feedback: [
+                {
+                    title: "Coherent response to the topic",
+                    content: ` - <cite data-cite="1" data-type="green">Good identification of key concepts</cite>
+ - <span class="text-amber">Need to write much more - this is very short</span>`
+                },
+                {
+                    title: "Understanding of the text",
+                    content: ` - <cite data-cite="2" data-type="amber">Show you understand who said this quote and how it contributes to answering the question - don't just drop it in</cite>`
+                },
+                {
+                    title: "Evidence from the text",
+                    content: ` - <cite data-cite="3" data-type="amber">Good to mention the chorus, but without evidence or elaboration this doesn't earn points</cite>`
+                },
+                {
+                    title: "Fluent expression",
+                    content: ` - <cite data-cite="4" data-type="amber">Work on better cause → effect logic in your sentences</cite>`
+                },
+                {
+                    title: "Overall",
+                    content: ` You need to show much more understanding and write a complete essay. Did you run out of time?`
+                }
+            ],
+            highlights: {
+                1: [
+                    { text: 'power', type: 'green', comment: null },
+                    { text: 'hubris', type: 'green', comment: null },
+                    { text: 'fate', type: 'green', comment: null },
+                    { text: 'Gods', type: 'green', comment: null }
+                ],
+                2: [
+                    { text: '"Oh Oedipus, king of the Land, our greatest power!"', type: 'amber', comment: 'Who said this? How does it answer the question?' }
+                ],
+                3: [
+                    { text: 'through the use of the chorus', type: 'amber', comment: 'Good to mention chorus, but elaborate!' }
+                ],
+                4: [
+                    { text: 'Exceeding your limits of power leads to hubris', type: 'amber', comment: 'Isn\'t it the other way around?' },
+                    { text: 'Not knowing who yeilds the true power leads to ones fate', type: 'amber', comment: 'Generally untrue cause→effect' },
+                    { text: 'Ones fate shows they have no power', type: 'amber', comment: 'Can be argued better - reads as untrue' },
+                    { text: 'boosting ones confidence usually fulfils ones ego leading to hubris', type: 'amber', comment: 'Clunky - Oedipus already had hubris' }
+                ]
+            }
+        }
     }
 };
+
 

@@ -606,6 +606,15 @@ html {
     color: #b45309;
 }
 
+/* Inline color classes for non-citation colored text */
+.text-amber {
+    color: #b45309;
+}
+
+.text-green {
+    color: #047857;
+}
+
 /* Comment Card Styles */
 .comment-card {
     background-color: #f3e8ff;

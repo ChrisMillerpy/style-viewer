@@ -17,6 +17,9 @@
     // Setup toggle button handlers
     function setupToggleButtons() {
         // Example toggles
+        document.getElementById('example06-btn').addEventListener('click', () => {
+            switchExample('example06');
+        });
         document.getElementById('example1-btn').addEventListener('click', () => {
             switchExample('example1');
         });
@@ -25,6 +28,12 @@
         });
         document.getElementById('example3-btn').addEventListener('click', () => {
             switchExample('example3');
+        });
+        document.getElementById('example66-btn').addEventListener('click', () => {
+            switchExample('example66');
+        });
+        document.getElementById('example67-btn').addEventListener('click', () => {
+            switchExample('example67');
         });
         
         // Style toggles
