@@ -191,11 +191,10 @@
             });
         });
         
-        // Add feedback highlights with offset for continuous numbering
+        // Add feedback highlights (no offset, use original numbers)
         Object.entries(highlights).forEach(([id, highlightArray]) => {
             highlightArray.forEach(highlight => {
-                const offsetId = String(Number(id) + feedbackOffset);
-                flatHighlights.push({ id: offsetId, ...highlight });
+                flatHighlights.push({ id, ...highlight });
             });
         });
         
@@ -261,9 +260,12 @@
             html += '</div>';
             html += '<p class="text-xs text-gray-400 mb-2 italic">Tip: (This isn\'t shown to the student)</p>';
             
-            // Justification content with citations (no offset, use original numbers)
-            const processedJustification = processCiteTags(justification.text || '', '', 0);
-            html += '<div class="text-sm text-gray-800 leading-relaxed justification-content">' + processedJustification + '</div>';
+            // Justification content - strip citation tags but keep text styling
+            const justificationText = (justification.text || '')
+                .replace(/<cite data-cite="\d+" data-type="(green|amber)"><\/cite>/g, '') // Remove empty cite tags
+                .replace(/<cite data-cite="\d+" data-type="green">(.*?)<\/cite>/g, '<span class="citation-text-green">$1</span>') // Keep green text
+                .replace(/<cite data-cite="\d+" data-type="amber">(.*?)<\/cite>/g, '<span class="citation-text-amber">$1</span>'); // Keep amber text
+            html += '<div class="text-sm text-gray-800 leading-relaxed justification-content">' + justificationText + '</div>';
             
             html += '</div>';
         }
@@ -282,8 +284,8 @@
                 html += `<h4 class="text-sm font-bold text-gray-900 mb-1">${section.title}</h4>`;
             }
             
-            // Process content to convert <cite> tags to citation circles (with offset)
-            const processedContent = processCiteTags(section.content, '', feedbackOffset);
+            // Process content to convert <cite> tags to citation circles (no offset)
+            const processedContent = processCiteTags(section.content, '', 0);
             html += `<div class="text-sm text-gray-900 leading-relaxed feedback-content-text">${processedContent}</div>`;
             
             html += '</div>';
