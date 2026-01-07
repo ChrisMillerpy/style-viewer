@@ -1133,6 +1133,166 @@ Euripides has prompted The audience to side with medea following the betrayal of
                 ]
             }
         }
+    },
+    
+    // Essay 14 - Marley
+    example14: {
+        question: "(Question not yet added)",
+        text: "(Essay text not yet added)",
+        styleB: {
+            justification: {
+                grade: 7,
+                text: '<b>Strong conceptual understanding</b> with <b>consistent evidence use</b>. <b>Structure</b> and <b>construction analysis</b> are uneven.',
+                reasoning: 'Strong conceptual understanding and evidence use demonstrate good grasp of the text. Uneven structure and construction analysis prevent reaching the top band.',
+                highlights: {}
+            },
+            feedback: [],
+            highlights: {}
+        }
+    },
+    
+    // Essay 30 - Sam Siciliano
+    example30: {
+        question: "(Question not yet added)",
+        text: "(Essay text not yet added)",
+        styleB: {
+            justification: {
+                grade: 3,
+                text: 'Demonstrates <b>basic familiarity</b> with the text and prompt. Relies on <b>summary</b> with <b>weak quote integration</b> and <b>explanation</b>.',
+                reasoning: 'Shows basic familiarity but relies too heavily on summary. Quote integration and explanation are weak.',
+                highlights: {}
+            },
+            feedback: [],
+            highlights: {}
+        }
+    },
+    
+    // Essay 41 - Sam
+    example41: {
+        question: "(Question not yet added)",
+        text: "(Essay text not yet added)",
+        styleB: {
+            justification: {
+                grade: 4,
+                text: 'Shows <b>basic knowledge</b> and some <b>relevant evidence</b>. <b>Heavy recounting</b> and <b>weak analysis</b> keep it low.',
+                reasoning: 'Basic knowledge and some evidence present, but heavy reliance on recounting and weak analysis limit the grade.',
+                highlights: {}
+            },
+            feedback: [],
+            highlights: {}
+        }
+    },
+    
+    // Essay 45 - Cooper
+    example45: {
+        question: "(Question not yet added)",
+        text: "(Essay text not yet added)",
+        styleB: {
+            justification: {
+                grade: 7,
+                text: '<b>Strong task alignment</b> with <b>coherent argumentation</b> across the text. <b>Limited discussion of construction</b> keeps it from the top band.',
+                reasoning: 'Strong task alignment and coherent argumentation, but limited discussion of construction techniques prevents reaching the highest band.',
+                highlights: {}
+            },
+            feedback: [],
+            highlights: {}
+        }
+    },
+    
+    // Essay 52 - Alani
+    example52: {
+        question: "(Question not yet added)",
+        text: "(Essay text not yet added)",
+        styleB: {
+            justification: {
+                grade: 5,
+                text: '<b>Wide-ranging knowledge</b> and <b>frequent quotation use</b>. <b>Argument control is loose</b> and <b>analysis is often replaced by retelling</b>.',
+                reasoning: 'Good knowledge and quotation use, but loose argument control and tendency to retell rather than analyse limit the grade.',
+                highlights: {}
+            },
+            feedback: [],
+            highlights: {}
+        }
+    },
+    
+    // Essay 61 - Massimo Momesso
+    example61: {
+        question: "(Question not yet added)",
+        text: "(Essay text not yet added)",
+        styleB: {
+            justification: {
+                grade: 3,
+                text: 'Shows <b>basic topic awareness</b> and some <b>relevant knowledge</b>. <b>Unfinished</b>, <b>repetitive</b>, and <b>lacks clear analysis</b>.',
+                reasoning: 'Basic topic awareness present but essay is unfinished and repetitive with no clear analysis.',
+                highlights: {}
+            },
+            feedback: [],
+            highlights: {}
+        }
+    },
+    
+    // Essay 69 - Will Sheridan
+    example69: {
+        question: "(Question not yet added)",
+        text: "(Essay text not yet added)",
+        styleB: {
+            justification: {
+                grade: 4,
+                text: '<b>Clear structure</b> and a <b>coherent contention</b>. <b>Lacks real evidence</b> and stays mostly at <b>summary level</b>.',
+                reasoning: 'Good structure and contention, but lacks substantive evidence and remains at summary level.',
+                highlights: {}
+            },
+            feedback: [],
+            highlights: {}
+        }
+    },
+    
+    // Essay 78 - Maneen
+    example78: {
+        question: "(Question not yet added)",
+        text: "(Essay text not yet added)",
+        styleB: {
+            justification: {
+                grade: 4,
+                text: '<b>Complete response</b> with <b>relevant knowledge</b> and some <b>evidence</b>. Mostly <b>summary</b> with <b>limited argument development</b>.',
+                reasoning: 'Complete response with relevant knowledge, but relies too heavily on summary with limited argument development.',
+                highlights: {}
+            },
+            feedback: [],
+            highlights: {}
+        }
+    },
+    
+    // Essay 83 - Lucas Constantinou
+    example83: {
+        question: "(Question not yet added)",
+        text: "(Essay text not yet added)",
+        styleB: {
+            justification: {
+                grade: 8,
+                text: '<b>Sophisticated, concept-driven argument</b> with <b>strong control</b> and <b>evidence integration</b>. <b>Precision</b> and <b>structural control</b> are not fully sustained.',
+                reasoning: 'Sophisticated concept-driven argument with strong control and evidence integration. Minor lapses in precision and structural control prevent full marks.',
+                highlights: {}
+            },
+            feedback: [],
+            highlights: {}
+        }
+    },
+    
+    // Essay 86 - Ethan
+    example86: {
+        question: "(Question not yet added)",
+        text: "(Essay text not yet added)",
+        styleB: {
+            justification: {
+                grade: 10,
+                text: '<b>Sustained, precise response</b> fully aligned to the task. <b>Evidence</b> and <b>analysis</b> are consistently <b>controlled</b> and <b>purposeful</b>.',
+                reasoning: 'Exemplary response with sustained precision, full task alignment, and consistently controlled and purposeful evidence and analysis.',
+                highlights: {}
+            },
+            feedback: [],
+            highlights: {}
+        }
     }
 };
 
