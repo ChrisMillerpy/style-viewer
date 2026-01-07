@@ -280,6 +280,17 @@ html {
     display: inline;
 }
 
+/* Color text spans and citation wrappers */
+span.citation-text-green,
+.citation-wrapper.citation-text-green {
+    color: #047857 !important;
+}
+
+span.citation-text-amber,
+.citation-wrapper.citation-text-amber {
+    color: #b45309 !important;
+}
+
 .citation-circle {
     display: inline-flex;
     align-items: center;
@@ -297,16 +308,33 @@ html {
     margin-right: 2px;
 }
 
+/* Adjacent citation circles (same number, touching) */
+.citation-circle + .citation-circle {
+    margin-left: -6px;
+}
+
 .citation-circle:hover {
     transform: scale(1.15);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+    z-index: 10;
 }
 
 .citation-circle.active {
     transform: scale(1.2);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     animation: pulse-active 0.3s ease-out;
+    z-index: 10;
 }
+
+/* When hovering one of adjacent circles with same cite number, scale both */
+.citation-circle:hover + .citation-circle[data-cite] {
+    transform: scale(1.15);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+    z-index: 10;
+}
+
+/* Sync active state for adjacent circles - handled by JS */
+
 
 @keyframes pulse-active {
     0% {
@@ -385,14 +413,7 @@ html {
     animation: bubbleAppear 0.3s ease-out forwards;
 }
 
-/* Default position: top center */
-.highlight-bubble.bubble-pos-top-center,
-.highlight-bubble:not([class*="bubble-pos-"]) {
-    bottom: calc(100% + 12px);
-    left: 50%;
-    transform: translateX(-50%);
-}
-
+/* Arrow styles for top center */
 .highlight-bubble.bubble-pos-top-center::after,
 .highlight-bubble:not([class*="bubble-pos-"])::after {
     content: '';
@@ -406,13 +427,7 @@ html {
     border-right: 8px solid transparent;
 }
 
-/* Position: top left */
-.highlight-bubble.bubble-pos-top-left {
-    bottom: calc(100% + 12px);
-    left: 0;
-    transform: translateX(-10%);
-}
-
+/* Arrow styles for top left */
 .highlight-bubble.bubble-pos-top-left::after {
     content: '';
     position: absolute;
@@ -425,13 +440,7 @@ html {
     border-right: 8px solid transparent;
 }
 
-/* Position: top right */
-.highlight-bubble.bubble-pos-top-right {
-    bottom: calc(100% + 12px);
-    right: 0;
-    transform: translateX(10%);
-}
-
+/* Arrow styles for top right */
 .highlight-bubble.bubble-pos-top-right::after {
     content: '';
     position: absolute;
@@ -444,13 +453,7 @@ html {
     border-right: 8px solid transparent;
 }
 
-/* Position: bottom center */
-.highlight-bubble.bubble-pos-bottom-center {
-    top: calc(100% + 12px);
-    left: 50%;
-    transform: translateX(-50%);
-}
-
+/* Arrow styles for bottom center */
 .highlight-bubble.bubble-pos-bottom-center::after {
     content: '';
     position: absolute;

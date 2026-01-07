@@ -3,7 +3,7 @@
     'use strict';
     
     let currentExample = 'example1';
-    let currentStyle = 'styleA';
+    let currentStyle = 'styleB'; // Always use Style B (Style A kept for reference)
     let activeHighlight = null;
     let feedbackRevealed = false;
     
@@ -23,25 +23,17 @@
         document.getElementById('example1-btn').addEventListener('click', () => {
             switchExample('example1');
         });
-        document.getElementById('example2-btn').addEventListener('click', () => {
-            switchExample('example2');
+        document.getElementById('example22-btn').addEventListener('click', () => {
+            switchExample('example22');
         });
-        document.getElementById('example3-btn').addEventListener('click', () => {
-            switchExample('example3');
+        document.getElementById('example95-btn').addEventListener('click', () => {
+            switchExample('example95');
         });
         document.getElementById('example66-btn').addEventListener('click', () => {
             switchExample('example66');
         });
         document.getElementById('example67-btn').addEventListener('click', () => {
             switchExample('example67');
-        });
-        
-        // Style toggles
-        document.getElementById('styleA-btn').addEventListener('click', () => {
-            switchStyle('styleA');
-        });
-        document.getElementById('styleB-btn').addEventListener('click', () => {
-            switchStyle('styleB');
         });
         
         // Reveal feedback button
@@ -61,15 +53,6 @@
         hideFeedback();
     }
     
-    // Switch style
-    function switchStyle(style) {
-        if (currentStyle === style) return;
-        
-        currentStyle = style;
-        updateToggleButtons();
-        renderContent();
-    }
-    
     // Update active state of toggle buttons
     function updateToggleButtons() {
         // Example buttons
@@ -77,12 +60,6 @@
             btn.classList.remove('active');
         });
         document.getElementById(`${currentExample}-btn`).classList.add('active');
-        
-        // Style buttons
-        document.querySelectorAll('.style-toggle').forEach(btn => {
-            btn.classList.remove('active');
-        });
-        document.getElementById(`${currentStyle}-btn`).classList.add('active');
     }
     
     // Hide feedback and show reveal button
@@ -189,14 +166,9 @@
             if (regex.test(processedText)) {
                 let commentAttr = '';
                 if (highlight.comment) {
-                    // Escape single quotes and encode for HTML attribute
-                    const escapedComment = highlight.comment
-                        .replace(/&/g, '&amp;')
-                        .replace(/'/g, '&apos;')
-                        .replace(/"/g, '&quot;')
-                        .replace(/</g, '&lt;')
-                        .replace(/>/g, '&gt;');
-                    commentAttr = `data-comment='${escapedComment}'`;
+                    // Use base64 encoding to avoid any quote/escape issues
+                    const encodedComment = btoa(unescape(encodeURIComponent(highlight.comment)));
+                    commentAttr = `data-comment-encoded="${encodedComment}"`;
                 }
                 processedText = processedText.replace(regex, 
                     `<span class="essay-highlight" data-highlight="${highlight.id}" data-type="${highlight.type}" ${commentAttr}>$1</span>`
@@ -254,15 +226,22 @@
             const hasGreen = /<cite data-cite="\d+" data-type="green">/.test(line);
             const hasAmber = /<cite data-cite="\d+" data-type="amber">/.test(line);
             
-            // Detect if line has colored span without citation
-            const hasGreenSpan = /<span class="text-green">/.test(line);
-            const hasAmberSpan = /<span class="text-amber">/.test(line);
+            // Detect if line has colored span (for text coloring or non-citation colors)
+            const hasGreenSpan = /<span class="(text-green|citation-text-green)">/.test(line);
+            const hasAmberSpan = /<span class="(text-amber|citation-text-amber)">/.test(line);
             
-            // Replace cite tags with citation circles
+            // Replace cite tags with citation circles (empty cite tags for circles at end)
             let processedLine = line.replace(/<cite data-cite="(\d+)" data-type="(green|amber)">(.*?)<\/cite>/g, 
                 (match, citeId, type, text) => {
                     const color = type === 'green' ? 'bg-emerald-500' : 'bg-amber-500';
-                    return `<span class="citation-wrapper">${text} <span class="citation-circle ${color}" data-cite="${citeId}" data-type="${type}">${citeId}</span></span>`;
+                    if (text === '') {
+                        // Empty cite tag = just the circle
+                        return `<span class="citation-circle ${color}" data-cite="${citeId}" data-type="${type}">${citeId}</span>`;
+                    } else {
+                        // Has text = text + circle
+                        const textColor = type === 'green' ? 'citation-text-green' : 'citation-text-amber';
+                        return `<span class="citation-wrapper ${textColor}">${text} <span class="citation-circle ${color}" data-cite="${citeId}" data-type="${type}">${citeId}</span></span>`;
+                    }
                 }
             );
             
@@ -339,20 +318,22 @@
         const citation = document.querySelector(`.citation-circle[data-cite="${highlightId}"]`);
         
         if (highlights.length > 0) {
+            // Create all bubbles first
+            const bubblesToPosition = [];
+            
             highlights.forEach(highlight => {
                 const type = highlight.getAttribute('data-type');
-                const comment = highlight.getAttribute('data-comment');
+                const encodedComment = highlight.getAttribute('data-comment-encoded');
                 
                 highlight.classList.add('active');
                 highlight.classList.add(type === 'green' ? 'highlight-green' : 'highlight-amber');
                 
                 // Create and add speech bubble only if comment exists
-                if (comment) {
+                if (encodedComment) {
                     const bubble = document.createElement('div');
                     bubble.className = `highlight-bubble ${type === 'green' ? 'bubble-green' : 'bubble-amber'}`;
-                    // Decode HTML entities properly
-                    const parser = new DOMParser();
-                    const decodedString = parser.parseFromString(comment, 'text/html').documentElement.textContent;
+                    // Decode from base64
+                    const decodedString = decodeURIComponent(escape(atob(encodedComment)));
                     bubble.textContent = decodedString;
                     
                     // Add wider class for long text to prevent tall skinny bubbles
@@ -361,11 +342,26 @@
                     }
                     
                     highlight.appendChild(bubble);
-                    
-                    // Position bubble to avoid collisions
-                    positionBubble(bubble, highlight);
+                    bubblesToPosition.push({ bubble, highlight });
                 }
             });
+            
+            // Position bubbles sequentially so collision detection works
+            if (bubblesToPosition.length > 0) {
+                // Use a chain of requestAnimationFrame calls for synchronous positioning
+                let index = 0;
+                const positionNext = () => {
+                    if (index < bubblesToPosition.length) {
+                        positionBubble(bubblesToPosition[index].bubble, bubblesToPosition[index].highlight);
+                        index++;
+                        // Wait two frames to ensure previous bubble is fully positioned
+                        requestAnimationFrame(() => {
+                            requestAnimationFrame(positionNext);
+                        });
+                    }
+                };
+                positionNext();
+            }
             
             // Scroll first highlight into view
             highlights[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -373,6 +369,21 @@
         
         if (citation) {
             citation.classList.add('active');
+            
+            // Also activate adjacent citation with same number
+            const adjacentCitation = citation.nextElementSibling;
+            if (adjacentCitation && 
+                adjacentCitation.classList.contains('citation-circle') && 
+                adjacentCitation.getAttribute('data-cite') === highlightId) {
+                adjacentCitation.classList.add('active');
+            }
+            
+            const previousCitation = citation.previousElementSibling;
+            if (previousCitation && 
+                previousCitation.classList.contains('citation-circle') && 
+                previousCitation.getAttribute('data-cite') === highlightId) {
+                previousCitation.classList.add('active');
+            }
         }
         
         activeHighlight = highlightId;
@@ -380,105 +391,185 @@
     
     // Position bubble to avoid collisions with other bubbles and highlights
     function positionBubble(bubble, highlight) {
-        // Wait for next frame to ensure bubble is rendered
-        requestAnimationFrame(() => {
-            const positions = [
-                { class: 'bubble-pos-top-center', priority: 1, isTop: true },
-                { class: 'bubble-pos-top-left', priority: 2, isTop: true },
-                { class: 'bubble-pos-top-right', priority: 3, isTop: true },
-                { class: 'bubble-pos-bottom-center', priority: 4, isTop: false }
-            ];
-            
-            let bestPosition = positions[0];
-            let minCollisionScore = Infinity;
-            let topPositionResults = [];
-            
-            // Try each position and find the one with least collision
-            positions.forEach(pos => {
-                // Apply position class temporarily
-                bubble.className = bubble.className.replace(/bubble-pos-\S+/g, '').replace('positioned', '').trim();
-                const baseClass = bubble.className;
-                bubble.className = `${baseClass} ${pos.class}`.trim();
-                
-                const collisionArea = calculateCollisionArea(bubble);
-                
-                // Store results for top positions
-                if (pos.isTop) {
-                    topPositionResults.push({ pos, collisionArea });
-                }
-                
-                // Prefer positions with less collision, but also consider priority
-                const score = collisionArea + (pos.priority * 50);
-                
-                if (score < minCollisionScore) {
-                    minCollisionScore = score;
-                    bestPosition = pos;
-                }
-            });
-            
-            // If all top positions have significant collisions (> 500px²), prefer bottom
-            const allTopPositionsCollide = topPositionResults.every(result => result.collisionArea > 500);
-            if (allTopPositionsCollide) {
-                bestPosition = positions[3]; // Use bottom-center
-            }
-            
-            // Apply best position and make visible
-            bubble.className = bubble.className.replace(/bubble-pos-\S+/g, '').replace('positioned', '').trim();
-            const baseClass = bubble.className;
-            bubble.className = `${baseClass} ${bestPosition.class} positioned`.trim();
-        });
-    }
-    
-    // Calculate total collision area with other elements
-    function calculateCollisionArea(bubble) {
-        const bubbleRect = bubble.getBoundingClientRect();
-        let totalCollisionArea = 0;
+        // For multi-line highlights, we want to anchor to the FIRST line of text
+        const clientRects = Array.from(highlight.getClientRects());
+        let highlightRect = highlight.getBoundingClientRect();
+
+        if (clientRects.length > 0) {
+            // Find the rectangle with the lowest 'top' value (the first line)
+            // This ensures we always point to the start of the highlight,
+            // even if it wraps from the right side of one line to the left of the next.
+            highlightRect = clientRects.reduce((prev, curr) => 
+                (curr.top < prev.top) ? curr : prev
+            );
+        }
+        
+        // Make bubble visible but off-screen first to measure it
+        bubble.style.visibility = 'hidden';
+        bubble.style.display = 'block';
+        bubble.classList.add('positioned');
+        
+        // Force reflow to get accurate dimensions
+        void bubble.offsetHeight;
+        const bubbleWidth = bubble.offsetWidth;
+        const bubbleHeight = bubble.offsetHeight;
         
         // Get essay column boundaries
         const essayColumn = document.querySelector('.essay-column');
         const essayRect = essayColumn ? essayColumn.getBoundingClientRect() : null;
         
-        // Check collision with other bubbles
-        document.querySelectorAll('.highlight-bubble').forEach(otherBubble => {
-            if (otherBubble !== bubble) {
-                const otherRect = otherBubble.getBoundingClientRect();
-                const collision = getCollisionArea(bubbleRect, otherRect);
-                totalCollisionArea += collision;
+        // Calculate candidate positions (as absolute screen coordinates)
+        // Arrow height is ~8px, plus extra padding for visual clarity
+        const arrowHeight = 14;
+        const positions = [
+            { 
+                name: 'top-center',
+                left: highlightRect.left + (highlightRect.width / 2) - (bubbleWidth / 2),
+                top: highlightRect.top - bubbleHeight - arrowHeight,
+                priority: 1
+            },
+            { 
+                name: 'top-left',
+                left: highlightRect.left,
+                top: highlightRect.top - bubbleHeight - arrowHeight,
+                priority: 2
+            },
+            { 
+                name: 'top-right',
+                left: highlightRect.right - bubbleWidth,
+                top: highlightRect.top - bubbleHeight - arrowHeight,
+                priority: 3
+            },
+            { 
+                name: 'bottom-center',
+                left: highlightRect.left + (highlightRect.width / 2) - (bubbleWidth / 2),
+                top: highlightRect.bottom + arrowHeight,
+                priority: 4
+            }
+        ];
+        
+        let bestPosition = positions[0];
+        let minCollisionScore = Infinity;
+        
+        // Test each position mathematically (no CSS changes needed)
+        positions.forEach(pos => {
+            // Create a virtual rect for this position
+            const virtualRect = {
+                left: pos.left,
+                top: pos.top,
+                right: pos.left + bubbleWidth,
+                bottom: pos.top + bubbleHeight,
+                width: bubbleWidth,
+                height: bubbleHeight
+            };
+            
+            let collisionArea = 0;
+            
+            // Check collision with other bubbles
+            document.querySelectorAll('.highlight-bubble.positioned').forEach(otherBubble => {
+                if (otherBubble !== bubble) {
+                    const otherRect = otherBubble.getBoundingClientRect();
+                    collisionArea += getCollisionArea(virtualRect, otherRect) * 50;
+                }
+            });
+            
+            // Check collision with active highlights (add margin buffer to avoid close calls)
+            const highlightMargin = 12; // Extra buffer around highlights
+            document.querySelectorAll('.essay-highlight.active').forEach(otherHighlight => {
+                if (otherHighlight !== highlight) {
+                    const rects = otherHighlight.getClientRects();
+                    for (const rect of rects) {
+                        // Expand the highlight rect by margin to create buffer zone
+                        const expandedRect = {
+                            left: rect.left - highlightMargin,
+                            top: rect.top - highlightMargin,
+                            right: rect.right + highlightMargin,
+                            bottom: rect.bottom + highlightMargin
+                        };
+                        collisionArea += getCollisionArea(virtualRect, expandedRect) * 5;
+                    }
+                }
+            });
+            
+            // Check boundary violations
+            if (essayRect) {
+                const buffer = 8;
+                if (virtualRect.left < essayRect.left + buffer) {
+                    collisionArea += 5000;
+                }
+                if (virtualRect.right > essayRect.right - buffer) {
+                    collisionArea += 5000;
+                }
+                if (virtualRect.top < essayRect.top + buffer) {
+                    collisionArea += 5000;
+                }
+            }
+            
+            // Score includes priority preference
+            const score = collisionArea + (pos.priority * 20);
+            
+            if (score < minCollisionScore) {
+                minCollisionScore = score;
+                bestPosition = pos;
             }
         });
         
-        // Check collision with other highlights (but not parent)
-        document.querySelectorAll('.essay-highlight.active').forEach(otherHighlight => {
-            if (otherHighlight !== bubble.parentElement) {
-                const otherRect = otherHighlight.getBoundingClientRect();
-                const collision = getCollisionArea(bubbleRect, otherRect);
-                totalCollisionArea += collision;
+        // Apply the best position using fixed positioning
+        // Use fixed so it stays in place while we calculate, but we'll update on scroll
+        bubble.style.position = 'fixed';
+        bubble.style.left = bestPosition.left + 'px';
+        bubble.style.top = bestPosition.top + 'px';
+        bubble.style.transform = 'none'; // Override any CSS transforms
+        
+        // Store the offset from the FULL highlight rect for consistent scroll updates
+        // even if we anchored to the first line initially
+        const fullRectForOffset = highlight.getBoundingClientRect();
+        bubble.dataset.offsetX = bestPosition.left - fullRectForOffset.left;
+        bubble.dataset.offsetY = bestPosition.top - fullRectForOffset.top;
+        
+        // Set arrow direction based on position name
+        bubble.classList.remove('bubble-pos-top-center', 'bubble-pos-top-left', 'bubble-pos-top-right', 'bubble-pos-bottom-center');
+        bubble.classList.add('bubble-pos-' + bestPosition.name);
+        
+        // Make visible
+        bubble.style.visibility = 'visible';
+    }
+    
+    // Update bubble positions on scroll
+    function updateBubblePositionsOnScroll() {
+        document.querySelectorAll('.highlight-bubble.positioned').forEach(bubble => {
+            const highlight = bubble.parentElement;
+            if (highlight) {
+                const highlightRect = highlight.getBoundingClientRect();
+                const offsetX = parseFloat(bubble.dataset.offsetX || 0);
+                const offsetY = parseFloat(bubble.dataset.offsetY || 0);
+                
+                bubble.style.left = (highlightRect.left + offsetX) + 'px';
+                bubble.style.top = (highlightRect.top + offsetY) + 'px';
             }
         });
-        
-        // Penalize if bubble goes outside essay column boundaries
-        if (essayRect) {
-            if (bubbleRect.left < essayRect.left) {
-                totalCollisionArea += Math.abs(bubbleRect.left - essayRect.left) * bubbleRect.height * 2;
-            }
-            if (bubbleRect.right > essayRect.right) {
-                totalCollisionArea += (bubbleRect.right - essayRect.right) * bubbleRect.height * 2;
-            }
-            if (bubbleRect.top < essayRect.top) {
-                totalCollisionArea += Math.abs(bubbleRect.top - essayRect.top) * bubbleRect.width * 2;
-            }
+    }
+    
+    // Add scroll listener to update bubble positions
+    // The essay column scrolls, not the window
+    function attachScrollListener() {
+        const essayColumn = document.querySelector('.essay-column');
+        if (essayColumn) {
+            essayColumn.addEventListener('scroll', () => {
+                requestAnimationFrame(updateBubblePositionsOnScroll);
+            }, { passive: true });
         }
-        
-        // Also check viewport boundaries (backup)
-        const viewportWidth = window.innerWidth;
-        if (bubbleRect.left < 0) {
-            totalCollisionArea += Math.abs(bubbleRect.left) * bubbleRect.height;
-        }
-        if (bubbleRect.right > viewportWidth) {
-            totalCollisionArea += (bubbleRect.right - viewportWidth) * bubbleRect.height;
-        }
-        
-        return totalCollisionArea;
+        // Also listen to window scroll as fallback
+        window.addEventListener('scroll', () => {
+            requestAnimationFrame(updateBubblePositionsOnScroll);
+        }, { passive: true });
+    }
+    
+    // Attach scroll listener after DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', attachScrollListener);
+    } else {
+        attachScrollListener();
     }
     
     // Calculate intersection area between two rectangles
