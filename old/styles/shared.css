@@ -1,0 +1,825 @@
+:root {
+    --orange-primary: #f97316;
+    --orange-light: #fed7aa;
+    --purple-primary: #a855f7;
+    --purple-light: #e9d5ff;
+    --blue-highlight: #dbeafe;
+    --green-highlight: #d1fae5;
+    --blue-card: #eff6ff;
+    --green-card: #ecfdf5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth scrolling for the entire page */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===== EXPLAINER PAGE STYLES ===== */
+
+.feedback-model-container {
+    position: relative;
+}
+
+.feedback-section {
+    position: relative;
+}
+
+.word-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.word-bar {
+    height: 14px;
+    background: linear-gradient(90deg, #e5e7eb 0%, #d1d5db 50%, #e5e7eb 100%);
+    border-radius: 7px;
+    width: 100%;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.word-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: shimmer 3s infinite;
+}
+
+.word-bar.short {
+    width: 65%;
+}
+
+@keyframes shimmer {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* Hotspot Styles */
+.hotspot {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    z-index: 10;
+    transform: translate(-50%, -50%);
+}
+
+.hotspot-pulse {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background-color: var(--purple-primary);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.hotspot-pulse::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--purple-primary);
+    border-radius: 50%;
+    animation: pulse-ring 2s ease-out infinite;
+}
+
+.hotspot:hover .hotspot-pulse {
+    transform: scale(1.2);
+    box-shadow: 0 4px 16px rgba(168, 85, 247, 0.5);
+}
+
+.hotspot:hover .hotspot-pulse::before {
+    animation: none;
+}
+
+@keyframes pulse-ring {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(2);
+    }
+}
+
+/* Infographic Wrapper */
+.infographic-wrapper {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+    position: relative;
+    min-height: 600px;
+    overflow: visible;
+}
+
+.feedback-model-container {
+    flex: 1;
+    width: 100%;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.infographic-wrapper.panel-open .feedback-model-container {
+    flex: 1;
+}
+
+/* Connection Line SVG */
+.connection-line-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+    overflow: visible;
+}
+
+#connection-line {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Info Card Side Panel */
+.info-card-panel {
+    background: white;
+    border-radius: 12px;
+    padding: 32px;
+    width: 0;
+    min-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;
+}
+
+.info-card-panel.active {
+    width: 400px;
+    min-width: 400px;
+    opacity: 1;
+    padding: 32px;
+}
+
+.info-card-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #9ca3af;
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: all 0.2s;
+    z-index: 10;
+}
+
+.info-card-close:hover {
+    background-color: #f3f4f6;
+    color: #374151;
+}
+
+.info-card-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #111827;
+    margin-bottom: 12px;
+    padding-right: 40px;
+    line-height: 1.3;
+}
+
+.info-card-content {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #4b5563;
+}
+
+/* ===== EXAMPLE PAGE STYLES ===== */
+
+.essay-content {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Example Sidebar Button Styles */
+.example-sidebar-btn {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 2px solid #e5e7eb;
+    background-color: white;
+    color: #6b7280;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.example-sidebar-btn:hover {
+    border-color: #8b5cf6;
+    background-color: #f9fafb;
+    color: #8b5cf6;
+}
+
+.example-sidebar-btn.active {
+    border-color: #8b5cf6;
+    background-color: #8b5cf6;
+    color: white;
+}
+
+/* Style Toggle Button Styles */
+.style-toggle {
+    color: #6b7280;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.style-toggle:hover {
+    color: #374151;
+    background-color: #e5e7eb;
+}
+
+.style-toggle.active {
+    color: white;
+    background-color: #8b5cf6;
+}
+
+/* Citation Circle Styles */
+.citation-wrapper {
+    display: inline;
+}
+
+/* Color text spans and citation wrappers */
+span.citation-text-green,
+.citation-wrapper.citation-text-green {
+    color: #047857 !important;
+}
+
+span.citation-text-amber,
+.citation-wrapper.citation-text-amber {
+    color: #b45309 !important;
+}
+
+.citation-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    margin-left: 2px;
+    margin-right: 2px;
+}
+
+/* Adjacent citation circles (same number, touching) */
+.citation-circle + .citation-circle {
+    margin-left: -6px;
+}
+
+.citation-circle:hover {
+    transform: scale(1.15);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+    z-index: 10;
+}
+
+.citation-circle.active {
+    transform: scale(1.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    animation: pulse-active 0.3s ease-out;
+    z-index: 10;
+}
+
+/* When hovering one of adjacent circles with same cite number, scale both */
+.citation-circle:hover + .citation-circle[data-cite] {
+    transform: scale(1.15);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+    z-index: 10;
+}
+
+/* Sync active state for adjacent circles - handled by JS */
+
+
+@keyframes pulse-active {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.3);
+    }
+    100% {
+        transform: scale(1.2);
+    }
+}
+
+/* Essay Highlight Styles (hidden by default) */
+.essay-highlight {
+    transition: all 0.3s ease;
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+}
+
+/* Preview state - light background when feedback revealed */
+.essay-highlight.preview[data-type="green"] {
+    background-color: rgba(209, 250, 229, 0.4);
+}
+
+.essay-highlight.preview[data-type="amber"] {
+    background-color: rgba(254, 243, 199, 0.4);
+}
+
+/* Active state - full color when clicked */
+.essay-highlight.active {
+    padding: 3px 5px;
+    margin: -3px -5px;
+}
+
+.essay-highlight.active.highlight-green {
+    background-color: #d1fae5;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+}
+
+.essay-highlight.active.highlight-amber {
+    background-color: #fef3c7;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+}
+
+/* Speech Bubble Styles */
+.highlight-bubble {
+    position: absolute;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+    white-space: normal !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    pointer-events: none;
+    min-width: 200px;
+    max-width: 500px;
+    max-height: 120px;
+    text-align: center;
+    line-height: 1.5;
+    opacity: 0;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    display: inline-block;
+}
+
+/* Wider bubbles for long text */
+.highlight-bubble.bubble-long-text {
+    min-width: 350px;
+}
+
+.highlight-bubble.positioned {
+    animation: bubbleAppear 0.3s ease-out forwards;
+}
+
+/* Arrow styles for top center */
+.highlight-bubble.bubble-pos-top-center::after,
+.highlight-bubble:not([class*="bubble-pos-"])::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+}
+
+/* Arrow styles for top left */
+.highlight-bubble.bubble-pos-top-left::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 20%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+}
+
+/* Arrow styles for top right */
+.highlight-bubble.bubble-pos-top-right::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    right: 20%;
+    transform: translateX(50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+}
+
+/* Arrow styles for bottom center */
+.highlight-bubble.bubble-pos-bottom-center::after {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+}
+
+.bubble-green {
+    background-color: #10b981;
+}
+
+/* Green arrows for top positions */
+.bubble-green.bubble-pos-top-center::after,
+.bubble-green.bubble-pos-top-left::after,
+.bubble-green.bubble-pos-top-right::after,
+.bubble-green:not([class*="bubble-pos-"])::after {
+    border-top: 8px solid #10b981;
+}
+
+/* Green arrow for bottom position */
+.bubble-green.bubble-pos-bottom-center::after {
+    border-bottom: 8px solid #10b981;
+}
+
+.bubble-amber {
+    background-color: #f59e0b;
+}
+
+/* Amber arrows for top positions */
+.bubble-amber.bubble-pos-top-center::after,
+.bubble-amber.bubble-pos-top-left::after,
+.bubble-amber.bubble-pos-top-right::after,
+.bubble-amber:not([class*="bubble-pos-"])::after {
+    border-top: 8px solid #f59e0b;
+}
+
+/* Amber arrow for bottom position */
+.bubble-amber.bubble-pos-bottom-center::after {
+    border-bottom: 8px solid #f59e0b;
+}
+
+@keyframes bubbleAppear {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Highlight Styles */
+.highlight {
+    background-color: #f3e8ff;
+    padding: 2px 4px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    border: 2px solid transparent;
+}
+
+.highlight::before {
+    content: attr(data-comment);
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: #8b5cf6;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+}
+
+.highlight.active {
+    background-color: var(--green-highlight);
+    border-color: #10b981;
+}
+
+.highlight.active::before {
+    background-color: #10b981;
+    transform: scale(1.1);
+}
+
+.highlight:hover {
+    background-color: #d8b4fe;
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25);
+}
+
+.highlight.active:hover {
+    background-color: #a7f3d0;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+}
+
+/* Feedback Sidebar */
+.feedback-sidebar {
+    min-width: 320px;
+    display: flex;
+    flex-direction: column;
+}
+
+#feedback-reveal-state,
+#feedback-shown-state {
+    display: flex;
+}
+
+#feedback-reveal-state.hidden,
+#feedback-shown-state.hidden {
+    display: none !important;
+}
+
+.feedback-subsection {
+    padding-bottom: 12px;
+}
+
+.feedback-subsection h4 {
+    color: #111827;
+    font-weight: 700;
+}
+
+.feedback-content-text {
+    white-space: pre-line;
+    color: #111827;
+}
+
+/* Feedback point color coding */
+.feedback-point {
+    margin-bottom: 4px;
+    padding: 2px 0;
+}
+
+.feedback-point:first-child {
+    padding-top: 0;
+}
+
+.feedback-positive {
+    color: #047857;
+}
+
+.feedback-constructive {
+    color: #b45309;
+}
+
+/* Justification Section Styles */
+.justification-section {
+    background-color: #fafafa;
+    border-radius: 8px;
+    padding: 16px;
+    margin: -8px -8px 16px -8px;
+}
+
+.justification-tooltip-trigger {
+    position: relative;
+}
+
+.justification-tooltip-trigger:hover::after {
+    content: attr(title);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: calc(100% + 8px);
+    background-color: #fdf2f8;
+    border: 1px solid #f9a8d4;
+    color: #374151;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: normal;
+    width: 280px;
+    white-space: normal;
+    line-height: 1.5;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.justification-tooltip-trigger:hover::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: calc(100% + 2px);
+    border: 6px solid transparent;
+    border-bottom-color: #f9a8d4;
+    z-index: 101;
+}
+
+/* Grade adjustment buttons */
+.grade-adjust-btn {
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.2s;
+}
+
+.grade-adjust-btn:hover {
+    color: #6b7280;
+}
+
+.grade-adjust-btn:active {
+    color: #8b5cf6;
+}
+
+/* Inline color classes for non-citation colored text */
+.text-amber {
+    color: #b45309;
+}
+
+.text-green {
+    color: #047857;
+}
+
+/* Comment Card Styles */
+.comment-card {
+    background-color: #f3e8ff;
+    border: 2px solid #e9d5ff;
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: center;
+}
+
+.comment-card:hover {
+    box-shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px) scale(1.02);
+    border-color: #d8b4fe;
+}
+
+.comment-card.active {
+    background-color: var(--green-card);
+    border-color: #6ee7b7;
+    box-shadow: 0 4px 8px -1px rgba(16, 185, 129, 0.2);
+}
+
+.comment-number {
+    background-color: #8b5cf6;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.comment-card.active .comment-number {
+    background-color: #10b981;
+}
+
+.comment-tag {
+    display: inline-block;
+    background-color: white;
+    color: #8b5cf6;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.comment-card.active .comment-tag {
+    color: #10b981;
+}
+
+.comment-text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #374151;
+}
+
+/* Scrollbar Styling */
+.overflow-y-auto::-webkit-scrollbar {
+    width: 8px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-track {
+    background: #f3f4f6;
+    border-radius: 4px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 4px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .essay-column {
+        flex: 1;
+    }
+    
+    .feedback-sidebar {
+        flex: 1;
+        min-width: 280px;
+    }
+    
+    .info-card {
+        padding: 24px;
+        max-width: 500px;
+    }
+}
+
+@media (max-width: 768px) {
+    main > .flex {
+        flex-direction: column;
+        height: auto;
+    }
+    
+    .essay-column,
+    .feedback-sidebar {
+        width: 100%;
+        height: auto;
+        min-height: 400px;
+    }
+    
+    .feedback-sidebar {
+        min-height: 600px;
+    }
+    
+    .info-card {
+        padding: 20px;
+        width: 95%;
+    }
+    
+    .info-card-title {
+        font-size: 20px;
+    }
+    
+    .info-card-content {
+        font-size: 15px;
+    }
+    
+    .feedback-model-container {
+        padding: 24px;
+    }
+    
+    .hotspot {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .hotspot-pulse {
+        width: 28px;
+        height: 28px;
+    }
+}
+

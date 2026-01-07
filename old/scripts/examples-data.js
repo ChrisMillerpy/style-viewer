@@ -1,5 +1,6 @@
 // Data structure for examples and feedback
 const EXAMPLES_DATA = {
+    // ORIGINAL example1 (87) - citations grouped at end of each line
     example1: {
         question: "'Not if you see things calmly, rationally, as I do.' In Oedipus the King, attempts to see things calmly and rationally are unsuccessful. Do you agree?",
         text: `Oedipus the king a playwrite by Sophocles based in ancient greece. Explores various concepts of balance in forms or rationality.
@@ -116,6 +117,106 @@ Sophocles idolises the ability to act calmly and rationally in the peak of crisi
                     { text: 'the blind prophet is seen as a rational thinker when refusing to tell Oedipus about who the killer is in hopes he will make an impact on Oedipuses inability to see things rationally and acting out of support for the people not just himself', type: 'amber', comment: 'Another long sentence' }
                 ],
                 7: [
+                    { text: 'playwrite', type: 'amber', comment: '*playwright' },
+                    { text: 'pettelstool', type: 'amber', comment: '*pedestal' },
+                    { text: 'deministes', type: 'amber', comment: '*demonstrates' },
+                    { text: 'desnt', type: 'amber', comment: "*doesn't" }
+                ]
+            }
+        }
+    },
+    
+    // NEW example1_v2 (87-2) - inline citations with separate IDs for green/amber
+    example1_v2: {
+        question: "'Not if you see things calmly, rationally, as I do.' In Oedipus the King, attempts to see things calmly and rationally are unsuccessful. Do you agree?",
+        text: `Oedipus the king a playwrite by Sophocles based in ancient greece. Explores various concepts of balance in forms or rationality.
+
+Sophocles deministes the imbalance of ones rational will lead to ones downfall. Oedipus a leader a man of hubris "I solved the riddle no-one else could" example of hubris because he places himself on a pettelstool to those who were unable to solve the riddle. Oedipus solving the riddle gets him promoted as king of Thebes. Further amplifying his hubris. Oedipus acts irrationally when acting out of emotion placing a curse on whoever killed the king. In an attempt to free the people of Thebes from the curse. It is seen as irrational because he desnt seek to find information about the killer before letting his hubris take over and wanting to be he hero once again and ironically his irrational thinking leads to the curse being placed on himself.
+
+Sophocles idolises the ability to act calmly and rationally in the peak of crisis. the blind prophet is seen as a rational thinker when refusing to tell Oedipus about who the killer is in hopes he will make an impact on Oedipuses inability to see things rationally and acting out of support for the people not just himself`,
+        
+        styleA: {
+            feedback: [],
+            highlights: {}
+        },
+        
+        styleB: {
+            justification: {
+                grade: 2,
+                text: '<b>Some relevant understanding</b> <cite data-cite="1" data-type="green"></cite> of the text and prompt. <b>Too brief</b> <cite data-cite="2" data-type="amber"></cite> and <b>unclear</b> <cite data-cite="3" data-type="amber"></cite> to sustain an argument.',
+                reasoning: 'Essay shows basic awareness of relevant concepts but is too short and lacks clarity to demonstrate proper understanding or develop an argument.',
+                highlights: {
+                    1: [{ text: 'rationality', type: 'green', comment: 'Relevant keyword' }],
+                    2: [{ text: 'Sophocles idolises the ability to act calmly and rationally in the peak of crisis.', type: 'amber', comment: 'Essay is incomplete - too brief' }],
+                    3: [{ text: 'Oedipus the king a playwrite by Sophocles based in ancient greece.', type: 'amber', comment: 'Unclear expression' }]
+                }
+            },
+            feedback: [
+                {
+                    title: "Coherent response to the topic",
+                    content: ` - <span class="citation-text-green">Good use of keywords</span> <cite data-cite="1" data-type="green"></cite>, <span class="citation-text-amber">but seems focused more on "rationally" than "calmly" across the whole essay</span> <cite data-cite="2" data-type="amber"></cite>
+ - <span class="citation-text-green">Good to bring up unsuccessful and successful attempts</span> <cite data-cite="3" data-type="green"></cite>, <span class="citation-text-amber">but for "Do you agree?" you need to state a clear stance and show it's not black-and-white - add a statement in your introduction about how much you agree/disagree</span> <cite data-cite="4" data-type="amber"></cite>`
+                },
+                {
+                    title: "Understanding of the text",
+                    content: ` - <cite data-cite="5" data-type="amber">Always name characters to show your understanding</cite>
+ - <span class="citation-text-green">Good quote choice</span> <cite data-cite="6" data-type="green"></cite>, <span class="citation-text-amber">but you need to follow up with explaining why this is relevant to answering the question</span> <cite data-cite="7" data-type="amber"></cite>
+ - <span class="text-amber">You need to write more so you can earn more points for understanding</span>`
+                },
+                {
+                    title: "Fluent expression",
+                    content: ` - <cite data-cite="8" data-type="amber">Some of your sentences are quite hard to understand. Try to always keep a clear Subject-Verb-Object (S-V-O) structure in your phrases</cite>
+ - <cite data-cite="9" data-type="amber">Break up long run-on sentences for clarity</cite>
+ - <cite data-cite="10" data-type="amber">Fix spelling errors throughout</cite>`
+                },
+                {
+                    title: "Next Steps",
+                    content: `Overall, just writing more (even another full paragraph) would boost your mark. If you ran out of time, we can talk about time management. Otherwise, focus on really unpacking quotes to show how they answer the question.`
+                }
+            ],
+            highlights: {
+                // Citation 1: Good use of keywords (green) - short keyword highlights
+                1: [
+                    { text: 'rationality', type: 'green', comment: 'Using keyword' },
+                    { text: 'irrational thinking', type: 'green', comment: 'Keyword variant' },
+                    { text: 'act calmly and rationally', type: 'green', comment: 'Both keywords - perfect' }
+                ],
+                // Citation 2: Focused more on "rationally" than "calmly" (amber) - paragraph 2 focus
+                2: [
+                    { text: 'imbalance of ones rational will lead to ones downfall', type: 'amber', comment: 'This paragraph focuses on rationality but doesn\'t mention "calmly" - try to balance both keywords across the essay' }
+                ],
+                // Citation 3: Good to bring up unsuccessful and successful attempts (green)
+                3: [
+                    { text: 'Oedipus acts irrationally when acting out of emotion', type: 'green', comment: 'Unsuccessful attempt - good' },
+                    { text: 'Sophocles idolises the ability to act calmly and rationally in the peak of crisis', type: 'green', comment: 'Successful attempt - good' }
+                ],
+                // Citation 4: Need to state clear stance for "Do you agree?" (amber) - intro only
+                4: [
+                    { text: 'Explores various concepts of balance in forms or rationality.', type: 'amber', comment: 'Add your stance here: "Sophocles shows Oedipus to be unsuccessful in seeing things calmly or rationally, while showing other characters as successful"' }
+                ],
+                // Citation 5: Always name characters (amber) - specific instance
+                5: [
+                    { text: 'the blind prophet is seen as a rational thinker when refusing', type: 'amber', comment: 'Name the character: "Tiresias is seen as a rational thinker..."' }
+                ],
+                // Citation 6: Good quote choice (green)
+                6: [
+                    { text: '"I solved the riddle no-one else could"', type: 'green', comment: 'Good quote - keep this' }
+                ],
+                // Citation 7: Need to unpack quote with relevance (amber)
+                7: [
+                    { text: 'example of hubris because he places himself on a pettelstool to those who were unable to solve the riddle', type: 'amber', comment: 'Need to unpack the quote - tie it directly to "calmly" or "rationally"' }
+                ],
+                // Citation 8: Sentences hard to understand - S-V-O issues (amber)
+                8: [
+                    { text: 'Oedipus the king a playwrite by Sophocles based in ancient greece.', type: 'amber', comment: 'Missing verbs. Try: "Oedipus the King was written by Sophocles and is set in ancient Greece."' },
+                    { text: 'Oedipus a leader a man of hubris', type: 'amber', comment: 'Missing verb. Try: "Oedipus is a leader and a man of hubris."' }
+                ],
+                // Citation 9: Break up long run-on sentences (amber)
+                9: [
+                    { text: 'It is seen as irrational because he desnt seek to find information about the killer before letting his hubris take over and wanting to be he hero once again', type: 'amber', comment: 'Long run-on sentence - break this into smaller parts' }
+                ],
+                // Citation 10: Fix spelling errors (amber)
+                10: [
                     { text: 'playwrite', type: 'amber', comment: '*playwright' },
                     { text: 'pettelstool', type: 'amber', comment: '*pedestal' },
                     { text: 'deministes', type: 'amber', comment: '*demonstrates' },
