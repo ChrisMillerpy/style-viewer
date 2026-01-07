@@ -49,6 +49,17 @@ Sophocles idolises the ability to act calmly and rationally in the peak of crisi
         },
         
         styleB: {
+            justification: {
+                grade: 2,
+                text: '<b>Some relevant understanding</b> <cite data-cite="1" data-type="green"></cite> of the text and prompt. <b>Too brief</b> <cite data-cite="2" data-type="amber"></cite> and <b>unclear</b> <cite data-cite="4" data-type="amber"></cite> to sustain an argument.',
+                reasoning: 'Essay shows basic awareness of relevant concepts but is too short and lacks clarity to demonstrate proper understanding or develop an argument.',
+                highlights: {
+                    1: [{ text: 'rationality', type: 'green', comment: 'Relevant keyword' }],
+                    2: [{ text: 'Sophocles idolises the ability to act calmly and rationally in the peak of crisis.', type: 'amber', comment: 'Essay is incomplete - too brief' }],
+                    3: [{ text: '"I solved the riddle no-one else could"', type: 'green', comment: 'Good quote' }],
+                    4: [{ text: 'Oedipus the king a playwrite by Sophocles based in ancient greece.', type: 'amber', comment: 'Unclear expression' }]
+                }
+            },
             feedback: [
                 {
                     title: "Coherent response to the topic",
@@ -169,6 +180,17 @@ Euripides has prompted The audience to side with medea following the betrayal of
         },
         
         styleB: {
+            justification: {
+                grade: 6,
+                text: 'Essay <b>demonstrates strong understanding</b> <cite data-cite="1" data-type="green"></cite> with <b>good quotes</b> <cite data-cite="2" data-type="green"></cite> but <b>lacks</b> explicit connection to key terms. <cite data-cite="3" data-type="amber"></cite> <b>Sentence sophistication</b> needs work. <cite data-cite="4" data-type="amber"></cite>',
+                reasoning: 'This is Edexia\'s thought process of deriving the grade. Strong text understanding lifts the grade, but weak task alignment and expression hold it back.',
+                highlights: {
+                    1: [{ text: 'Euripides positions the audience to side with Medea', type: 'green', comment: 'Good understanding of positioning' }],
+                    2: [{ text: '"...like a cloud ready to ignite into a great flame"', type: 'green', comment: 'Good quote choice' }],
+                    3: [{ text: 'Euripides positions the audience to side with Medea following Jasons betrayal even in an era where men were in charge', type: 'amber', comment: 'Where\'s the link to betrayal/destruction/justice?' }],
+                    4: [{ text: 'Euripides does this to share the emotions of grief and how emotion can be so damaging', type: 'amber', comment: 'Sentence could be tighter' }]
+                }
+            },
             feedback: [
                 {
                     title: "Coherent response to the topic",
@@ -326,6 +348,17 @@ Ultimately Mandel explores the concepts of art and go and merry while attributin
         },
         
         styleB: {
+            justification: {
+                grade: 7,
+                text: 'Essay shows <b>excellent microanalysis</b> <cite data-cite="1" data-type="green"></cite> and <b>advanced vocabulary</b> <cite data-cite="2" data-type="green"></cite> but <b>only argues one side</b>. <cite data-cite="3" data-type="amber"></cite> <b>Complex sentences</b> obscure meaning. <cite data-cite="4" data-type="amber"></cite>',
+                reasoning: 'Strong analytical skills and vocabulary push the grade up, but one-sided argument and overly complex expression prevent a higher mark.',
+                highlights: {
+                    1: [{ text: 'It\'s blunt, declarative form, with stark, sharp words in sequence', type: 'green', comment: 'Excellent microanalysis of language' }],
+                    2: [{ text: 'syncretic and rhetorical hinge', type: 'green', comment: 'Advanced vocabulary' }],
+                    3: [{ text: 'Within the novel station eleven, the extent of Arts significance', type: 'amber', comment: 'Only argues art IS significant, not extent' }],
+                    4: [{ text: 'The Travelling Symphony\'s Creed- "Survival is insufficient" operates as a syncretic and rhetorical hinge. It\'s blunt, declarative form, with stark, sharp words in sequence, makes it feel like a law rather than a Sentiment, pushing readers to accept art as Normative as opposed to Optimal.', type: 'amber', comment: 'Sentence is too long and complex' }]
+                }
+            },
             feedback: [
                 {
                     title: "Coherent response to the topic",
@@ -482,6 +515,17 @@ Ultimately, Euripides uses his play 'Medea' to shine a light on the unequal expe
         },
         
         styleB: {
+            justification: {
+                grade: 6,
+                text: '<b>Directly addresses</b> <cite data-cite="1" data-type="green"></cite> the task with <b>clear structure</b> <cite data-cite="2" data-type="green"></cite> and relevant evidence. Claims are often <b>general</b> <cite data-cite="3" data-type="amber"></cite> and <b>not analysed deeply enough</b>. <cite data-cite="4" data-type="amber"></cite>',
+                reasoning: 'Good task alignment and structure, but claims lack depth of analysis. Evidence is present but not unpacked sufficiently.',
+                highlights: {
+                    1: [{ text: 'Euripides utilises the concept of revenge to criticize the predispositions of women', type: 'green', comment: 'Directly addresses task' }],
+                    2: [{ text: 'It is through themes of revenge, Justice and Gender', type: 'green', comment: 'Clear structure outlined' }],
+                    3: [{ text: 'Euripides aims to Provoke reflection upon the audience', type: 'amber', comment: 'General claim - needs more specific analysis' }],
+                    4: [{ text: 'Euripides uses Medea\'s grief in order to spark emotions of empathy', type: 'amber', comment: 'Not analysed deeply - HOW does this work?' }]
+                }
+            },
             feedback: [
                 {
                     title: "Coherent response to the topic",
@@ -622,6 +666,17 @@ Conclusion: State your stance`
         },
         
         styleB: {
+            justification: {
+                grade: 6,
+                text: '<b>Strong knowledge</b> <cite data-cite="1" data-type="green"></cite> and <b>frequent evidence</b> <cite data-cite="2" data-type="green"></cite> supporting a consistent line. <b>Repetitive framing</b> <cite data-cite="3" data-type="amber"></cite> and <b>limited method analysis</b> <cite data-cite="4" data-type="amber"></cite> reduce sophistication.',
+                reasoning: 'Strong text understanding and evidence use, but repetitive approach to framing arguments and lack of technique analysis prevent reaching higher bands.',
+                highlights: {
+                    1: [{ text: 'dismissing all warnings from Tiresias', type: 'green', comment: 'Strong knowledge of character interactions' }],
+                    2: [{ text: '"I\'m ready to help, I\'ll do anything,"', type: 'green', comment: 'Good evidence use' }, { text: '"I must bring what is dark to light"', type: 'green', comment: 'Frequent evidence throughout' }],
+                    3: [{ text: 'Sophocles reveals', type: 'amber', comment: 'Repetitive framing - same structure each paragraph' }, { text: 'Sophocles expands upon', type: 'amber', comment: 'Same pattern repeated' }],
+                    4: [{ text: 'leadership is consumed by excessive pride', type: 'amber', comment: 'Limited analysis of HOW Sophocles achieves this (techniques, dramatic devices)' }]
+                }
+            },
             feedback: [
                 {
                     title: "Coherent response to the topic",
@@ -725,6 +780,17 @@ Sophocles demonstrates through the use of the chorus, how boosting ones confiden
         },
         
         styleB: {
+            justification: {
+                grade: 1,
+                text: '<b>Barely started</b> <cite data-cite="2" data-type="amber"></cite> and stops before developing an argument. Mostly <b>vague statements</b> <cite data-cite="4" data-type="amber"></cite> with <b>no explanation</b>. <cite data-cite="3" data-type="amber"></cite>',
+                reasoning: 'Essay is severely incomplete with only vague statements that are not developed or explained. Cannot demonstrate understanding at this length.',
+                highlights: {
+                    1: [{ text: 'power', type: 'green', comment: 'Key concept identified' }, { text: 'hubris', type: 'green', comment: 'Key concept identified' }],
+                    2: [{ text: 'Sophocles demonstrates through the use of the chorus, how boosting ones confidence usually fulfils ones ego leading to hubris.', type: 'amber', comment: 'Only body paragraph - barely started' }],
+                    3: [{ text: '"Oh Oedipus, king of the Land, our greatest power!"', type: 'amber', comment: 'Quote from question - no explanation of its significance' }],
+                    4: [{ text: 'Exceeding your limits of power leads to hubris. Not knowing who yeilds the true power leads to ones fate. Ones fate shows they have no power.', type: 'amber', comment: 'Vague statements without explanation' }]
+                }
+            },
             feedback: [
                 {
                     title: "Coherent response to the topic",
@@ -864,6 +930,17 @@ Ultimately Mandel explores the concepts of art and go and merry while attributin
         },
         
         styleB: {
+            justification: {
+                grade: 8,
+                text: '<b>Highly sophisticated</b> <cite data-cite="1" data-type="green"></cite> language analysis and <b>ambitious conceptual thinking</b>. <cite data-cite="2" data-type="green"></cite> <b>Clarity</b> <cite data-cite="4" data-type="amber"></cite> and <b>task focus</b> <cite data-cite="3" data-type="amber"></cite> are inconsistent.',
+                reasoning: 'Impressive vocabulary and analytical sophistication demonstrate high-level understanding. Inconsistent clarity and occasional drift from task focus prevent full marks.',
+                highlights: {
+                    1: [{ text: 'salvific', type: 'green', comment: 'Highly sophisticated vocabulary' }, { text: 'paratactic', type: 'green', comment: 'Advanced terminology' }, { text: 'semantic reduction', type: 'green', comment: 'Sophisticated language analysis' }],
+                    2: [{ text: 'functions as paradox', type: 'green', comment: 'Ambitious conceptual thinking' }, { text: 'creates antithesis which indicts a pre-collapse value system', type: 'green', comment: 'Complex conceptual work' }],
+                    3: [{ text: 'Mandel develops the moral necessity of authentic connection', type: 'amber', comment: 'Task focus drifts from "art and memory" to "connection"' }],
+                    4: [{ text: 'By alligning diction - spectacle verbs versus cure verbs - with Mendl consequence, Mendl positions her audience to value empathy and communal obligation compared to fame and technology void comforts.', type: 'amber', comment: 'Clarity is inconsistent - meaning obscured' }]
+                }
+            },
             feedback: [
                 {
                     title: "Coherent response to the topic",
@@ -992,6 +1069,17 @@ Euripides has prompted The audience to side with medea following the betrayal of
         },
         
         styleB: {
+            justification: {
+                grade: 5,
+                text: 'Uses <b>evidence</b> <cite data-cite="1" data-type="green"></cite> and <b>technique language</b> <cite data-cite="2" data-type="green"></cite> with clear effort. <b>Task focus drifts</b> <cite data-cite="3" data-type="amber"></cite> and the <b>causal argument is not consistently maintained</b>. <cite data-cite="4" data-type="amber"></cite>',
+                reasoning: 'Shows effort with evidence and technique identification, but loses focus on the key terms and doesn\'t maintain a clear causal argument throughout.',
+                highlights: {
+                    1: [{ text: '"...like a cloud ready to ignite into a great flame"', type: 'green', comment: 'Good evidence use' }, { text: '"revenge is a bottomless well"', type: 'green', comment: 'Multiple quotes included' }],
+                    2: [{ text: 'uses writing techniques as such as similes and foreshadowing', type: 'green', comment: 'Technique language used' }, { text: 'he uses this metaphor', type: 'green', comment: 'Identifies techniques' }],
+                    3: [{ text: 'Euripides positions the audience to side with Medea following Jasons betrayal even in an era where men were in charge and womens expectations were to submit.', type: 'amber', comment: 'Task focus drifts - where\'s betrayal→destruction/justice?' }],
+                    4: [{ text: 'Euripides Further expands on how medea emotion has grown and influenced the decisions she takes.', type: 'amber', comment: 'Causal argument not maintained - emotion, not betrayal driving destruction' }]
+                }
+            },
             feedback: [
                 {
                     title: "Coherent response to the topic",
