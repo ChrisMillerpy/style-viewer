@@ -253,10 +253,9 @@
             html += '</div>';
             html += '</div>';
             
-            // Justification label with tooltip
+            // Justification label
             html += '<div class="flex items-center gap-1 mb-1">';
-            html += '<span class="text-sm text-gray-700">Edexia justification thinks...</span>';
-            html += '<span class="justification-tooltip-trigger inline-flex items-center justify-center w-5 h-5 rounded-full bg-green-500 text-white text-xs font-bold cursor-help" title="' + escapeHtml(justification.reasoning || 'This is Edexia\'s thought process of deriving the grade, which is not provided to the student.') + '">?</span>';
+            html += '<span class="text-sm text-gray-700 font-medium">Edexia justification:</span>';
             html += '</div>';
             html += '<p class="text-xs text-gray-400 mb-2 italic">Tip: (This isn\'t shown to the student)</p>';
             

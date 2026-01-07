@@ -667,14 +667,9 @@ Conclusion: State your stance`
         styleB: {
             justification: {
                 grade: 6,
-                text: '<b>Strong knowledge</b> <cite data-cite="1" data-type="green"></cite> and <b>frequent evidence</b> <cite data-cite="2" data-type="green"></cite> supporting a consistent line. <b>Repetitive framing</b> <cite data-cite="3" data-type="amber"></cite> and <b>limited method analysis</b> <cite data-cite="4" data-type="amber"></cite> reduce sophistication.',
-                reasoning: 'Strong text understanding and evidence use, but repetitive approach to framing arguments and lack of technique analysis prevent reaching higher bands.',
-                highlights: {
-                    1: [{ text: 'dismissing all warnings from Tiresias', type: 'green', comment: 'Strong knowledge of character interactions' }],
-                    2: [{ text: '"I\'m ready to help, I\'ll do anything,"', type: 'green', comment: 'Good evidence use' }, { text: '"I must bring what is dark to light"', type: 'green', comment: 'Frequent evidence throughout' }],
-                    3: [{ text: 'Sophocles reveals', type: 'amber', comment: 'Repetitive framing - same structure each paragraph' }, { text: 'Sophocles expands upon', type: 'amber', comment: 'Same pattern repeated' }],
-                    4: [{ text: 'leadership is consumed by excessive pride', type: 'amber', comment: 'Limited analysis of HOW Sophocles achieves this (techniques, dramatic devices)' }]
-                }
+                text: '<b>Frequent evidence</b> but <b>leadership focus overshadows</b> the question. <b>Repetitive</b> and <b>one-sided</b>.',
+                reasoning: 'Strong text understanding and evidence use, but focus on leadership theme distracts from the actual question. Repetitive paragraph structure and lack of counterargument prevent reaching higher bands.',
+                highlights: {}
             },
             feedback: [
                 {
