@@ -129,18 +129,53 @@
         // Render question as text
         document.getElementById('essay-question').textContent = data.question;
         
-        // Render essay text with highlight markers
-        renderEssayText(data.text, styleData.highlights);
+        // Calculate citation offset: count max justification citation number
+        const justificationHighlights = styleData.justification?.highlights || {};
+        const justificationOffset = Object.keys(justificationHighlights).length > 0 
+            ? Math.max(...Object.keys(justificationHighlights).map(Number)) 
+            : 0;
         
-        // Render feedback with citations
-        renderFeedback(styleData.feedback);
+        // Render essay text with highlight markers (both justification and feedback highlights)
+        // Feedback highlights need to be offset by justification count
+        renderEssayText(data.text, styleData.highlights, justificationHighlights, justificationOffset);
+        
+        // Render feedback with citations (pass offset for continuous numbering)
+        renderFeedback(styleData.feedback, styleData.justification, justificationOffset);
         
         // Setup click handlers
         setupCitationHandlers();
+        
+        // Setup grade adjustment buttons
+        setupGradeButtons();
+    }
+    
+    // Setup grade adjustment button handlers
+    function setupGradeButtons() {
+        const gradeUp = document.getElementById('grade-up');
+        const gradeDown = document.getElementById('grade-down');
+        const gradeDisplay = document.getElementById('grade-display');
+        
+        if (gradeUp && gradeDown && gradeDisplay) {
+            gradeUp.addEventListener('click', () => {
+                if (currentGrade < 10) {
+                    currentGrade++;
+                    gradeDisplay.textContent = currentGrade;
+                }
+            });
+            
+            gradeDown.addEventListener('click', () => {
+                if (currentGrade > 1) {
+                    currentGrade--;
+                    gradeDisplay.textContent = currentGrade;
+                }
+            });
+        }
     }
     
     // Render essay text and prepare highlights
-    function renderEssayText(text, highlights) {
+    // justificationHighlights: highlights for justification section
+    // feedbackOffset: number to add to feedback highlight IDs for continuous numbering
+    function renderEssayText(text, highlights, justificationHighlights = {}, feedbackOffset = 0) {
         const essayContent = document.getElementById('essay-content');
         
         // Build HTML with hidden highlights
@@ -148,6 +183,15 @@
         
         // Flatten highlights and sort by length (longest first) to avoid nested replacements
         const flatHighlights = [];
+        
+        // Add justification highlights (use original numbers 1, 2, 3...)
+        Object.entries(justificationHighlights).forEach(([id, highlightArray]) => {
+            highlightArray.forEach(highlight => {
+                flatHighlights.push({ id: id, ...highlight });
+            });
+        });
+        
+        // Add feedback highlights (no offset, use original numbers)
         Object.entries(highlights).forEach(([id, highlightArray]) => {
             highlightArray.forEach(highlight => {
                 flatHighlights.push({ id, ...highlight });
@@ -183,11 +227,51 @@
         essayContent.innerHTML = html;
     }
     
+    // Current grade for adjustment
+    let currentGrade = 5;
+    
     // Render feedback with citation circles
-    function renderFeedback(feedbackSections) {
+    // feedbackOffset: number to add to feedback citation IDs for continuous numbering
+    function renderFeedback(feedbackSections, justification, feedbackOffset = 0) {
         const feedbackContent = document.getElementById('feedback-content');
         
         let html = '';
+        
+        // Render justification at the top if present
+        if (justification) {
+            currentGrade = justification.grade || 5;
+            
+            html += '<div class="justification-section mb-5 pb-4 border-b border-gray-200">';
+            
+            // Grade row
+            html += '<div class="flex items-center gap-3 mb-3">';
+            html += '<span class="text-2xl font-bold text-gray-900">Grade:</span>';
+            html += '<span id="grade-display" class="text-4xl font-bold text-gray-900">' + currentGrade + '</span>';
+            html += '<div class="flex flex-col text-gray-400 text-sm leading-none">';
+            html += '<span id="grade-up" class="grade-adjust-btn">∧</span>';
+            html += '<span id="grade-down" class="grade-adjust-btn">∨</span>';
+            html += '</div>';
+            html += '</div>';
+            
+            // Justification label
+            html += '<div class="flex items-center gap-1 mb-1">';
+            html += '<span class="text-sm text-gray-700 font-medium">Edexia justification:</span>';
+            html += '</div>';
+            html += '<p class="text-xs text-gray-400 mb-2 italic">Tip: (This isn\'t shown to the student)</p>';
+            
+            // Justification content - strip citation tags but keep text styling
+            const justificationText = (justification.text || '')
+                .replace(/<cite data-cite="\d+" data-type="(green|amber)"><\/cite>/g, '') // Remove empty cite tags
+                .replace(/<cite data-cite="\d+" data-type="green">(.*?)<\/cite>/g, '<span class="citation-text-green">$1</span>') // Keep green text
+                .replace(/<cite data-cite="\d+" data-type="amber">(.*?)<\/cite>/g, '<span class="citation-text-amber">$1</span>'); // Keep amber text
+            html += '<div class="text-sm text-gray-800 leading-relaxed justification-content">' + justificationText + '</div>';
+            
+            html += '</div>';
+        }
+        
+        // Add Feedback header
+        html += '<h3 class="text-lg font-bold text-gray-900 mb-4">Feedback</h3>';
+        
         feedbackSections.forEach((section, index) => {
             html += '<div class="feedback-subsection mb-4">';
             
@@ -199,8 +283,8 @@
                 html += `<h4 class="text-sm font-bold text-gray-900 mb-1">${section.title}</h4>`;
             }
             
-            // Process content to convert <cite> tags to citation circles
-            const processedContent = processCiteTags(section.content);
+            // Process content to convert <cite> tags to citation circles (no offset)
+            const processedContent = processCiteTags(section.content, '', 0);
             html += `<div class="text-sm text-gray-900 leading-relaxed feedback-content-text">${processedContent}</div>`;
             
             html += '</div>';
@@ -210,7 +294,9 @@
     }
     
     // Process <cite> tags into citation circles
-    function processCiteTags(content) {
+    // prefix: optional prefix for citation IDs (e.g., 'j' for justification) - deprecated, kept for compatibility
+    // offset: number to add to citation IDs for continuous numbering
+    function processCiteTags(content, prefix = '', offset = 0) {
         // Check if content has any <cite> tags or color spans - if not, return as-is without wrapping in divs
         if (!/<cite/.test(content) && !/<span class="text-/.test(content)) {
             return content;
@@ -234,13 +320,15 @@
             let processedLine = line.replace(/<cite data-cite="(\d+)" data-type="(green|amber)">(.*?)<\/cite>/g, 
                 (match, citeId, type, text) => {
                     const color = type === 'green' ? 'bg-emerald-500' : 'bg-amber-500';
+                    const displayId = Number(citeId) + offset;
+                    const dataId = String(displayId); // ID used for highlight matching
                     if (text === '') {
                         // Empty cite tag = just the circle
-                        return `<span class="citation-circle ${color}" data-cite="${citeId}" data-type="${type}">${citeId}</span>`;
+                        return `<span class="citation-circle ${color}" data-cite="${dataId}" data-type="${type}">${displayId}</span>`;
                     } else {
                         // Has text = text + circle
                         const textColor = type === 'green' ? 'citation-text-green' : 'citation-text-amber';
-                        return `<span class="citation-wrapper ${textColor}">${text} <span class="citation-circle ${color}" data-cite="${citeId}" data-type="${type}">${citeId}</span></span>`;
+                        return `<span class="citation-wrapper ${textColor}">${text} <span class="citation-circle ${color}" data-cite="${dataId}" data-type="${type}">${displayId}</span></span>`;
                     }
                 }
             );
@@ -600,6 +688,13 @@
         });
         
         activeHighlight = null;
+    }
+    
+    // Escape HTML special characters for attributes
+    function escapeHtml(string) {
+        const div = document.createElement('div');
+        div.textContent = string;
+        return div.innerHTML;
     }
     
     // Escape regex special characters

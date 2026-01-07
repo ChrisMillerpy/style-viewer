@@ -49,6 +49,16 @@ Sophocles idolises the ability to act calmly and rationally in the peak of crisi
         },
         
         styleB: {
+            justification: {
+                grade: 2,
+                text: '<b>Some relevant understanding</b> <cite data-cite="1" data-type="green"></cite> of the text and prompt. <b>Too brief</b> <cite data-cite="2" data-type="amber"></cite> and <b>unclear</b> <cite data-cite="3" data-type="amber"></cite> to sustain an argument.',
+                reasoning: 'Essay shows basic awareness of relevant concepts but is too short and lacks clarity to demonstrate proper understanding or develop an argument.',
+                highlights: {
+                    1: [{ text: 'rationality', type: 'green', comment: 'Relevant keyword' }],
+                    2: [{ text: 'Sophocles idolises the ability to act calmly and rationally in the peak of crisis.', type: 'amber', comment: 'Essay is incomplete - too brief' }],
+                    3: [{ text: 'Oedipus the king a playwrite by Sophocles based in ancient greece.', type: 'amber', comment: 'Unclear expression' }]
+                }
+            },
             feedback: [
                 {
                     title: "Coherent response to the topic",
@@ -169,6 +179,17 @@ Euripides has prompted The audience to side with medea following the betrayal of
         },
         
         styleB: {
+            justification: {
+                grade: 6,
+                text: 'Essay <b>demonstrates strong understanding</b> <cite data-cite="1" data-type="green"></cite> with <b>good quotes</b> <cite data-cite="2" data-type="green"></cite> but <b>lacks</b> explicit connection to key terms. <cite data-cite="3" data-type="amber"></cite> <b>Sentence sophistication</b> needs work. <cite data-cite="4" data-type="amber"></cite>',
+                reasoning: 'This is Edexia\'s thought process of deriving the grade. Strong text understanding lifts the grade, but weak task alignment and expression hold it back.',
+                highlights: {
+                    1: [{ text: 'Euripides positions the audience to side with Medea', type: 'green', comment: 'Good understanding of positioning' }],
+                    2: [{ text: '"...like a cloud ready to ignite into a great flame"', type: 'green', comment: 'Good quote choice' }],
+                    3: [{ text: 'Euripides positions the audience to side with Medea following Jasons betrayal even in an era where men were in charge', type: 'amber', comment: 'Where\'s the link to betrayal/destruction/justice?' }],
+                    4: [{ text: 'Euripides does this to share the emotions of grief and how emotion can be so damaging', type: 'amber', comment: 'Sentence could be tighter' }]
+                }
+            },
             feedback: [
                 {
                     title: "Coherent response to the topic",
@@ -326,6 +347,17 @@ Ultimately Mandel explores the concepts of art and go and merry while attributin
         },
         
         styleB: {
+            justification: {
+                grade: 7,
+                text: 'Essay shows <b>excellent microanalysis</b> <cite data-cite="1" data-type="green"></cite> and <b>advanced vocabulary</b> <cite data-cite="2" data-type="green"></cite> but <b>only argues one side</b>. <cite data-cite="3" data-type="amber"></cite> <b>Complex sentences</b> obscure meaning. <cite data-cite="4" data-type="amber"></cite>',
+                reasoning: 'Strong analytical skills and vocabulary push the grade up, but one-sided argument and overly complex expression prevent a higher mark.',
+                highlights: {
+                    1: [{ text: 'It\'s blunt, declarative form, with stark, sharp words in sequence', type: 'green', comment: 'Excellent microanalysis of language' }],
+                    2: [{ text: 'syncretic and rhetorical hinge', type: 'green', comment: 'Advanced vocabulary' }],
+                    3: [{ text: 'Within the novel station eleven, the extent of Arts significance', type: 'amber', comment: 'Only argues art IS significant, not extent' }],
+                    4: [{ text: 'The Travelling Symphony\'s Creed- "Survival is insufficient" operates as a syncretic and rhetorical hinge. It\'s blunt, declarative form, with stark, sharp words in sequence, makes it feel like a law rather than a Sentiment, pushing readers to accept art as Normative as opposed to Optimal.', type: 'amber', comment: 'Sentence is too long and complex' }]
+                }
+            },
             feedback: [
                 {
                     title: "Coherent response to the topic",
@@ -482,6 +514,17 @@ Ultimately, Euripides uses his play 'Medea' to shine a light on the unequal expe
         },
         
         styleB: {
+            justification: {
+                grade: 6,
+                text: '<b>Directly addresses</b> <cite data-cite="1" data-type="green"></cite> the task with <b>clear structure</b> <cite data-cite="2" data-type="green"></cite> and relevant evidence. Claims are often <b>general</b> <cite data-cite="3" data-type="amber"></cite> and <b>not analysed deeply enough</b>. <cite data-cite="4" data-type="amber"></cite>',
+                reasoning: 'Good task alignment and structure, but claims lack depth of analysis. Evidence is present but not unpacked sufficiently.',
+                highlights: {
+                    1: [{ text: 'Euripides utilises the concept of revenge to criticize the predispositions of women', type: 'green', comment: 'Directly addresses task' }],
+                    2: [{ text: 'It is through themes of revenge, Justice and Gender', type: 'green', comment: 'Clear structure outlined' }],
+                    3: [{ text: 'Euripides aims to Provoke reflection upon the audience', type: 'amber', comment: 'General claim - needs more specific analysis' }],
+                    4: [{ text: 'Euripides uses Medea\'s grief in order to spark emotions of empathy', type: 'amber', comment: 'Not analysed deeply - HOW does this work?' }]
+                }
+            },
             feedback: [
                 {
                     title: "Coherent response to the topic",
@@ -622,6 +665,12 @@ Conclusion: State your stance`
         },
         
         styleB: {
+            justification: {
+                grade: 6,
+                text: '<b>Frequent evidence</b> but <b>leadership focus overshadows</b> the question. <b>Repetitive</b> and <b>one-sided</b>.',
+                reasoning: 'Strong text understanding and evidence use, but focus on leadership theme distracts from the actual question. Repetitive paragraph structure and lack of counterargument prevent reaching higher bands.',
+                highlights: {}
+            },
             feedback: [
                 {
                     title: "Coherent response to the topic",
@@ -725,6 +774,16 @@ Sophocles demonstrates through the use of the chorus, how boosting ones confiden
         },
         
         styleB: {
+            justification: {
+                grade: 1,
+                text: '<b>Barely started</b> <cite data-cite="1" data-type="amber"></cite> and stops before developing an argument. Mostly <b>vague statements</b> <cite data-cite="2" data-type="amber"></cite> with <b>no explanation</b>. <cite data-cite="3" data-type="amber"></cite>',
+                reasoning: 'Essay is severely incomplete with only vague statements that are not developed or explained. Cannot demonstrate understanding at this length.',
+                highlights: {
+                    1: [{ text: 'Sophocles demonstrates through the use of the chorus, how boosting ones confidence usually fulfils ones ego leading to hubris.', type: 'amber', comment: 'Only body paragraph - barely started' }],
+                    2: [{ text: 'Exceeding your limits of power leads to hubris. Not knowing who yeilds the true power leads to ones fate. Ones fate shows they have no power.', type: 'amber', comment: 'Vague statements without explanation' }],
+                    3: [{ text: '"Oh Oedipus, king of the Land, our greatest power!"', type: 'amber', comment: 'Quote from question - no explanation of its significance' }]
+                }
+            },
             feedback: [
                 {
                     title: "Coherent response to the topic",
@@ -864,6 +923,17 @@ Ultimately Mandel explores the concepts of art and go and merry while attributin
         },
         
         styleB: {
+            justification: {
+                grade: 8,
+                text: '<b>Highly sophisticated</b> <cite data-cite="1" data-type="green"></cite> language analysis and <b>ambitious conceptual thinking</b>. <cite data-cite="2" data-type="green"></cite> <b>Clarity</b> <cite data-cite="3" data-type="amber"></cite> and <b>task focus</b> <cite data-cite="4" data-type="amber"></cite> are inconsistent.',
+                reasoning: 'Impressive vocabulary and analytical sophistication demonstrate high-level understanding. Inconsistent clarity and occasional drift from task focus prevent full marks.',
+                highlights: {
+                    1: [{ text: 'salvific', type: 'green', comment: 'Highly sophisticated vocabulary' }, { text: 'paratactic', type: 'green', comment: 'Advanced terminology' }, { text: 'semantic reduction', type: 'green', comment: 'Sophisticated language analysis' }],
+                    2: [{ text: 'functions as paradox', type: 'green', comment: 'Ambitious conceptual thinking' }, { text: 'creates antithesis which indicts a pre-collapse value system', type: 'green', comment: 'Complex conceptual work' }],
+                    3: [{ text: 'By alligning diction - spectacle verbs versus cure verbs - with Mendl consequence, Mendl positions her audience to value empathy and communal obligation compared to fame and technology void comforts.', type: 'amber', comment: 'Clarity is inconsistent - meaning obscured' }],
+                    4: [{ text: 'Mandel develops the moral necessity of authentic connection', type: 'amber', comment: 'Task focus drifts from "art and memory" to "connection"' }]
+                }
+            },
             feedback: [
                 {
                     title: "Coherent response to the topic",
@@ -992,6 +1062,17 @@ Euripides has prompted The audience to side with medea following the betrayal of
         },
         
         styleB: {
+            justification: {
+                grade: 5,
+                text: 'Uses <b>evidence</b> <cite data-cite="1" data-type="green"></cite> and <b>technique language</b> <cite data-cite="2" data-type="green"></cite> with clear effort. <b>Task focus drifts</b> <cite data-cite="3" data-type="amber"></cite> and the <b>causal argument is not consistently maintained</b>. <cite data-cite="4" data-type="amber"></cite>',
+                reasoning: 'Shows effort with evidence and technique identification, but loses focus on the key terms and doesn\'t maintain a clear causal argument throughout.',
+                highlights: {
+                    1: [{ text: '"...like a cloud ready to ignite into a great flame"', type: 'green', comment: 'Good evidence use' }, { text: '"revenge is a bottomless well"', type: 'green', comment: 'Multiple quotes included' }],
+                    2: [{ text: 'uses writing techniques as such as similes and foreshadowing', type: 'green', comment: 'Technique language used' }, { text: 'he uses this metaphor', type: 'green', comment: 'Identifies techniques' }],
+                    3: [{ text: 'Euripides positions the audience to side with Medea following Jasons betrayal even in an era where men were in charge and womens expectations were to submit.', type: 'amber', comment: 'Task focus drifts - where\'s betrayal→destruction/justice?' }],
+                    4: [{ text: 'Euripides Further expands on how medea emotion has grown and influenced the decisions she takes.', type: 'amber', comment: 'Causal argument not maintained - emotion, not betrayal driving destruction' }]
+                }
+            },
             feedback: [
                 {
                     title: "Coherent response to the topic",
@@ -1046,6 +1127,166 @@ Euripides has prompted The audience to side with medea following the betrayal of
                     { text: 'Greek writer Euripides the audience', type: 'amber', comment: 'Missing word - "prompts" or "invites"?' }
                 ]
             }
+        }
+    },
+    
+    // Essay 14 - Marley
+    example14: {
+        question: "(Question not yet added)",
+        text: "(Essay text not yet added)",
+        styleB: {
+            justification: {
+                grade: 7,
+                text: '<b>Strong conceptual understanding</b> with <b>consistent evidence use</b>. <b>Structure</b> and <b>construction analysis</b> are uneven.',
+                reasoning: 'Strong conceptual understanding and evidence use demonstrate good grasp of the text. Uneven structure and construction analysis prevent reaching the top band.',
+                highlights: {}
+            },
+            feedback: [],
+            highlights: {}
+        }
+    },
+    
+    // Essay 30 - Sam Siciliano
+    example30: {
+        question: "(Question not yet added)",
+        text: "(Essay text not yet added)",
+        styleB: {
+            justification: {
+                grade: 3,
+                text: 'Demonstrates <b>basic familiarity</b> with the text and prompt. Relies on <b>summary</b> with <b>weak quote integration</b> and <b>explanation</b>.',
+                reasoning: 'Shows basic familiarity but relies too heavily on summary. Quote integration and explanation are weak.',
+                highlights: {}
+            },
+            feedback: [],
+            highlights: {}
+        }
+    },
+    
+    // Essay 41 - Sam
+    example41: {
+        question: "(Question not yet added)",
+        text: "(Essay text not yet added)",
+        styleB: {
+            justification: {
+                grade: 4,
+                text: 'Shows <b>basic knowledge</b> and some <b>relevant evidence</b>. <b>Heavy recounting</b> and <b>weak analysis</b> keep it low.',
+                reasoning: 'Basic knowledge and some evidence present, but heavy reliance on recounting and weak analysis limit the grade.',
+                highlights: {}
+            },
+            feedback: [],
+            highlights: {}
+        }
+    },
+    
+    // Essay 45 - Cooper
+    example45: {
+        question: "(Question not yet added)",
+        text: "(Essay text not yet added)",
+        styleB: {
+            justification: {
+                grade: 7,
+                text: '<b>Strong task alignment</b> with <b>coherent argumentation</b> across the text. <b>Limited discussion of construction</b> keeps it from the top band.',
+                reasoning: 'Strong task alignment and coherent argumentation, but limited discussion of construction techniques prevents reaching the highest band.',
+                highlights: {}
+            },
+            feedback: [],
+            highlights: {}
+        }
+    },
+    
+    // Essay 52 - Alani
+    example52: {
+        question: "(Question not yet added)",
+        text: "(Essay text not yet added)",
+        styleB: {
+            justification: {
+                grade: 5,
+                text: '<b>Wide-ranging knowledge</b> and <b>frequent quotation use</b>. <b>Argument control is loose</b> and <b>analysis is often replaced by retelling</b>.',
+                reasoning: 'Good knowledge and quotation use, but loose argument control and tendency to retell rather than analyse limit the grade.',
+                highlights: {}
+            },
+            feedback: [],
+            highlights: {}
+        }
+    },
+    
+    // Essay 61 - Massimo Momesso
+    example61: {
+        question: "(Question not yet added)",
+        text: "(Essay text not yet added)",
+        styleB: {
+            justification: {
+                grade: 3,
+                text: 'Shows <b>basic topic awareness</b> and some <b>relevant knowledge</b>. <b>Unfinished</b>, <b>repetitive</b>, and <b>lacks clear analysis</b>.',
+                reasoning: 'Basic topic awareness present but essay is unfinished and repetitive with no clear analysis.',
+                highlights: {}
+            },
+            feedback: [],
+            highlights: {}
+        }
+    },
+    
+    // Essay 69 - Will Sheridan
+    example69: {
+        question: "(Question not yet added)",
+        text: "(Essay text not yet added)",
+        styleB: {
+            justification: {
+                grade: 4,
+                text: '<b>Clear structure</b> and a <b>coherent contention</b>. <b>Lacks real evidence</b> and stays mostly at <b>summary level</b>.',
+                reasoning: 'Good structure and contention, but lacks substantive evidence and remains at summary level.',
+                highlights: {}
+            },
+            feedback: [],
+            highlights: {}
+        }
+    },
+    
+    // Essay 78 - Maneen
+    example78: {
+        question: "(Question not yet added)",
+        text: "(Essay text not yet added)",
+        styleB: {
+            justification: {
+                grade: 4,
+                text: '<b>Complete response</b> with <b>relevant knowledge</b> and some <b>evidence</b>. Mostly <b>summary</b> with <b>limited argument development</b>.',
+                reasoning: 'Complete response with relevant knowledge, but relies too heavily on summary with limited argument development.',
+                highlights: {}
+            },
+            feedback: [],
+            highlights: {}
+        }
+    },
+    
+    // Essay 83 - Lucas Constantinou
+    example83: {
+        question: "(Question not yet added)",
+        text: "(Essay text not yet added)",
+        styleB: {
+            justification: {
+                grade: 8,
+                text: '<b>Sophisticated, concept-driven argument</b> with <b>strong control</b> and <b>evidence integration</b>. <b>Precision</b> and <b>structural control</b> are not fully sustained.',
+                reasoning: 'Sophisticated concept-driven argument with strong control and evidence integration. Minor lapses in precision and structural control prevent full marks.',
+                highlights: {}
+            },
+            feedback: [],
+            highlights: {}
+        }
+    },
+    
+    // Essay 86 - Ethan
+    example86: {
+        question: "(Question not yet added)",
+        text: "(Essay text not yet added)",
+        styleB: {
+            justification: {
+                grade: 10,
+                text: '<b>Sustained, precise response</b> fully aligned to the task. <b>Evidence</b> and <b>analysis</b> are consistently <b>controlled</b> and <b>purposeful</b>.',
+                reasoning: 'Exemplary response with sustained precision, full task alignment, and consistently controlled and purposeful evidence and analysis.',
+                highlights: {}
+            },
+            feedback: [],
+            highlights: {}
         }
     }
 };
