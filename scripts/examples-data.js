@@ -51,13 +51,12 @@ Sophocles idolises the ability to act calmly and rationally in the peak of crisi
         styleB: {
             justification: {
                 grade: 2,
-                text: '<b>Some relevant understanding</b> <cite data-cite="1" data-type="green"></cite> of the text and prompt. <b>Too brief</b> <cite data-cite="2" data-type="amber"></cite> and <b>unclear</b> <cite data-cite="4" data-type="amber"></cite> to sustain an argument.',
+                text: '<b>Some relevant understanding</b> <cite data-cite="1" data-type="green"></cite> of the text and prompt. <b>Too brief</b> <cite data-cite="2" data-type="amber"></cite> and <b>unclear</b> <cite data-cite="3" data-type="amber"></cite> to sustain an argument.',
                 reasoning: 'Essay shows basic awareness of relevant concepts but is too short and lacks clarity to demonstrate proper understanding or develop an argument.',
                 highlights: {
                     1: [{ text: 'rationality', type: 'green', comment: 'Relevant keyword' }],
                     2: [{ text: 'Sophocles idolises the ability to act calmly and rationally in the peak of crisis.', type: 'amber', comment: 'Essay is incomplete - too brief' }],
-                    3: [{ text: '"I solved the riddle no-one else could"', type: 'green', comment: 'Good quote' }],
-                    4: [{ text: 'Oedipus the king a playwrite by Sophocles based in ancient greece.', type: 'amber', comment: 'Unclear expression' }]
+                    3: [{ text: 'Oedipus the king a playwrite by Sophocles based in ancient greece.', type: 'amber', comment: 'Unclear expression' }]
                 }
             },
             feedback: [
@@ -782,13 +781,12 @@ Sophocles demonstrates through the use of the chorus, how boosting ones confiden
         styleB: {
             justification: {
                 grade: 1,
-                text: '<b>Barely started</b> <cite data-cite="2" data-type="amber"></cite> and stops before developing an argument. Mostly <b>vague statements</b> <cite data-cite="4" data-type="amber"></cite> with <b>no explanation</b>. <cite data-cite="3" data-type="amber"></cite>',
+                text: '<b>Barely started</b> <cite data-cite="1" data-type="amber"></cite> and stops before developing an argument. Mostly <b>vague statements</b> <cite data-cite="2" data-type="amber"></cite> with <b>no explanation</b>. <cite data-cite="3" data-type="amber"></cite>',
                 reasoning: 'Essay is severely incomplete with only vague statements that are not developed or explained. Cannot demonstrate understanding at this length.',
                 highlights: {
-                    1: [{ text: 'power', type: 'green', comment: 'Key concept identified' }, { text: 'hubris', type: 'green', comment: 'Key concept identified' }],
-                    2: [{ text: 'Sophocles demonstrates through the use of the chorus, how boosting ones confidence usually fulfils ones ego leading to hubris.', type: 'amber', comment: 'Only body paragraph - barely started' }],
-                    3: [{ text: '"Oh Oedipus, king of the Land, our greatest power!"', type: 'amber', comment: 'Quote from question - no explanation of its significance' }],
-                    4: [{ text: 'Exceeding your limits of power leads to hubris. Not knowing who yeilds the true power leads to ones fate. Ones fate shows they have no power.', type: 'amber', comment: 'Vague statements without explanation' }]
+                    1: [{ text: 'Sophocles demonstrates through the use of the chorus, how boosting ones confidence usually fulfils ones ego leading to hubris.', type: 'amber', comment: 'Only body paragraph - barely started' }],
+                    2: [{ text: 'Exceeding your limits of power leads to hubris. Not knowing who yeilds the true power leads to ones fate. Ones fate shows they have no power.', type: 'amber', comment: 'Vague statements without explanation' }],
+                    3: [{ text: '"Oh Oedipus, king of the Land, our greatest power!"', type: 'amber', comment: 'Quote from question - no explanation of its significance' }]
                 }
             },
             feedback: [
@@ -932,13 +930,13 @@ Ultimately Mandel explores the concepts of art and go and merry while attributin
         styleB: {
             justification: {
                 grade: 8,
-                text: '<b>Highly sophisticated</b> <cite data-cite="1" data-type="green"></cite> language analysis and <b>ambitious conceptual thinking</b>. <cite data-cite="2" data-type="green"></cite> <b>Clarity</b> <cite data-cite="4" data-type="amber"></cite> and <b>task focus</b> <cite data-cite="3" data-type="amber"></cite> are inconsistent.',
+                text: '<b>Highly sophisticated</b> <cite data-cite="1" data-type="green"></cite> language analysis and <b>ambitious conceptual thinking</b>. <cite data-cite="2" data-type="green"></cite> <b>Clarity</b> <cite data-cite="3" data-type="amber"></cite> and <b>task focus</b> <cite data-cite="4" data-type="amber"></cite> are inconsistent.',
                 reasoning: 'Impressive vocabulary and analytical sophistication demonstrate high-level understanding. Inconsistent clarity and occasional drift from task focus prevent full marks.',
                 highlights: {
                     1: [{ text: 'salvific', type: 'green', comment: 'Highly sophisticated vocabulary' }, { text: 'paratactic', type: 'green', comment: 'Advanced terminology' }, { text: 'semantic reduction', type: 'green', comment: 'Sophisticated language analysis' }],
                     2: [{ text: 'functions as paradox', type: 'green', comment: 'Ambitious conceptual thinking' }, { text: 'creates antithesis which indicts a pre-collapse value system', type: 'green', comment: 'Complex conceptual work' }],
-                    3: [{ text: 'Mandel develops the moral necessity of authentic connection', type: 'amber', comment: 'Task focus drifts from "art and memory" to "connection"' }],
-                    4: [{ text: 'By alligning diction - spectacle verbs versus cure verbs - with Mendl consequence, Mendl positions her audience to value empathy and communal obligation compared to fame and technology void comforts.', type: 'amber', comment: 'Clarity is inconsistent - meaning obscured' }]
+                    3: [{ text: 'By alligning diction - spectacle verbs versus cure verbs - with Mendl consequence, Mendl positions her audience to value empathy and communal obligation compared to fame and technology void comforts.', type: 'amber', comment: 'Clarity is inconsistent - meaning obscured' }],
+                    4: [{ text: 'Mandel develops the moral necessity of authentic connection', type: 'amber', comment: 'Task focus drifts from "art and memory" to "connection"' }]
                 }
             },
             feedback: [

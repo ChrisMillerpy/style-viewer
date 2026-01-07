@@ -129,12 +129,18 @@
         // Render question as text
         document.getElementById('essay-question').textContent = data.question;
         
-        // Render essay text with highlight markers (both justification and feedback highlights)
+        // Calculate citation offset: count max justification citation number
         const justificationHighlights = styleData.justification?.highlights || {};
-        renderEssayText(data.text, styleData.highlights, justificationHighlights);
+        const justificationOffset = Object.keys(justificationHighlights).length > 0 
+            ? Math.max(...Object.keys(justificationHighlights).map(Number)) 
+            : 0;
         
-        // Render feedback with citations
-        renderFeedback(styleData.feedback, styleData.justification);
+        // Render essay text with highlight markers (both justification and feedback highlights)
+        // Feedback highlights need to be offset by justification count
+        renderEssayText(data.text, styleData.highlights, justificationHighlights, justificationOffset);
+        
+        // Render feedback with citations (pass offset for continuous numbering)
+        renderFeedback(styleData.feedback, styleData.justification, justificationOffset);
         
         // Setup click handlers
         setupCitationHandlers();
@@ -167,8 +173,9 @@
     }
     
     // Render essay text and prepare highlights
-    // justificationHighlights: highlights for justification section (prefixed with 'j')
-    function renderEssayText(text, highlights, justificationHighlights = {}) {
+    // justificationHighlights: highlights for justification section
+    // feedbackOffset: number to add to feedback highlight IDs for continuous numbering
+    function renderEssayText(text, highlights, justificationHighlights = {}, feedbackOffset = 0) {
         const essayContent = document.getElementById('essay-content');
         
         // Build HTML with hidden highlights
@@ -177,17 +184,18 @@
         // Flatten highlights and sort by length (longest first) to avoid nested replacements
         const flatHighlights = [];
         
-        // Add justification highlights with 'j' prefix
+        // Add justification highlights (use original numbers 1, 2, 3...)
         Object.entries(justificationHighlights).forEach(([id, highlightArray]) => {
             highlightArray.forEach(highlight => {
-                flatHighlights.push({ id: 'j' + id, ...highlight });
+                flatHighlights.push({ id: id, ...highlight });
             });
         });
         
-        // Add feedback highlights (no prefix)
+        // Add feedback highlights with offset for continuous numbering
         Object.entries(highlights).forEach(([id, highlightArray]) => {
             highlightArray.forEach(highlight => {
-                flatHighlights.push({ id, ...highlight });
+                const offsetId = String(Number(id) + feedbackOffset);
+                flatHighlights.push({ id: offsetId, ...highlight });
             });
         });
         
@@ -224,7 +232,8 @@
     let currentGrade = 5;
     
     // Render feedback with citation circles
-    function renderFeedback(feedbackSections, justification) {
+    // feedbackOffset: number to add to feedback citation IDs for continuous numbering
+    function renderFeedback(feedbackSections, justification, feedbackOffset = 0) {
         const feedbackContent = document.getElementById('feedback-content');
         
         let html = '';
@@ -252,8 +261,8 @@
             html += '</div>';
             html += '<p class="text-xs text-gray-400 mb-2 italic">Tip: (This isn\'t shown to the student)</p>';
             
-            // Justification content with citations (use j prefix for justification citations)
-            const processedJustification = processCiteTags(justification.text || '', 'j');
+            // Justification content with citations (no offset, use original numbers)
+            const processedJustification = processCiteTags(justification.text || '', '', 0);
             html += '<div class="text-sm text-gray-800 leading-relaxed justification-content">' + processedJustification + '</div>';
             
             html += '</div>';
@@ -273,8 +282,8 @@
                 html += `<h4 class="text-sm font-bold text-gray-900 mb-1">${section.title}</h4>`;
             }
             
-            // Process content to convert <cite> tags to citation circles
-            const processedContent = processCiteTags(section.content);
+            // Process content to convert <cite> tags to citation circles (with offset)
+            const processedContent = processCiteTags(section.content, '', feedbackOffset);
             html += `<div class="text-sm text-gray-900 leading-relaxed feedback-content-text">${processedContent}</div>`;
             
             html += '</div>';
@@ -284,8 +293,9 @@
     }
     
     // Process <cite> tags into citation circles
-    // prefix: optional prefix for citation IDs (e.g., 'j' for justification)
-    function processCiteTags(content, prefix = '') {
+    // prefix: optional prefix for citation IDs (e.g., 'j' for justification) - deprecated, kept for compatibility
+    // offset: number to add to citation IDs for continuous numbering
+    function processCiteTags(content, prefix = '', offset = 0) {
         // Check if content has any <cite> tags or color spans - if not, return as-is without wrapping in divs
         if (!/<cite/.test(content) && !/<span class="text-/.test(content)) {
             return content;
@@ -309,14 +319,15 @@
             let processedLine = line.replace(/<cite data-cite="(\d+)" data-type="(green|amber)">(.*?)<\/cite>/g, 
                 (match, citeId, type, text) => {
                     const color = type === 'green' ? 'bg-emerald-500' : 'bg-amber-500';
-                    const fullCiteId = prefix + citeId;
+                    const displayId = Number(citeId) + offset;
+                    const dataId = String(displayId); // ID used for highlight matching
                     if (text === '') {
                         // Empty cite tag = just the circle
-                        return `<span class="citation-circle ${color}" data-cite="${fullCiteId}" data-type="${type}">${citeId}</span>`;
+                        return `<span class="citation-circle ${color}" data-cite="${dataId}" data-type="${type}">${displayId}</span>`;
                     } else {
                         // Has text = text + circle
                         const textColor = type === 'green' ? 'citation-text-green' : 'citation-text-amber';
-                        return `<span class="citation-wrapper ${textColor}">${text} <span class="citation-circle ${color}" data-cite="${fullCiteId}" data-type="${type}">${citeId}</span></span>`;
+                        return `<span class="citation-wrapper ${textColor}">${text} <span class="citation-circle ${color}" data-cite="${dataId}" data-type="${type}">${displayId}</span></span>`;
                     }
                 }
             );
