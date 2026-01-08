@@ -9,6 +9,8 @@
     let activeHighlight = null;
     let feedbackRevealed = false;
     let currentGrade = 5;
+    let teacherPredictedGrade = null;
+    let edexiaGrade = 5;
     let globalListenersAdded = false;
     
     // Initialize the page
@@ -26,10 +28,34 @@
             });
         });
         
+        // Teacher grade input controls
+        setupTeacherGradeInput();
+        
         // Reveal feedback button
         document.getElementById('reveal-feedback-btn').addEventListener('click', () => {
             revealFeedback();
         });
+    }
+    
+    // Setup teacher grade input handlers
+    function setupTeacherGradeInput() {
+        const gradeNumberRow = document.getElementById('grade-number-row');
+        
+        if (gradeNumberRow) {
+            gradeNumberRow.addEventListener('click', (e) => {
+                const btn = e.target.closest('.grade-number');
+                if (!btn) return;
+                
+                const grade = parseInt(btn.dataset.grade);
+                teacherPredictedGrade = grade;
+                
+                // Update selected state
+                gradeNumberRow.querySelectorAll('.grade-number').forEach(b => {
+                    b.classList.remove('selected');
+                });
+                btn.classList.add('selected');
+            });
+        }
     }
     
     // Switch to a different example
@@ -118,8 +144,18 @@
     
     // Hide feedback and show reveal button
     function hideFeedback() {
-        document.getElementById('feedback-reveal-state').classList.remove('hidden');
-        document.getElementById('feedback-shown-state').classList.add('hidden');
+        // Show grade bar, hide sidebar
+        document.getElementById('grade-bar').classList.remove('hidden');
+        document.getElementById('feedback-sidebar').classList.remove('revealed');
+        
+        // Reset teacher predicted grade - no pre-selection
+        teacherPredictedGrade = null;
+        const gradeNumberRow = document.getElementById('grade-number-row');
+        if (gradeNumberRow) {
+            gradeNumberRow.querySelectorAll('.grade-number').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+        }
         
         // Remove all preview highlights
         document.querySelectorAll('.essay-highlight').forEach(h => {
@@ -130,11 +166,33 @@
     // Show feedback and hide reveal button
     function revealFeedback() {
         feedbackRevealed = true;
-        document.getElementById('feedback-reveal-state').classList.add('hidden');
-        document.getElementById('feedback-shown-state').classList.remove('hidden');
+        
+        // Hide grade bar, show sidebar
+        document.getElementById('grade-bar').classList.add('hidden');
+        document.getElementById('feedback-sidebar').classList.add('revealed');
+        
+        // Update the grade comparison with the teacher's predicted grade
+        updateGradeComparisonOnReveal();
         
         // Apply preview highlights to all highlights
         applyPreviewHighlights();
+    }
+    
+    // Update grade comparison UI when reveal happens
+    function updateGradeComparisonOnReveal() {
+        // Default to 5 if no grade selected
+        if (teacherPredictedGrade === null) {
+            teacherPredictedGrade = 5;
+        }
+        currentGrade = teacherPredictedGrade;
+        
+        const gradeDisplay = document.getElementById('grade-display');
+        if (gradeDisplay) {
+            gradeDisplay.textContent = currentGrade;
+        }
+        
+        // Update the comparison state
+        updateGradeComparison();
     }
     
     // Apply light preview highlights to all highlights
@@ -172,17 +230,11 @@
     function renderContent(essayText, data) {
         activeHighlight = null;
         
-        // Calculate citation offset from justification highlights
-        const justificationHighlights = data.justification?.highlights || {};
-        const justificationOffset = Object.keys(justificationHighlights).length > 0 
-            ? Math.max(...Object.keys(justificationHighlights).map(Number)) 
-            : 0;
-        
         // Render essay text with highlight markers
-        renderEssayText(essayText, data.highlights, justificationHighlights, justificationOffset);
+        renderEssayText(essayText, data.highlights);
         
         // Render feedback with citations
-        renderFeedback(data.feedback, data.justification, justificationOffset);
+        renderFeedback(data.feedback, data.justification);
         
         // Setup click handlers
         setupCitationHandlers();
@@ -192,18 +244,11 @@
     }
     
     // Render essay text and prepare highlights
-    function renderEssayText(text, highlights, justificationHighlights = {}, feedbackOffset = 0) {
+    function renderEssayText(text, highlights) {
         const essayContent = document.getElementById('essay-content');
         
         let processedText = text;
         const flatHighlights = [];
-        
-        // Add justification highlights
-        Object.entries(justificationHighlights).forEach(([id, highlightArray]) => {
-            highlightArray.forEach(highlight => {
-                flatHighlights.push({ id: id, ...highlight });
-            });
-        });
         
         // Add feedback highlights
         Object.entries(highlights).forEach(([id, highlightArray]) => {
@@ -240,23 +285,28 @@
     }
     
     // Render feedback with citation circles
-    function renderFeedback(feedbackSections, justification, feedbackOffset = 0) {
+    function renderFeedback(feedbackSections, justification) {
         const feedbackContent = document.getElementById('feedback-content');
         
         let html = '';
         
-        // Render grade at the top if present
+        // Render grade comparison UI at the top
         if (justification) {
-            currentGrade = justification.grade || 5;
+            edexiaGrade = justification.grade || 5;
+            currentGrade = teacherPredictedGrade; // Start with teacher's grade
             
-            // Grade row - clean, no border
-            html += '<div class="flex items-center gap-2 mb-5">';
-            html += '<span class="text-base font-semibold text-gray-600">Grade:</span>';
-            html += '<span id="grade-display" class="text-2xl font-bold text-gray-900">' + currentGrade + '</span>';
-            html += '<div class="flex flex-col text-gray-500 text-sm leading-none ml-1">';
-            html += '<span id="grade-up" class="grade-adjust-btn hover:text-purple-600 cursor-pointer">▲</span>';
-            html += '<span id="grade-down" class="grade-adjust-btn hover:text-purple-600 cursor-pointer">▼</span>';
-            html += '</div>';
+            const gradeDiff = Math.abs(currentGrade - edexiaGrade);
+            let diffClass = 'diff-match';
+            if (gradeDiff === 0) diffClass = 'diff-match';
+            else if (gradeDiff <= 2) diffClass = 'diff-close';
+            else diffClass = 'diff-far';
+            
+            html += '<div class="grade-row">';
+            html += '<span class="grade-label">Grade:</span>';
+            html += '<button id="grade-down" class="grade-btn">−</button>';
+            html += '<span id="grade-display" class="grade-value">' + currentGrade + '</span>';
+            html += '<button id="grade-up" class="grade-btn">+</button>';
+            html += '<span class="edexia-suggestion ' + diffClass + '" id="edexia-suggestion">✨' + edexiaGrade + '</span>';
             html += '</div>';
         }
         
@@ -271,8 +321,24 @@
                 html += `<h4 class="text-sm font-bold text-gray-900 mb-1">${section.title}</h4>`;
             }
             
-            const processedContent = processCiteTags(section.content, '', 0);
-            html += `<div class="text-sm text-gray-900 leading-relaxed feedback-content-text">${processedContent}</div>`;
+            // Handle new points array format
+            if (section.points && section.points.length > 0) {
+                html += '<div class="feedback-chips-container">';
+                section.points.forEach((point, pointIndex) => {
+                    const chipClass = point.type === 'green' ? 'feedback-chip-green' : 'feedback-chip-amber';
+                    html += `<div class="feedback-chip ${chipClass}" data-cite="${point.citeId}" data-type="${point.type}" data-section="${index}" data-point="${pointIndex}">`;
+                    html += `<span class="feedback-chip-text">${point.text}</span>`;
+                    html += `<button class="feedback-chip-delete" title="Remove">×</button>`;
+                    html += '</div>';
+                });
+                // Add "+" button to add custom feedback
+                html += `<button class="feedback-add-btn" data-section="${index}" title="Add custom feedback">+</button>`;
+                html += '</div>';
+            } else if (section.content) {
+                // Fallback for sections with content string (like Next Steps)
+                const processedContent = processCiteTags(section.content);
+                html += `<div class="text-sm text-gray-900 leading-relaxed feedback-content-text">${processedContent}</div>`;
+            }
             
             html += '</div>';
         });
@@ -291,6 +357,7 @@
                 if (currentGrade < 10) {
                     currentGrade++;
                     gradeDisplay.textContent = currentGrade;
+                    updateGradeComparison();
                 }
             };
             
@@ -298,59 +365,57 @@
                 if (currentGrade > 1) {
                     currentGrade--;
                     gradeDisplay.textContent = currentGrade;
+                    updateGradeComparison();
                 }
             };
         }
     }
     
+    // Update grade comparison UI when grade changes
+    function updateGradeComparison() {
+        const gradeDiff = Math.abs(currentGrade - edexiaGrade);
+        const edexiaSuggestion = document.getElementById('edexia-suggestion');
+        
+        if (edexiaSuggestion) {
+            // Update color class based on difference
+            edexiaSuggestion.classList.remove('diff-match', 'diff-close', 'diff-far');
+            if (gradeDiff === 0) {
+                edexiaSuggestion.classList.add('diff-match');
+            } else if (gradeDiff <= 2) {
+                edexiaSuggestion.classList.add('diff-close');
+            } else {
+                edexiaSuggestion.classList.add('diff-far');
+            }
+        }
+    }
+    
     // Process <cite> tags into citation circles
-    function processCiteTags(content, prefix = '', offset = 0) {
+    function processCiteTags(content) {
         if (!/<cite/.test(content) && !/<span class="text-/.test(content)) {
             return content;
         }
         
-        const lines = content.split('\n');
-        
-        const processedLines = lines.map(line => {
-            if (!line.trim()) return '';
-            
-            const hasGreen = /<cite data-cite="\d+" data-type="green">/.test(line);
-            const hasAmber = /<cite data-cite="\d+" data-type="amber">/.test(line);
-            const hasGreenSpan = /<span class="(text-green|citation-text-green)">/.test(line);
-            const hasAmberSpan = /<span class="(text-amber|citation-text-amber)">/.test(line);
-            
-            let processedLine = line.replace(/<cite data-cite="(\d+)" data-type="(green|amber)">(.*?)<\/cite>/g, 
-                (match, citeId, type, text) => {
-                    const color = type === 'green' ? 'bg-emerald-500' : 'bg-amber-500';
-                    const displayId = Number(citeId) + offset;
-                    const dataId = String(displayId);
-                    if (text === '') {
-                        return `<span class="citation-circle ${color}" data-cite="${dataId}" data-type="${type}">${displayId}</span>`;
-                    } else {
-                        const textColor = type === 'green' ? 'citation-text-green' : 'citation-text-amber';
-                        return `<span class="citation-wrapper ${textColor}">${text} <span class="citation-circle ${color}" data-cite="${dataId}" data-type="${type}">${displayId}</span></span>`;
-                    }
-                }
-            );
-            
-            if (line.startsWith(' - ')) {
-                if (hasGreen || hasGreenSpan) {
-                    return `<div class="feedback-point feedback-positive">${processedLine}</div>`;
-                } else if (hasAmber || hasAmberSpan) {
-                    return `<div class="feedback-point feedback-constructive">${processedLine}</div>`;
+        // Replace cite tags with citation circles
+        let processedContent = content.replace(/<cite data-cite="(\d+)" data-type="(green|amber)">(.*?)<\/cite>/g, 
+            (match, citeId, type, text) => {
+                const color = type === 'green' ? 'bg-emerald-500' : 'bg-amber-500';
+                if (text === '') {
+                    return `<span class="citation-circle ${color}" data-cite="${citeId}" data-type="${type}">${citeId}</span>`;
+                } else {
+                    const textColor = type === 'green' ? 'citation-text-green' : 'citation-text-amber';
+                    return `<span class="citation-wrapper ${textColor}">${text} <span class="citation-circle ${color}" data-cite="${citeId}" data-type="${type}">${citeId}</span></span>`;
                 }
             }
-            
-            return `<div class="feedback-point">${processedLine}</div>`;
-        });
+        );
         
-        return processedLines.join('');
+        return processedContent;
     }
     
     // Setup citation click handlers
     function setupCitationHandlers() {
         const citations = document.querySelectorAll('.citation-circle');
         const highlights = document.querySelectorAll('.essay-highlight');
+        const feedbackChips = document.querySelectorAll('.feedback-chip');
         
         citations.forEach(citation => {
             citation.addEventListener('click', (e) => {
@@ -370,12 +435,45 @@
             });
         });
         
+        // Handle feedback chip clicks
+        feedbackChips.forEach(chip => {
+            chip.addEventListener('click', (e) => {
+                // Don't trigger if clicking delete button
+                if (e.target.classList.contains('feedback-chip-delete')) {
+                    return;
+                }
+                e.stopPropagation();
+                e.preventDefault();
+                const citeId = chip.getAttribute('data-cite');
+                toggleHighlight(citeId, chip);
+            });
+        });
+        
+        // Handle delete button clicks
+        const deleteButtons = document.querySelectorAll('.feedback-chip-delete');
+        deleteButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                const chip = btn.closest('.feedback-chip');
+                if (chip) {
+                    chip.style.opacity = '0';
+                    chip.style.transform = 'translateX(-10px)';
+                    setTimeout(() => {
+                        chip.remove();
+                    }, 200);
+                }
+            });
+        });
+        
         // Only add document-level listeners once
         if (!globalListenersAdded) {
             globalListenersAdded = true;
             
             document.addEventListener('click', (e) => {
-                if (!e.target.closest('.citation-circle') && !e.target.closest('.essay-highlight')) {
+                if (!e.target.closest('.citation-circle') && 
+                    !e.target.closest('.essay-highlight') &&
+                    !e.target.closest('.feedback-chip')) {
                     deactivateHighlight();
                 }
             });
@@ -389,13 +487,19 @@
     }
     
     // Toggle highlight visibility
-    function toggleHighlight(highlightId) {
+    function toggleHighlight(highlightId, clickedChip = null) {
         if (activeHighlight === highlightId) {
             deactivateHighlight();
             return;
         }
         
         deactivateHighlight();
+        
+        // Activate the clicked chip (or find it by citeId)
+        const chip = clickedChip || document.querySelector(`.feedback-chip[data-cite="${highlightId}"]`);
+        if (chip) {
+            chip.classList.add('active');
+        }
         
         document.querySelectorAll('.essay-highlight').forEach(h => {
             h.classList.remove('preview');
@@ -623,6 +727,11 @@
             c.classList.remove('active');
         });
         
+        // Also deactivate feedback chips
+        document.querySelectorAll('.feedback-chip').forEach(chip => {
+            chip.classList.remove('active');
+        });
+        
         activeHighlight = null;
     }
     
@@ -642,4 +751,3 @@
         attachScrollListener();
     }
 })();
-
