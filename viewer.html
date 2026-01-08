@@ -35,13 +35,17 @@
                 <div class="text-xs font-semibold">Example</div>
                 <div class="text-2xl font-bold">67</div>
             </button>
-            <button class="example-sidebar-btn active" data-example="example87">
+            <button class="example-sidebar-btn" data-example="example87">
                 <div class="text-xs font-semibold">Example</div>
                 <div class="text-2xl font-bold">87</div>
             </button>
             <button class="example-sidebar-btn" data-example="example95">
                 <div class="text-xs font-semibold">Example</div>
                 <div class="text-2xl font-bold">95</div>
+            </button>
+            <button class="example-sidebar-btn active" data-example="SAC">
+                <div class="text-xs font-semibold">Example</div>
+                <div class="text-2xl font-bold">SAC</div>
             </button>
         </aside>
 
@@ -57,22 +61,10 @@
                     </div>
                 </div>
                 
-                <!-- Bottom Grade Bar - Inside essay column -->
+                <!-- Bottom Grade Bar - Inside essay column (rendered dynamically) -->
                 <div id="grade-bar" class="grade-bar">
-                    <div class="grade-bar-content">
-                        <span class="grade-bar-label">Grade:</span>
-                        <div class="grade-number-row" id="grade-number-row">
-                            <button class="grade-number" data-grade="1">1</button>
-                            <button class="grade-number" data-grade="2">2</button>
-                            <button class="grade-number" data-grade="3">3</button>
-                            <button class="grade-number" data-grade="4">4</button>
-                            <button class="grade-number" data-grade="5">5</button>
-                            <button class="grade-number" data-grade="6">6</button>
-                            <button class="grade-number" data-grade="7">7</button>
-                            <button class="grade-number" data-grade="8">8</button>
-                            <button class="grade-number" data-grade="9">9</button>
-                            <button class="grade-number" data-grade="10">10</button>
-                        </div>
+                    <div class="grade-bar-content" id="grade-bar-content">
+                        <!-- Rendered by app.js based on format -->
                     </div>
                     <button id="reveal-feedback-btn" class="reveal-btn-corner">Reveal →</button>
                 </div>

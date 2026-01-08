@@ -3,15 +3,17 @@
     'use strict';
     
     // Available examples - order matters for sidebar display
-    const EXAMPLES = ['example06', 'example22', 'example66', 'example67', 'example87', 'example95'];
+    const EXAMPLES = ['example06', 'example22', 'example66', 'example67', 'example87', 'example95', 'SAC'];
     
-    let currentExample = 'example87';
+    let currentExample = 'SAC';
     let activeHighlight = null;
     let feedbackRevealed = false;
     let currentGrade = 5;
     let teacherPredictedGrade = null;
     let edexiaGrade = 5;
     let globalListenersAdded = false;
+    let currentFormat = 'exam'; // 'exam' or 'sac'
+    let maxGrade = 10;
     
     // Initialize the page
     function init() {
@@ -180,9 +182,9 @@
     
     // Update grade comparison UI when reveal happens
     function updateGradeComparisonOnReveal() {
-        // Default to 5 if no grade selected
+        // Default based on format if no grade selected
         if (teacherPredictedGrade === null) {
-            teacherPredictedGrade = 5;
+            teacherPredictedGrade = currentFormat === 'sac' ? 20 : 5;
         }
         currentGrade = teacherPredictedGrade;
         
@@ -230,17 +232,96 @@
     function renderContent(essayText, data) {
         activeHighlight = null;
         
+        // Set format and max grade
+        currentFormat = data.format || 'exam';
+        maxGrade = (data.justification && data.justification.maxGrade) || 10;
+        
+        // Render the grade bar based on format
+        renderGradeBar(currentFormat, maxGrade);
+        
         // Render essay text with highlight markers
         renderEssayText(essayText, data.highlights);
         
         // Render feedback with citations
-        renderFeedback(data.feedback, data.justification);
+        renderFeedback(data.feedback, data.justification, currentFormat);
         
         // Setup click handlers
         setupCitationHandlers();
         
         // Setup grade adjustment buttons
         setupGradeButtons();
+        
+        // Setup band selectors for SAC format
+        if (currentFormat === 'sac') {
+            setupBandSelectors();
+        }
+    }
+    
+    // Render the grade bar based on format
+    function renderGradeBar(format, max) {
+        const gradeBarContent = document.getElementById('grade-bar-content');
+        if (!gradeBarContent) return;
+        
+        let html = '<span class="grade-bar-label">Grade:</span>';
+        
+        if (format === 'sac') {
+            // SAC format: simple input field
+            html += '<div class="grade-input-wrapper">';
+            html += '<input type="text" class="grade-input" id="grade-bar-input" placeholder="—" maxlength="2">';
+            html += '<span class="grade-input-max">/' + max + '</span>';
+            html += '</div>';
+        } else {
+            // Exam format: 10 number buttons
+            html += '<div class="grade-number-row" id="grade-number-row">';
+            for (let i = 1; i <= max; i++) {
+                html += '<button class="grade-number" data-grade="' + i + '">' + i + '</button>';
+            }
+            html += '</div>';
+        }
+        
+        gradeBarContent.innerHTML = html;
+        
+        // Setup handlers based on format
+        if (format === 'sac') {
+            setupGradeBarInput(max);
+        } else {
+            setupTeacherGradeInput();
+        }
+    }
+    
+    // Setup grade bar input for SAC format
+    function setupGradeBarInput(max) {
+        const input = document.getElementById('grade-bar-input');
+        if (!input) return;
+        
+        // Initialize teacher predicted grade as null (not entered yet)
+        teacherPredictedGrade = null;
+        
+        input.addEventListener('input', () => {
+            // Only allow numbers
+            input.value = input.value.replace(/[^0-9]/g, '');
+            
+            let value = parseInt(input.value);
+            if (!isNaN(value)) {
+                if (value > max) {
+                    input.value = max;
+                    value = max;
+                }
+                if (value < 1 && input.value !== '') {
+                    input.value = 1;
+                    value = 1;
+                }
+                teacherPredictedGrade = value;
+            } else {
+                teacherPredictedGrade = null;
+            }
+        });
+        
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                input.blur();
+            }
+        });
     }
     
     // Render essay text and prepare highlights
@@ -285,26 +366,32 @@
     }
     
     // Render feedback with citation circles
-    function renderFeedback(feedbackSections, justification) {
+    function renderFeedback(feedbackSections, justification, format) {
         const feedbackContent = document.getElementById('feedback-content');
+        const isSac = format === 'sac';
         
         let html = '';
         
         // Render grade comparison UI at the top
         if (justification) {
             edexiaGrade = justification.grade || 5;
-            currentGrade = teacherPredictedGrade; // Start with teacher's grade
+            const gradeMax = justification.maxGrade || 10;
+            currentGrade = teacherPredictedGrade || (isSac ? 20 : 5); // Default based on format
             
             const gradeDiff = Math.abs(currentGrade - edexiaGrade);
+            const closeThreshold = isSac ? 5 : 2; // Adjust threshold for SAC
             let diffClass = 'diff-match';
             if (gradeDiff === 0) diffClass = 'diff-match';
-            else if (gradeDiff <= 2) diffClass = 'diff-close';
+            else if (gradeDiff <= closeThreshold) diffClass = 'diff-close';
             else diffClass = 'diff-far';
             
             html += '<div class="grade-row">';
             html += '<span class="grade-label">Grade:</span>';
             html += '<button id="grade-down" class="grade-btn">−</button>';
+            html += '<div class="grade-value-wrapper">';
             html += '<span id="grade-display" class="grade-value">' + currentGrade + '</span>';
+            html += '<span class="grade-max">/' + gradeMax + '</span>';
+            html += '</div>';
             html += '<button id="grade-up" class="grade-btn">+</button>';
             html += '<span class="edexia-suggestion ' + diffClass + '" id="edexia-suggestion">✨' + edexiaGrade + '</span>';
             html += '</div>';
@@ -313,19 +400,75 @@
         feedbackSections.forEach((section, index) => {
             html += '<div class="feedback-subsection mb-4">';
             
-            if (section.subtitle) {
-                html += `<p class="text-xs text-gray-500 mb-1 font-normal">${section.subtitle}</p>`;
-            }
-            
-            if (section.title) {
-                html += `<h4 class="text-sm font-bold text-gray-900 mb-1">${section.title}</h4>`;
+            // For SAC format, show band selector for criteria sections (not Next Steps)
+            if (isSac && section.band) {
+                html += '<div class="criterion-header">';
+                html += '<div class="criterion-title-row">';
+                html += `<h4 class="text-sm font-bold text-gray-900">${section.title}</h4>`;
+                if (section.helpText || section.keySkills || section.bandDescriptions) {
+                    html += `<button class="criterion-help-btn" data-section="${index}">?</button>`;
+                }
+                html += '</div>';
+                html += '<div class="band-selector" data-section="' + index + '">';
+                const bands = ['Very Low', 'Low', 'Medium', 'High', 'Very High'];
+                bands.forEach(band => {
+                    const isSelected = section.band === band;
+                    const bandClass = getBandClass(band);
+                    html += `<button class="band-btn ${bandClass} ${isSelected ? 'selected' : ''}" data-band="${band}">${band}</button>`;
+                });
+                html += '</div>';
+                html += '</div>';
+                // Help panel with rubric table (hidden by default)
+                if (section.helpText || section.keySkills || section.bandDescriptions) {
+                    html += `<div class="criterion-help-panel hidden" data-section="${index}">`;
+                    // Plain English explanation at top
+                    if (section.helpText) {
+                        html += `<p class="criterion-help-text">${section.helpText}</p>`;
+                    }
+                    // Rubric table
+                    if (section.keySkills && section.bandDescriptions) {
+                        html += '<div class="rubric-table-wrapper">';
+                        html += '<p class="rubric-source">From VCAA Performance Descriptors:</p>';
+                        html += '<table class="rubric-table">';
+                        html += '<thead><tr>';
+                        html += '<th class="rubric-th-skills">Key Skills</th>';
+                        bands.forEach(band => {
+                            const isCurrentBand = section.band === band;
+                            html += `<th class="rubric-th-band ${isCurrentBand ? 'rubric-current-band' : ''}">${band}</th>`;
+                        });
+                        html += '</tr></thead>';
+                        html += '<tbody><tr>';
+                        html += `<td class="rubric-td-skills">${section.keySkills}</td>`;
+                        bands.forEach(band => {
+                            const isCurrentBand = section.band === band;
+                            const desc = section.bandDescriptions[band] || '';
+                            html += `<td class="rubric-td-band ${isCurrentBand ? 'rubric-current-band' : ''}">${desc}</td>`;
+                        });
+                        html += '</tr></tbody>';
+                        html += '</table>';
+                        html += '</div>';
+                    }
+                    html += '</div>';
+                }
+            } else {
+                // Standard format
+                if (section.subtitle) {
+                    html += `<p class="text-xs text-gray-500 mb-1 font-normal">${section.subtitle}</p>`;
+                }
+                
+                if (section.title) {
+                    html += `<h4 class="text-sm font-bold text-gray-900 mb-1">${section.title}</h4>`;
+                }
             }
             
             // Handle new points array format
             if (section.points && section.points.length > 0) {
                 html += '<div class="feedback-chips-container">';
                 section.points.forEach((point, pointIndex) => {
-                    const chipClass = point.type === 'green' ? 'feedback-chip-green' : 'feedback-chip-amber';
+                    let chipClass = 'feedback-chip-red'; // default
+                    if (point.type === 'green') chipClass = 'feedback-chip-green';
+                    else if (point.type === 'yellow') chipClass = 'feedback-chip-yellow';
+                    else if (point.type === 'red') chipClass = 'feedback-chip-red';
                     html += `<div class="feedback-chip ${chipClass}" data-cite="${point.citeId}" data-type="${point.type}" data-section="${index}" data-point="${pointIndex}">`;
                     html += `<span class="feedback-chip-text">${point.text}</span>`;
                     html += `<button class="feedback-chip-delete" title="Remove">×</button>`;
@@ -346,6 +489,59 @@
         feedbackContent.innerHTML = html;
     }
     
+    // Get CSS class for band level
+    function getBandClass(band) {
+        switch(band) {
+            case 'Very Low': return 'band-very-low';
+            case 'Low': return 'band-low';
+            case 'Medium': return 'band-medium';
+            case 'High': return 'band-high';
+            case 'Very High': return 'band-very-high';
+            default: return '';
+        }
+    }
+    
+    // Setup band selector handlers for SAC format
+    function setupBandSelectors() {
+        document.querySelectorAll('.band-selector').forEach(selector => {
+            selector.addEventListener('click', (e) => {
+                const btn = e.target.closest('.band-btn');
+                if (!btn) return;
+                
+                // Update selection within this selector
+                selector.querySelectorAll('.band-btn').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+            });
+        });
+        
+        // Setup help button handlers
+        document.querySelectorAll('.criterion-help-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const sectionIndex = btn.getAttribute('data-section');
+                const helpPanel = document.querySelector(`.criterion-help-panel[data-section="${sectionIndex}"]`);
+                
+                if (helpPanel) {
+                    // Close all other panels
+                    document.querySelectorAll('.criterion-help-panel').forEach(panel => {
+                        if (panel !== helpPanel) {
+                            panel.classList.add('hidden');
+                        }
+                    });
+                    document.querySelectorAll('.criterion-help-btn').forEach(b => {
+                        if (b !== btn) {
+                            b.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle this panel
+                    helpPanel.classList.toggle('hidden');
+                    btn.classList.toggle('active');
+                }
+            });
+        });
+    }
+    
     // Setup grade adjustment button handlers
     function setupGradeButtons() {
         const gradeUp = document.getElementById('grade-up');
@@ -354,7 +550,7 @@
         
         if (gradeUp && gradeDown && gradeDisplay) {
             gradeUp.onclick = () => {
-                if (currentGrade < 10) {
+                if (currentGrade < maxGrade) {
                     currentGrade++;
                     gradeDisplay.textContent = currentGrade;
                     updateGradeComparison();
@@ -368,20 +564,73 @@
                     updateGradeComparison();
                 }
             };
+            
+            // Make grade display clickable for direct editing
+            makeGradeEditable(gradeDisplay, (newGrade) => {
+                currentGrade = newGrade;
+                gradeDisplay.textContent = currentGrade;
+                updateGradeComparison();
+            });
         }
+    }
+    
+    // Make a grade display element editable on click
+    function makeGradeEditable(element, onUpdate) {
+        element.style.cursor = 'pointer';
+        element.title = 'Click to edit';
+        
+        element.addEventListener('click', () => {
+            const currentValue = parseInt(element.textContent);
+            const input = document.createElement('input');
+            input.type = 'number';
+            input.min = '1';
+            input.max = maxGrade.toString();
+            input.value = currentValue;
+            input.className = 'grade-edit-input';
+            
+            // Replace the span with input
+            const originalDisplay = element.style.display;
+            element.style.display = 'none';
+            element.parentNode.insertBefore(input, element.nextSibling);
+            input.focus();
+            input.select();
+            
+            const finishEditing = () => {
+                let newValue = parseInt(input.value);
+                if (isNaN(newValue) || newValue < 1) newValue = 1;
+                if (newValue > maxGrade) newValue = maxGrade;
+                
+                input.remove();
+                element.style.display = originalDisplay || '';
+                onUpdate(newValue);
+            };
+            
+            input.addEventListener('blur', finishEditing);
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    finishEditing();
+                }
+                if (e.key === 'Escape') {
+                    input.value = currentValue;
+                    finishEditing();
+                }
+            });
+        });
     }
     
     // Update grade comparison UI when grade changes
     function updateGradeComparison() {
         const gradeDiff = Math.abs(currentGrade - edexiaGrade);
         const edexiaSuggestion = document.getElementById('edexia-suggestion');
+        const closeThreshold = currentFormat === 'sac' ? 5 : 2;
         
         if (edexiaSuggestion) {
             // Update color class based on difference
             edexiaSuggestion.classList.remove('diff-match', 'diff-close', 'diff-far');
             if (gradeDiff === 0) {
                 edexiaSuggestion.classList.add('diff-match');
-            } else if (gradeDiff <= 2) {
+            } else if (gradeDiff <= closeThreshold) {
                 edexiaSuggestion.classList.add('diff-close');
             } else {
                 edexiaSuggestion.classList.add('diff-far');
@@ -515,11 +764,18 @@
                 const encodedComment = highlight.getAttribute('data-comment-encoded');
                 
                 highlight.classList.add('active');
-                highlight.classList.add(type === 'green' ? 'highlight-green' : 'highlight-amber');
+                // Add correct highlight class based on type
+                if (type === 'green') highlight.classList.add('highlight-green');
+                else if (type === 'yellow') highlight.classList.add('highlight-yellow');
+                else highlight.classList.add('highlight-red');
                 
                 if (encodedComment) {
                     const bubble = document.createElement('div');
-                    bubble.className = `highlight-bubble ${type === 'green' ? 'bubble-green' : 'bubble-amber'}`;
+                    // Add correct bubble class based on type
+                    let bubbleClass = 'bubble-red';
+                    if (type === 'green') bubbleClass = 'bubble-green';
+                    else if (type === 'yellow') bubbleClass = 'bubble-yellow';
+                    bubble.className = `highlight-bubble ${bubbleClass}`;
                     const decodedString = decodeURIComponent(escape(atob(encodedComment)));
                     bubble.textContent = decodedString;
                     

@@ -389,18 +389,32 @@ span.citation-text-amber,
     box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.3);
 }
 
-.feedback-chip-amber {
+.feedback-chip-yellow {
     background-color: rgba(254, 243, 199, 0.6);
     color: #b45309;
 }
 
-.feedback-chip-amber:hover {
+.feedback-chip-yellow:hover {
     background-color: rgba(254, 243, 199, 1);
 }
 
-.feedback-chip-amber.active {
+.feedback-chip-yellow.active {
     background-color: #fef3c7;
     box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3);
+}
+
+.feedback-chip-red {
+    background-color: rgba(254, 226, 226, 0.6);
+    color: #b91c1c;
+}
+
+.feedback-chip-red:hover {
+    background-color: rgba(254, 226, 226, 1);
+}
+
+.feedback-chip-red.active {
+    background-color: #fee2e2;
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.3);
 }
 
 /* Delete button on chips */
@@ -441,9 +455,14 @@ span.citation-text-amber,
     color: #047857;
 }
 
-.feedback-chip-amber .feedback-chip-delete:hover {
+.feedback-chip-yellow .feedback-chip-delete:hover {
     background: rgba(245, 158, 11, 0.15);
     color: #b45309;
+}
+
+.feedback-chip-red .feedback-chip-delete:hover {
+    background: rgba(239, 68, 68, 0.15);
+    color: #b91c1c;
 }
 
 /* Add feedback button */
@@ -485,8 +504,12 @@ span.citation-text-amber,
     background-color: rgba(209, 250, 229, 0.4);
 }
 
-.essay-highlight.preview[data-type="amber"] {
+.essay-highlight.preview[data-type="yellow"] {
     background-color: rgba(254, 243, 199, 0.4);
+}
+
+.essay-highlight.preview[data-type="red"] {
+    background-color: rgba(254, 226, 226, 0.4);
 }
 
 /* Active state - full color when clicked */
@@ -500,9 +523,14 @@ span.citation-text-amber,
     box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
 }
 
-.essay-highlight.active.highlight-amber {
+.essay-highlight.active.highlight-yellow {
     background-color: #fef3c7;
     box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+}
+
+.essay-highlight.active.highlight-red {
+    background-color: #fee2e2;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25);
 }
 
 /* Speech Bubble Styles */
@@ -607,21 +635,38 @@ span.citation-text-amber,
     border-bottom: 8px solid #10b981;
 }
 
-.bubble-amber {
+.bubble-yellow {
     background-color: #f59e0b;
 }
 
-/* Amber arrows for top positions */
-.bubble-amber.bubble-pos-top-center::after,
-.bubble-amber.bubble-pos-top-left::after,
-.bubble-amber.bubble-pos-top-right::after,
-.bubble-amber:not([class*="bubble-pos-"])::after {
+/* Yellow arrows for top positions */
+.bubble-yellow.bubble-pos-top-center::after,
+.bubble-yellow.bubble-pos-top-left::after,
+.bubble-yellow.bubble-pos-top-right::after,
+.bubble-yellow:not([class*="bubble-pos-"])::after {
     border-top: 8px solid #f59e0b;
 }
 
-/* Amber arrow for bottom position */
-.bubble-amber.bubble-pos-bottom-center::after {
+/* Yellow arrow for bottom position */
+.bubble-yellow.bubble-pos-bottom-center::after {
     border-bottom: 8px solid #f59e0b;
+}
+
+.bubble-red {
+    background-color: #ef4444;
+}
+
+/* Red arrows for top positions */
+.bubble-red.bubble-pos-top-center::after,
+.bubble-red.bubble-pos-top-left::after,
+.bubble-red.bubble-pos-top-right::after,
+.bubble-red:not([class*="bubble-pos-"])::after {
+    border-top: 8px solid #ef4444;
+}
+
+/* Red arrow for bottom position */
+.bubble-red.bubble-pos-bottom-center::after {
+    border-bottom: 8px solid #ef4444;
 }
 
 @keyframes bubbleAppear {
@@ -805,7 +850,7 @@ span.citation-text-amber,
     transition: opacity 0.3s ease;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
 }
 
 .grade-bar.hidden {
@@ -817,6 +862,11 @@ span.citation-text-amber,
     display: flex;
     align-items: center;
     gap: 16px;
+}
+
+.grade-bar .reveal-btn-corner {
+    position: absolute;
+    right: 20px;
 }
 
 .grade-bar-label {
@@ -884,6 +934,49 @@ span.citation-text-amber,
     transform: translateY(0);
 }
 
+/* Grade Input for SAC format */
+.grade-input-wrapper {
+    display: flex;
+    align-items: baseline;
+    gap: 1px;
+    background: linear-gradient(135deg, #f8f7ff 0%, #f3f1ff 100%);
+    padding: 6px 12px 6px 14px;
+    border-radius: 12px;
+    border: 2px solid #e9e5ff;
+    transition: all 0.2s ease;
+}
+
+.grade-input-wrapper:focus-within {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+}
+
+.grade-input {
+    width: 44px;
+    font-size: 26px;
+    font-weight: 800;
+    color: #5b21b6;
+    text-align: center;
+    border: none;
+    background: transparent;
+    outline: none;
+    padding: 0;
+    caret-color: #8b5cf6;
+}
+
+.grade-input::placeholder {
+    color: #c4b5fd;
+    font-weight: 700;
+    opacity: 0.7;
+}
+
+.grade-input-max {
+    font-size: 14px;
+    font-weight: 700;
+    color: #a78bfa;
+    margin-bottom: 2px;
+}
+
 /* ===== SIDEBAR REVEAL ANIMATION ===== */
 .feedback-sidebar {
     width: 0;
@@ -925,6 +1018,33 @@ span.citation-text-amber,
     min-width: 40px;
     text-align: center;
     line-height: 1;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+
+.grade-value:hover {
+    opacity: 0.7;
+}
+
+/* Grade edit input */
+.grade-edit-input {
+    font-size: 32px;
+    font-weight: 800;
+    color: #5b21b6;
+    width: 60px;
+    text-align: center;
+    border: 2px solid #8b5cf6;
+    border-radius: 8px;
+    background: white;
+    outline: none;
+    padding: 2px;
+    -moz-appearance: textfield;
+}
+
+.grade-edit-input::-webkit-outer-spin-button,
+.grade-edit-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
 
 .grade-btn {
@@ -973,6 +1093,267 @@ span.citation-text-amber,
 .edexia-suggestion.diff-far {
     background: #fee2e2;
     color: #b91c1c;
+}
+
+.grade-value-wrapper {
+    display: flex;
+    align-items: baseline;
+    gap: 1px;
+}
+
+.grade-max {
+    font-size: 12px;
+    font-weight: 600;
+    color: #9ca3af;
+    margin-bottom: 4px;
+}
+
+/* ===== SAC BAND SELECTOR STYLES ===== */
+.criterion-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.criterion-header h4 {
+    margin: 0;
+}
+
+.criterion-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.criterion-help-btn {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid #d1d5db;
+    background: white;
+    color: #9ca3af;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.criterion-help-btn:hover {
+    border-color: #8b5cf6;
+    color: #8b5cf6;
+    background: #f5f3ff;
+}
+
+.criterion-help-btn.active {
+    border-color: #8b5cf6;
+    background: #8b5cf6;
+    color: white;
+}
+
+.criterion-help-panel {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 8px;
+    animation: slideDown 0.2s ease-out;
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.criterion-help-panel.hidden {
+    display: none;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.criterion-help-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    margin: 0 0 12px 0;
+    line-height: 1.4;
+}
+
+.criterion-rubric-text {
+    font-size: 11px;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.5;
+    font-style: italic;
+    padding-top: 8px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Rubric Table */
+.rubric-table-wrapper {
+    margin-top: 8px;
+    overflow-x: auto;
+}
+
+.rubric-source {
+    font-size: 10px;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 8px 0;
+}
+
+.rubric-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+    line-height: 1.35;
+}
+
+.rubric-table th,
+.rubric-table td {
+    border: 1px solid #e2e8f0;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.rubric-th-skills {
+    background: #f1f5f9;
+    font-weight: 700;
+    color: #334155;
+    width: 22%;
+}
+
+.rubric-th-band {
+    background: #f1f5f9;
+    font-weight: 600;
+    color: #475569;
+    text-align: center;
+    width: 15.6%;
+    font-size: 9px;
+}
+
+.rubric-td-skills {
+    background: #fafafa;
+    color: #475569;
+    font-weight: 500;
+}
+
+.rubric-td-band {
+    color: #64748b;
+}
+
+.rubric-current-band {
+    background: #fef3c7 !important;
+    color: #92400e !important;
+    font-weight: 600 !important;
+    border-color: #fbbf24 !important;
+}
+
+.band-selector {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.band-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: #f3f4f6;
+    color: #6b7280;
+}
+
+.band-btn:hover {
+    transform: scale(1.05);
+}
+
+.band-btn.selected {
+    transform: scale(1.05);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Very Low - Red */
+.band-btn.band-very-low {
+    background: #fef2f2;
+    color: #991b1b;
+    border-color: #fecaca;
+}
+
+.band-btn.band-very-low:hover,
+.band-btn.band-very-low.selected {
+    background: #fee2e2;
+    border-color: #f87171;
+}
+
+/* Low - Orange */
+.band-btn.band-low {
+    background: #fff7ed;
+    color: #9a3412;
+    border-color: #fed7aa;
+}
+
+.band-btn.band-low:hover,
+.band-btn.band-low.selected {
+    background: #ffedd5;
+    border-color: #fb923c;
+}
+
+/* Medium - Yellow */
+.band-btn.band-medium {
+    background: #fefce8;
+    color: #854d0e;
+    border-color: #fef08a;
+}
+
+.band-btn.band-medium:hover,
+.band-btn.band-medium.selected {
+    background: #fef9c3;
+    border-color: #facc15;
+}
+
+/* High - Light Green */
+.band-btn.band-high {
+    background: #f0fdf4;
+    color: #166534;
+    border-color: #bbf7d0;
+}
+
+.band-btn.band-high:hover,
+.band-btn.band-high.selected {
+    background: #dcfce7;
+    border-color: #4ade80;
+}
+
+/* Very High - Green */
+.band-btn.band-very-high {
+    background: #ecfdf5;
+    color: #065f46;
+    border-color: #a7f3d0;
+}
+
+.band-btn.band-very-high:hover,
+.band-btn.band-very-high.selected {
+    background: #d1fae5;
+    border-color: #34d399;
 }
 
 /* Inline color classes for non-citation colored text */
