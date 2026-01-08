@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Essay Feedback Viewer</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body class="bg-gray-50 min-h-screen">
     <nav class="bg-white shadow-sm border-b border-gray-200">
@@ -19,33 +19,29 @@
     <main class="w-full flex h-[calc(100vh-80px)]">
         <!-- Left Sidebar for Examples -->
         <aside class="w-20 bg-white border-r border-gray-200 flex flex-col items-center py-6 gap-3 overflow-y-auto">
-            <button class="example-sidebar-btn" data-example="example06">
+            <button class="example-sidebar-btn" data-example="06">
                 <div class="text-xs font-semibold">Example</div>
                 <div class="text-2xl font-bold">6</div>
             </button>
-            <button class="example-sidebar-btn" data-example="example22">
+            <button class="example-sidebar-btn" data-example="22">
                 <div class="text-xs font-semibold">Example</div>
                 <div class="text-2xl font-bold">22</div>
             </button>
-            <button class="example-sidebar-btn" data-example="example66">
+            <button class="example-sidebar-btn" data-example="66">
                 <div class="text-xs font-semibold">Example</div>
                 <div class="text-2xl font-bold">66</div>
             </button>
-            <button class="example-sidebar-btn" data-example="example67">
+            <button class="example-sidebar-btn" data-example="67">
                 <div class="text-xs font-semibold">Example</div>
                 <div class="text-2xl font-bold">67</div>
             </button>
-            <button class="example-sidebar-btn" data-example="example87">
+            <button class="example-sidebar-btn active" data-example="87">
                 <div class="text-xs font-semibold">Example</div>
                 <div class="text-2xl font-bold">87</div>
             </button>
-            <button class="example-sidebar-btn" data-example="example95">
+            <button class="example-sidebar-btn" data-example="95">
                 <div class="text-xs font-semibold">Example</div>
                 <div class="text-2xl font-bold">95</div>
-            </button>
-            <button class="example-sidebar-btn active" data-example="SAC">
-                <div class="text-xs font-semibold">Example</div>
-                <div class="text-2xl font-bold">SAC</div>
             </button>
         </aside>
 
@@ -73,7 +69,12 @@
             <!-- Feedback Sidebar - Hidden initially, slides in on reveal -->
             <div class="feedback-sidebar bg-white rounded-lg shadow-lg overflow-hidden" id="feedback-sidebar">
                 <div id="feedback-shown-state" class="h-full flex flex-col">
-                    <div class="flex-1 overflow-y-auto p-6">
+                    <div class="flex items-center justify-end p-3 border-b border-gray-100">
+                        <button id="export-btn" class="px-3 py-1.5 text-sm font-medium text-white bg-purple-600 hover:bg-purple-700 rounded-lg transition-colors shadow-sm">
+                            Export
+                        </button>
+                    </div>
+                    <div class="flex-1 overflow-y-auto p-6 pt-3">
                         <div id="feedback-content"></div>
                     </div>
                 </div>
@@ -81,7 +82,20 @@
         </div>
     </main>
 
-    <script src="app.js"></script>
+    <!-- Rubric Modal -->
+    <div id="rubric-modal" class="rubric-modal hidden">
+        <div class="rubric-modal-backdrop"></div>
+        <div class="rubric-modal-container">
+            <div class="rubric-modal-header">
+                <h3 class="rubric-modal-title">SAC Rubric</h3>
+                <button id="rubric-modal-close" class="rubric-modal-close">×</button>
+            </div>
+            <div id="rubric-modal-content" class="rubric-modal-body">
+                <!-- Dynamically populated by app.js -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=22"></script>
 </body>
 </html>
-
