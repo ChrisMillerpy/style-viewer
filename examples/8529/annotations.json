@@ -1,0 +1,75 @@
+{
+    "id": "8529",
+    "studentName": "Deiesi Blake",
+    "finalGrade": 7,
+    "sacGrade": 27,
+    "criteriaBands": {
+        "Ideas & Context": "High",
+        "Language Analysis": "Medium",
+        "Response to Topic": "High",
+        "Use of Evidence": "High",
+        "Structure & Expression": "Medium"
+    },
+    "feedback": [
+        {
+            "title": "Task Alignment",
+            "content": "The essay focuses consistently on authorial intent ('Sophocles explores', 'Sophocles demonstrates') and addresses the 'why' behind the text, linking themes of power and limitation to the audience's understanding."
+        },
+        {
+            "title": "Structure",
+            "content": "The structure is excellent. The introduction provides context and clear signposting. A standout feature is the paragraph sequencing and internal structure; the student successfully integrates evidence from two different characters (Oedipus and Jocasta) within the same paragraphs to support a single key idea. This synthesis is a hallmark of the 'Advanced' level."
+        },
+        {
+            "title": "Evidence & Commentary",
+            "points": [
+                {
+                    "text": "High volume of evidence (2-3 pieces per paragraph)",
+                    "type": "green",
+                    "highlights": []
+                },
+                {
+                    "text": "Analyzes specific text features (stage directions, nautical imagery, metaphors, dramatic irony)",
+                    "type": "green",
+                    "highlights": []
+                },
+                {
+                    "text": "Good eye for detail with Jocasta's 'turning sharply' and nautical imagery",
+                    "type": "green",
+                    "highlights": []
+                },
+                {
+                    "text": "Motif of 'running' is incorrect—pins were used to leave Oedipus to die, not prevent running",
+                    "type": "amber",
+                    "highlights": [
+                        { "text": "pinned his feet together to prevent him from \"running\"", "comment": "Incorrect claim - the pins were used to leave Oedipus to die, not to prevent running. Needs evidence." }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Expression",
+            "points": [
+                {
+                    "text": "Good use of metalanguage (hamartia, anagnorisis, hubristic)",
+                    "type": "green",
+                    "highlights": []
+                },
+                {
+                    "text": "Several awkward or misused vocabulary choices",
+                    "type": "amber",
+                    "highlights": [
+                        { "text": "exuberantly demonstrates", "comment": "Awkward word choice - 'exuberantly' doesn't fit here" },
+                        { "text": "active repetition", "comment": "Unclear phrasing - do you mean 'emphatic repetition'?" },
+                        { "text": "unjust sacrafice", "comment": "Spelling: sacrifice*" },
+                        { "text": "As a total", "comment": "Should be: 'In total' or 'Overall'" }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Next Steps",
+            "content": "This is the main area holding the essay back from a higher score. Focus on precision in vocabulary and phrasing. Ensure claims about motifs are supported by textual evidence."
+        }
+    ]
+}
+

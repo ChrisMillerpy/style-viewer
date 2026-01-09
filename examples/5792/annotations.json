@@ -1,0 +1,88 @@
+{
+    "id": "5792",
+    "studentName": "Scalise Adrian",
+    "finalGrade": 4,
+    "sacGrade": 18,
+    "criteriaBands": {
+        "Ideas & Context": "Medium",
+        "Language Analysis": "Low",
+        "Response to Topic": "Medium",
+        "Use of Evidence": "Medium",
+        "Structure & Expression": "Low"
+    },
+    "feedback": [
+        {
+            "title": "Task Alignment",
+            "points": [
+                {
+                    "text": "Good engagement with rationality vs hubris/emotion",
+                    "type": "green",
+                    "highlights": []
+                },
+                {
+                    "text": "Effective contrast between Oedipus and Creon",
+                    "type": "green",
+                    "highlights": []
+                },
+                {
+                    "text": "Good use of high-level vocabulary and context",
+                    "type": "green",
+                    "highlights": [
+                        { "text": "didactic", "comment": "Good metalanguage" },
+                        { "text": "hamartia", "comment": "Good use of Greek tragedy terminology" },
+                        { "text": "omniscient", "comment": "Appropriate vocabulary" },
+                        { "text": "ethos", "comment": "Good contextual term" }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Expression",
+            "points": [
+                {
+                    "text": "Frequent grammatical errors",
+                    "type": "amber",
+                    "highlights": []
+                },
+                {
+                    "text": "Sentence fragments throughout",
+                    "type": "amber",
+                    "highlights": [
+                        { "text": "To an extent attempts to see situation", "comment": "Fragment - missing subject. Try: 'The play, to an extent, attempts to show situations...'" }
+                    ]
+                },
+                {
+                    "text": "Spelling mistakes",
+                    "type": "amber",
+                    "highlights": [
+                        { "text": "intellegiance", "comment": "Spelling: intelligence*" },
+                        { "text": "sphynx", "comment": "Spelling: sphinx*" },
+                        { "text": "maner", "comment": "Spelling: manner*" }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Structure",
+            "points": [
+                {
+                    "text": "Introduction underdeveloped",
+                    "type": "amber",
+                    "highlights": []
+                },
+                {
+                    "text": "Conclusion is only a single sentence",
+                    "type": "amber",
+                    "highlights": [
+                        { "text": "Overall, Oedipus the King by Sophocles to an extent has rationality", "comment": "Conclusion needs expansion - summarize your key arguments" }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Next Steps",
+            "content": "Focus on proofreading for spelling and grammar. Develop your introduction and conclusion more fully. Even writing another full paragraph would boost your mark."
+        }
+    ]
+}
+

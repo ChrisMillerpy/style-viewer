@@ -1,0 +1,65 @@
+{
+    "id": "38795",
+    "studentName": "Julian Rogowski",
+    "finalGrade": 8,
+    "sacGrade": 31,
+    "criteriaBands": {
+        "Ideas & Context": "Very High",
+        "Language Analysis": "High",
+        "Response to Topic": "Medium",
+        "Use of Evidence": "High",
+        "Structure & Expression": "Medium"
+    },
+    "feedback": [
+        {
+            "title": "Task Alignment",
+            "content": "The essay demonstrates a strong grasp of the prompt, consistently linking betrayal to destruction and justice while maintaining a focus on authorial intent and audience reception (Advanced Task Alignment)."
+        },
+        {
+            "title": "Structure",
+            "content": "The structure is effective, with a clear thesis and logical progression of arguments (Advanced Structure)."
+        },
+        {
+            "title": "Evidence & Commentary",
+            "points": [
+                {
+                    "text": "Strong integration of specific text features",
+                    "type": "green",
+                    "highlights": []
+                },
+                {
+                    "text": "Good use of symbolism, hamartia, and deus ex machina",
+                    "type": "green",
+                    "highlights": []
+                },
+                {
+                    "text": "Analysis goes beyond plot summary",
+                    "type": "green",
+                    "highlights": []
+                },
+                {
+                    "text": "Evidence not always precisely selected for maximum impact",
+                    "type": "amber",
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "title": "Expression",
+            "points": [
+                {
+                    "text": "Occasionally clunky and passive phrasing",
+                    "type": "amber",
+                    "highlights": [
+                        { "text": "The passion one can gain, is displayed to be able to", "comment": "Clunky phrasing - try: 'Euripides shows that passion can...'" }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Next Steps",
+            "content": "While the analytical depth and authorial intent focus are exceptional, work on expression to achieve sophisticated flow. Ensure response stays tightly connected to the specific topic rather than being tangential."
+        }
+    ]
+}
+

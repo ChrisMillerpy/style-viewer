@@ -1,0 +1,96 @@
+{
+    "id": "5775",
+    "studentName": "Willis James",
+    "finalGrade": 6,
+    "sacGrade": 26,
+    "criteriaBands": {
+        "Ideas & Context": "High",
+        "Language Analysis": "Medium",
+        "Response to Topic": "High",
+        "Use of Evidence": "Medium",
+        "Structure & Expression": "Medium"
+    },
+    "feedback": [
+        {
+            "title": "Task Alignment",
+            "points": [
+                {
+                    "text": "Consistently focused on authorial intent",
+                    "type": "green",
+                    "highlights": [
+                        { "text": "Sophocles prompts", "comment": "Good - focusing on authorial intent" }
+                    ]
+                },
+                {
+                    "text": "Addresses the 'why' effectively through didactic teaching",
+                    "type": "green",
+                    "highlights": [
+                        { "text": "didactic teaching", "comment": "Good metalanguage use" }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Structure",
+            "points": [
+                {
+                    "text": "Strong introduction with relevant historical context",
+                    "type": "green",
+                    "highlights": [
+                        { "text": "Amidst the Pelopponesian war that saw a sophist movement", "comment": "Good historical context" }
+                    ]
+                },
+                {
+                    "text": "Clear thesis and logically sequenced body paragraphs",
+                    "type": "green",
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "title": "Evidence & Commentary",
+            "points": [
+                {
+                    "text": "Good use of embedded quotes and literary devices",
+                    "type": "green",
+                    "highlights": []
+                },
+                {
+                    "text": "Evidence often feels distracted from core argument",
+                    "type": "amber",
+                    "highlights": []
+                },
+                {
+                    "text": "Analysis lists techniques rather than building unified point",
+                    "type": "amber",
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "title": "Expression",
+            "points": [
+                {
+                    "text": "Vocabulary errors present",
+                    "type": "amber",
+                    "highlights": [
+                        { "text": "epanatheology", "comment": "Did you mean 'epanalepsis'?" },
+                        { "text": "Apon", "comment": "Spelling: Upon*" }
+                    ]
+                },
+                {
+                    "text": "Some clunky syntax",
+                    "type": "amber",
+                    "highlights": [
+                        { "text": "Sophocles implementation of a paradox within the characters, aids the readership", "comment": "Awkward - try: 'Sophocles's use of paradox helps readers...'" }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Next Steps",
+            "content": "Focus on deeper mechanistic unpacking of HOW techniques create meaning. Ensure evidence consistently progresses the core argument rather than listing techniques."
+        }
+    ]
+}
+

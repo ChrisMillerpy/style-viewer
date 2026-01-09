@@ -3,7 +3,7 @@
     'use strict';
     
     // Available examples - order matters for sidebar display
-    const EXAMPLES = ['06', '22', '66', '67', '87', '95'];
+    const EXAMPLES = ['06', '22', '66', '67', '87', '95', '8529', '38795', '5775', '5792'];
     const STORAGE_KEY = 'essayFeedbackViewerState';
     
     let currentExample = '87';
