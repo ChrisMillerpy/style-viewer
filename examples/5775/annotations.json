@@ -12,85 +12,70 @@
     },
     "feedback": [
         {
-            "title": "Task Alignment",
+            "title": "Coherent response to the topic",
             "points": [
                 {
                     "text": "Consistently focused on authorial intent",
                     "type": "green",
                     "highlights": [
-                        { "text": "Sophocles prompts", "comment": "Good - focusing on authorial intent" }
+                        { "text": "Sophocles prompts the readers and viewers", "comment": "Good - focusing on what Sophocles wants the audience to do" },
+                        { "text": "This play serves as a didactic teaching", "comment": "Strong authorial purpose framing" }
                     ]
                 },
-                {
-                    "text": "Addresses the 'why' effectively through didactic teaching",
-                    "type": "green",
-                    "highlights": [
-                        { "text": "didactic teaching", "comment": "Good metalanguage use" }
-                    ]
-                }
-            ]
-        },
-        {
-            "title": "Structure",
-            "points": [
                 {
                     "text": "Strong introduction with relevant historical context",
                     "type": "green",
                     "highlights": [
-                        { "text": "Amidst the Pelopponesian war that saw a sophist movement", "comment": "Good historical context" }
+                        { "text": "Amidst the Pelopponesian war that saw a sophist movement away from the ancient gods", "comment": "Excellent historical context relevant to themes" }
                     ]
-                },
-                {
-                    "text": "Clear thesis and logically sequenced body paragraphs",
-                    "type": "green",
-                    "highlights": []
                 }
             ]
         },
         {
-            "title": "Evidence & Commentary",
+            "title": "Understanding of the text",
             "points": [
                 {
-                    "text": "Good use of embedded quotes and literary devices",
+                    "text": "Good use of literary devices",
                     "type": "green",
-                    "highlights": []
+                    "highlights": [
+                        { "text": "the employment of a FOIL character Creon", "comment": "Good identification of foil" },
+                        { "text": "The motif of blindness", "comment": "Appropriate motif identification" },
+                        { "text": "adds dramatic irony, as the readers have context that the characters don't possess", "comment": "Good understanding of dramatic irony" }
+                    ]
                 },
                 {
-                    "text": "Evidence often feels distracted from core argument",
+                    "text": "Evidence feels distracted - lists techniques rather than building argument",
                     "type": "amber",
-                    "highlights": []
-                },
-                {
-                    "text": "Analysis lists techniques rather than building unified point",
-                    "type": "amber",
-                    "highlights": []
+                    "highlights": [
+                        { "text": "\"O triple roads, it all comes back\". The employment of the blind prophet and motif of crossroads, serve to diminish the leaders power", "comment": "Good quote but analysis lists techniques rather than building toward your argument about power limits" }
+                    ]
                 }
             ]
         },
         {
-            "title": "Expression",
+            "title": "Fluent expression",
             "points": [
                 {
-                    "text": "Vocabulary errors present",
+                    "text": "Vocabulary errors",
                     "type": "amber",
                     "highlights": [
-                        { "text": "epanatheology", "comment": "Did you mean 'epanalepsis'?" },
-                        { "text": "Apon", "comment": "Spelling: Upon*" }
+                        { "text": "epanatheology", "comment": "Did you mean 'epanalepsis'? This word doesn't exist" },
+                        { "text": "Apon increasing attempts", "comment": "Spelling: Upon*" }
                     ]
                 },
                 {
-                    "text": "Some clunky syntax",
+                    "text": "Clunky syntax disrupts flow",
                     "type": "amber",
                     "highlights": [
-                        { "text": "Sophocles implementation of a paradox within the characters, aids the readership", "comment": "Awkward - try: 'Sophocles's use of paradox helps readers...'" }
+                        { "text": "Sophocles implementation of a paradox within the characters, aids the readership", "comment": "Awkward - try: 'Sophocles's use of paradox helps readers...'" },
+                        { "text": "The exhibition of a leaders pride is established early", "comment": "Clunky - try: 'Oedipus's pride is established early when he...'" }
                     ]
                 }
             ]
         },
         {
             "title": "Next Steps",
-            "content": "Focus on deeper mechanistic unpacking of HOW techniques create meaning. Ensure evidence consistently progresses the core argument rather than listing techniques."
+            "content": "Focus on deeper mechanistic unpacking of HOW techniques create meaning rather than listing them. Ensure evidence consistently progresses your core argument. Proofread carefully for vocabulary errors."
         }
     ]
 }
-

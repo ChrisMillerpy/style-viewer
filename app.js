@@ -287,6 +287,21 @@
         document.getElementById('reveal-feedback-btn').addEventListener('click', () => {
             revealFeedback();
         });
+        
+        // Enter key to reveal feedback
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !feedbackRevealed) {
+                // Don't trigger if typing in an input or modal is open
+                const isInputActive = document.activeElement.tagName === 'INPUT' || 
+                                     document.activeElement.tagName === 'TEXTAREA' ||
+                                     document.activeElement.isContentEditable;
+                const isModalOpen = !document.getElementById('rubric-modal').classList.contains('hidden');
+                
+                if (!isInputActive && !isModalOpen) {
+                    revealFeedback();
+                }
+            }
+        });
     }
     
     // Setup rubric modal handlers

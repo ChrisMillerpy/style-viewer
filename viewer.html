@@ -12,13 +12,16 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
                 <h1 class="text-xl font-semibold text-gray-900">Essay Feedback Viewer</h1>
+                <button id="export-btn" class="px-3 py-1.5 text-sm font-medium text-white bg-purple-600 hover:bg-purple-700 rounded-lg transition-colors shadow-sm">
+                    Export
+                </button>
             </div>
         </div>
     </nav>
 
     <main class="w-full flex h-[calc(100vh-80px)]">
         <!-- Left Sidebar for Examples -->
-        <aside class="w-20 bg-white border-r border-gray-200 flex flex-col items-center py-6 gap-3 overflow-y-auto">
+        <aside class="w-28 bg-white border-r border-gray-200 flex flex-col items-center py-2 px-1 gap-2 overflow-y-auto">
             <button class="example-sidebar-btn" data-example="06">
                 <div class="text-xs font-semibold">Example</div>
                 <div class="text-2xl font-bold">6</div>
@@ -43,22 +46,21 @@
                 <div class="text-xs font-semibold">Example</div>
                 <div class="text-2xl font-bold">95</div>
             </button>
-            <div class="w-full border-t border-gray-200 my-2"></div>
             <button class="example-sidebar-btn" data-example="8529">
                 <div class="text-xs font-semibold">Blake</div>
-                <div class="text-lg font-bold">7/10</div>
+                <div class="text-lg font-bold">8529</div>
             </button>
             <button class="example-sidebar-btn" data-example="38795">
                 <div class="text-xs font-semibold">Julian</div>
-                <div class="text-lg font-bold">8/10</div>
+                <div class="text-lg font-bold">38795</div>
             </button>
             <button class="example-sidebar-btn" data-example="5775">
                 <div class="text-xs font-semibold">Willis</div>
-                <div class="text-lg font-bold">6/10</div>
+                <div class="text-lg font-bold">5775</div>
             </button>
             <button class="example-sidebar-btn" data-example="5792">
                 <div class="text-xs font-semibold">Scalise</div>
-                <div class="text-lg font-bold">4/10</div>
+                <div class="text-lg font-bold">5792</div>
             </button>
         </aside>
 
@@ -79,19 +81,14 @@
                     <div class="grade-bar-content" id="grade-bar-content">
                         <!-- Rendered by app.js based on format -->
                     </div>
-                    <button id="reveal-feedback-btn" class="reveal-btn-corner">Reveal →</button>
+                    <button id="reveal-feedback-btn" class="reveal-btn-corner">Reveal <kbd class="ml-1 px-1.5 py-0.5 text-xs bg-white/20 rounded">↵</kbd></button>
                 </div>
             </div>
 
             <!-- Feedback Sidebar - Hidden initially, slides in on reveal -->
             <div class="feedback-sidebar bg-white rounded-lg shadow-lg overflow-hidden" id="feedback-sidebar">
                 <div id="feedback-shown-state" class="h-full flex flex-col">
-                    <div class="flex items-center justify-end p-3 border-b border-gray-100">
-                        <button id="export-btn" class="px-3 py-1.5 text-sm font-medium text-white bg-purple-600 hover:bg-purple-700 rounded-lg transition-colors shadow-sm">
-                            Export
-                        </button>
-                    </div>
-                    <div class="flex-1 overflow-y-auto p-6 pt-3">
+                    <div class="flex-1 overflow-y-auto p-3">
                         <div id="feedback-content"></div>
                     </div>
                 </div>

@@ -12,64 +12,89 @@
     },
     "feedback": [
         {
-            "title": "Task Alignment",
-            "content": "The essay focuses consistently on authorial intent ('Sophocles explores', 'Sophocles demonstrates') and addresses the 'why' behind the text, linking themes of power and limitation to the audience's understanding."
-        },
-        {
-            "title": "Structure",
-            "content": "The structure is excellent. The introduction provides context and clear signposting. A standout feature is the paragraph sequencing and internal structure; the student successfully integrates evidence from two different characters (Oedipus and Jocasta) within the same paragraphs to support a single key idea. This synthesis is a hallmark of the 'Advanced' level."
-        },
-        {
-            "title": "Evidence & Commentary",
+            "title": "Coherent response to the topic",
             "points": [
                 {
-                    "text": "High volume of evidence (2-3 pieces per paragraph)",
+                    "text": "Consistent focus on authorial intent",
                     "type": "green",
-                    "highlights": []
-                },
-                {
-                    "text": "Analyzes specific text features (stage directions, nautical imagery, metaphors, dramatic irony)",
-                    "type": "green",
-                    "highlights": []
-                },
-                {
-                    "text": "Good eye for detail with Jocasta's 'turning sharply' and nautical imagery",
-                    "type": "green",
-                    "highlights": []
-                },
-                {
-                    "text": "Motif of 'running' is incorrect—pins were used to leave Oedipus to die, not prevent running",
-                    "type": "amber",
                     "highlights": [
-                        { "text": "pinned his feet together to prevent him from \"running\"", "comment": "Incorrect claim - the pins were used to leave Oedipus to die, not to prevent running. Needs evidence." }
+                        { "text": "Sophocles explores how characters overestimate", "comment": "Good - addressing authorial purpose" },
+                        { "text": "Sophocles implements this to showcase dramatic irony", "comment": "Strong authorial intent focus" },
+                        { "text": "Sophocles demonstrates to the Theban society", "comment": "Connecting author to audience" }
+                    ]
+                },
+                {
+                    "text": "Clear thesis linking power to downfall",
+                    "type": "green",
+                    "highlights": [
+                        { "text": "investigates the capacity of power within humanity itself", "comment": "Directly addresses the prompt" },
+                        { "text": "only the gods hold omnipotence", "comment": "Strong thematic focus on power limits" }
                     ]
                 }
             ]
         },
         {
-            "title": "Expression",
+            "title": "Understanding of the text",
             "points": [
                 {
-                    "text": "Good use of metalanguage (hamartia, anagnorisis, hubristic)",
+                    "text": "Excellent paragraph structure - synthesises multiple characters",
                     "type": "green",
-                    "highlights": []
+                    "highlights": [
+                        { "text": "Thus, the audience is provided how being too confident can lead to the hamartia of an individual such as Oedipus. Similarly, Jocasta had also thought", "comment": "Excellent - integrating Oedipus and Jocasta in same paragraph to support one idea. Advanced level synthesis." }
+                    ]
                 },
                 {
-                    "text": "Several awkward or misused vocabulary choices",
+                    "text": "High volume of evidence with specific text features",
+                    "type": "green",
+                    "highlights": [
+                        { "text": "\"turns sharply\" out of the scene, via stage direction", "comment": "Good eye for detail - analysing stage directions" },
+                        { "text": "\"a black sea of terror has overwhelmed him\". This use of nautical imagery", "comment": "Strong analysis of imagery" },
+                        { "text": "\"circling like a maddened beast\" as captured by the Messenger which is a metaphor", "comment": "Good identification of metaphor" }
+                    ]
+                },
+                {
+                    "text": "Incorrect claim about 'running' motif needs evidence",
                     "type": "amber",
                     "highlights": [
-                        { "text": "exuberantly demonstrates", "comment": "Awkward word choice - 'exuberantly' doesn't fit here" },
-                        { "text": "active repetition", "comment": "Unclear phrasing - do you mean 'emphatic repetition'?" },
-                        { "text": "unjust sacrafice", "comment": "Spelling: sacrifice*" },
+                        { "text": "she pinned his feet together to prevent him from \"running\"", "comment": "Incorrect - the pins were to leave Oedipus to die, not prevent running. This claim needs textual evidence." },
+                        { "text": "the tragedy utilises the motif of running", "comment": "The 'running' motif is not established in the text - unsupported interpretation" }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Fluent expression",
+            "points": [
+                {
+                    "text": "Good use of metalanguage",
+                    "type": "green",
+                    "highlights": [
+                        { "text": "hamartia", "comment": "Appropriate Greek tragedy terminology" },
+                        { "text": "anagnorisis", "comment": "Good metalanguage" },
+                        { "text": "dramatic irony", "comment": "Correct identification" }
+                    ]
+                },
+                {
+                    "text": "Awkward vocabulary disrupts flow",
+                    "type": "amber",
+                    "highlights": [
+                        { "text": "exuberantly demonstrates", "comment": "'Exuberantly' doesn't fit - try 'effectively' or 'powerfully'" },
+                        { "text": "active repetition", "comment": "Unclear - do you mean 'emphatic repetition' or 'anaphora'?" },
                         { "text": "As a total", "comment": "Should be: 'In total' or 'Overall'" }
+                    ]
+                },
+                {
+                    "text": "Fix spelling errors",
+                    "type": "amber",
+                    "highlights": [
+                        { "text": "unjust sacrafice", "comment": "Spelling: sacrifice*" }
                     ]
                 }
             ]
         },
         {
             "title": "Next Steps",
-            "content": "This is the main area holding the essay back from a higher score. Focus on precision in vocabulary and phrasing. Ensure claims about motifs are supported by textual evidence."
+            "content": "Expression is the main area holding this essay back from a higher score. Focus on precision in vocabulary and phrasing. Ensure claims about motifs are supported by clear textual evidence - avoid unconventional interpretations without backing them up."
         }
     ]
 }
-

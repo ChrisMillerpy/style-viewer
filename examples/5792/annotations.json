@@ -12,43 +12,56 @@
     },
     "feedback": [
         {
-            "title": "Task Alignment",
+            "title": "Coherent response to the topic",
             "points": [
                 {
                     "text": "Good engagement with rationality vs hubris/emotion",
                     "type": "green",
-                    "highlights": []
+                    "highlights": [
+                        { "text": "His passion overides his reason therefore showing no room for rational thinking", "comment": "Good - directly addressing the prompt's focus on rationality" },
+                        { "text": "Creon a man that is King due to his rationality", "comment": "Good contrast between rational and irrational" }
+                    ]
                 },
                 {
-                    "text": "Effective contrast between Oedipus and Creon",
-                    "type": "green",
-                    "highlights": []
-                },
-                {
-                    "text": "Good use of high-level vocabulary and context",
+                    "text": "Effective use of Oedipus/Creon contrast",
                     "type": "green",
                     "highlights": [
-                        { "text": "didactic", "comment": "Good metalanguage" },
-                        { "text": "hamartia", "comment": "Good use of Greek tragedy terminology" },
-                        { "text": "omniscient", "comment": "Appropriate vocabulary" },
-                        { "text": "ethos", "comment": "Good contextual term" }
+                        { "text": "Sophocles uses Creon as an example of a perfect pious Athenian male", "comment": "Good foil analysis" }
                     ]
                 }
             ]
         },
         {
-            "title": "Expression",
+            "title": "Understanding of the text",
             "points": [
                 {
-                    "text": "Frequent grammatical errors",
-                    "type": "amber",
-                    "highlights": []
+                    "text": "Good use of high-level vocabulary and context",
+                    "type": "green",
+                    "highlights": [
+                        { "text": "didactic", "comment": "Good metalanguage" },
+                        { "text": "hamartia of hubris", "comment": "Appropriate Greek tragedy terminology" },
+                        { "text": "the ethos of ancient Athens is that the gods are omniscient", "comment": "Good contextual understanding" }
+                    ]
                 },
+                {
+                    "text": "Underdeveloped conclusion",
+                    "type": "amber",
+                    "highlights": [
+                        { "text": "Overall, Oedipus the King by Sophocles to an extent has rationality in characters Creon and Tiresias but is also filled with irrational decisions by Oedipus.", "comment": "Conclusion is only one sentence - expand to summarise key arguments and restate thesis" }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Fluent expression",
+            "points": [
                 {
                     "text": "Sentence fragments throughout",
                     "type": "amber",
                     "highlights": [
-                        { "text": "To an extent attempts to see situation", "comment": "Fragment - missing subject. Try: 'The play, to an extent, attempts to show situations...'" }
+                        { "text": "Tragedy Oedipus the King by playwright Sophocles, first performed in the midst of the peloponnesian war.", "comment": "Fragment - no main verb. Try: 'The tragedy Oedipus the King was written by Sophocles...'" },
+                        { "text": "To an extent attempts to see situation in a calculated and sensible maner", "comment": "Fragment - missing subject. Try: 'The play shows characters attempting...'" },
+                        { "text": "Leading to Oedipus divine retribution", "comment": "Fragment - connect to previous sentence" }
                     ]
                 },
                 {
@@ -57,32 +70,16 @@
                     "highlights": [
                         { "text": "intellegiance", "comment": "Spelling: intelligence*" },
                         { "text": "sphynx", "comment": "Spelling: sphinx*" },
-                        { "text": "maner", "comment": "Spelling: manner*" }
-                    ]
-                }
-            ]
-        },
-        {
-            "title": "Structure",
-            "points": [
-                {
-                    "text": "Introduction underdeveloped",
-                    "type": "amber",
-                    "highlights": []
-                },
-                {
-                    "text": "Conclusion is only a single sentence",
-                    "type": "amber",
-                    "highlights": [
-                        { "text": "Overall, Oedipus the King by Sophocles to an extent has rationality", "comment": "Conclusion needs expansion - summarize your key arguments" }
+                        { "text": "maner", "comment": "Spelling: manner*" },
+                        { "text": "agressive", "comment": "Spelling: aggressive*" },
+                        { "text": "overides", "comment": "Spelling: overrides*" }
                     ]
                 }
             ]
         },
         {
             "title": "Next Steps",
-            "content": "Focus on proofreading for spelling and grammar. Develop your introduction and conclusion more fully. Even writing another full paragraph would boost your mark."
+            "content": "Focus on proofreading for spelling and grammar - read your essay aloud to catch sentence fragments. Develop your introduction and conclusion more fully. Even writing another full paragraph would boost your mark significantly."
         }
     ]
 }
-

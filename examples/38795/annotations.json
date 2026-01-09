@@ -12,54 +12,84 @@
     },
     "feedback": [
         {
-            "title": "Task Alignment",
-            "content": "The essay demonstrates a strong grasp of the prompt, consistently linking betrayal to destruction and justice while maintaining a focus on authorial intent and audience reception (Advanced Task Alignment)."
-        },
-        {
-            "title": "Structure",
-            "content": "The structure is effective, with a clear thesis and logical progression of arguments (Advanced Structure)."
-        },
-        {
-            "title": "Evidence & Commentary",
+            "title": "Coherent response to the topic",
             "points": [
                 {
-                    "text": "Strong integration of specific text features",
+                    "text": "Strong grasp of prompt - links betrayal to destruction and justice",
                     "type": "green",
-                    "highlights": []
+                    "highlights": [
+                        { "text": "highlights how the betrayal of a person encourages both destruction and justice", "comment": "Clear thesis addressing both aspects of prompt" },
+                        { "text": "Euripides highlights how grief and suffering are catalysed by betrayal", "comment": "Excellent synthesis of prompt themes" }
+                    ]
                 },
                 {
-                    "text": "Good use of symbolism, hamartia, and deus ex machina",
+                    "text": "Excellent focus on authorial intent and audience",
                     "type": "green",
-                    "highlights": []
+                    "highlights": [
+                        { "text": "Euripides invites the audience to consider if her actions were reasonable", "comment": "Strong audience positioning" },
+                        { "text": "This stage provides conflict and solace for the audience", "comment": "Sophisticated consideration of audience response" }
+                    ]
                 },
                 {
-                    "text": "Analysis goes beyond plot summary",
-                    "type": "green",
-                    "highlights": []
-                },
-                {
-                    "text": "Evidence not always precisely selected for maximum impact",
+                    "text": "Response sometimes drifts from specific topic",
                     "type": "amber",
-                    "highlights": []
+                    "highlights": [
+                        { "text": "because in Ancient Greece, they were primarily men, most would already be against Medea's actions", "comment": "This contextual point drifts from the specific focus on betrayal/destruction/justice" }
+                    ]
                 }
             ]
         },
         {
-            "title": "Expression",
+            "title": "Understanding of the text",
             "points": [
+                {
+                    "text": "Good integration of literary techniques",
+                    "type": "green",
+                    "highlights": [
+                        { "text": "The symbol of gold is used by Euripides to symbolise passion and power", "comment": "Good symbolism analysis" },
+                        { "text": "Medea's rage and grief were her hamartia", "comment": "Correct use of hamartia" },
+                        { "text": "the golden chariot acted as a deus ex machina", "comment": "Appropriate identification of dramatic device" }
+                    ]
+                },
+                {
+                    "text": "Clear signposting of essay structure",
+                    "type": "green",
+                    "highlights": [
+                        { "text": "This is achieved through the use of the Chorus as a voice of reason, historical context, metaphors, and hamartia", "comment": "Clear roadmap for reader" }
+                    ]
+                },
+                {
+                    "text": "Evidence selection could be sharper",
+                    "type": "amber",
+                    "highlights": [
+                        { "text": "\"seek refuge in [his] land\"", "comment": "This quote is less impactful - choose quotes that directly support your point" }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Fluent expression",
+            "points": [
+                {
+                    "text": "Generally sophisticated academic voice",
+                    "type": "green",
+                    "highlights": [
+                        { "text": "Euripides urges the audience to consider", "comment": "Consistent authorial intent framing" }
+                    ]
+                },
                 {
                     "text": "Occasionally clunky and passive phrasing",
                     "type": "amber",
                     "highlights": [
-                        { "text": "The passion one can gain, is displayed to be able to", "comment": "Clunky phrasing - try: 'Euripides shows that passion can...'" }
+                        { "text": "The passion one can gain, is displayed to be able to override reason", "comment": "Clunky - try: 'Euripides shows that passion can override reason'" },
+                        { "text": "can result in a seek for justice", "comment": "Awkward - 'seek' should be 'search' or rephrase" }
                     ]
                 }
             ]
         },
         {
             "title": "Next Steps",
-            "content": "While the analytical depth and authorial intent focus are exceptional, work on expression to achieve sophisticated flow. Ensure response stays tightly connected to the specific topic rather than being tangential."
+            "content": "The analytical depth and authorial intent focus are exceptional. To reach the highest band, work on expression to achieve more sophisticated flow, and ensure every paragraph stays tightly connected to the specific prompt rather than drifting into tangential context."
         }
     ]
 }
-

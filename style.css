@@ -231,8 +231,8 @@ html {
 
 /* Example Sidebar Button Styles */
 .example-sidebar-btn {
-    width: 60px;
-    height: 60px;
+    width: 72px;
+    height: 72px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -243,6 +243,15 @@ html {
     color: #6b7280;
     cursor: pointer;
     transition: all 0.2s;
+}
+
+.example-sidebar-btn .text-xs {
+    font-size: 12px;
+}
+
+.example-sidebar-btn .text-lg,
+.example-sidebar-btn .text-2xl {
+    font-size: 16px;
 }
 
 .example-sidebar-btn:hover {
