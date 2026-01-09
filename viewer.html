@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Essay Feedback Viewer</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style.css?v=23">
+    <link rel="stylesheet" href="style.css?v=31">
 </head>
 <body class="bg-gray-50 min-h-screen">
     <nav class="bg-white shadow-sm border-b border-gray-200">
@@ -96,16 +96,7 @@
         </div>
     </main>
 
-    <!-- Sidebar-first annotation mode toolbar -->
-    <div id="annotation-toolbar" class="annotation-toolbar hidden">
-        <input type="text" id="annotation-text-input" class="annotation-text-input" placeholder="Feedback text...">
-        <div class="annotation-type-toggle">
-            <button class="annotation-type-btn type-good" data-type="green" title="Keep">✓</button>
-            <button class="annotation-type-btn type-improve selected" data-type="amber" title="Improve">✎</button>
-        </div>
-        <button id="annotation-cancel-btn" class="annotation-cancel-btn" title="Cancel (Esc)">×</button>
-        <button id="annotation-done-btn" class="annotation-done-btn" title="Done (Enter)">✓</button>
-    </div>
+    <!-- Floating toolbar removed - using inline draft chips in sidebar instead -->
 
     <!-- Selection Popover for adding annotations -->
     <div id="selection-popover" class="selection-popover hidden">
@@ -115,11 +106,9 @@
         </div>
         <div class="selection-popover-content">
             <div class="selection-popover-section">
-                <label class="selection-popover-label">Criterion</label>
-                <div id="criterion-buttons" class="criterion-buttons"></div>
+                <textarea id="annotation-comment" class="annotation-comment-input" placeholder="Add a comment..." rows="3"></textarea>
             </div>
             <div class="selection-popover-section">
-                <label class="selection-popover-label">Type</label>
                 <div class="type-buttons">
                     <button class="type-btn type-btn-positive" data-type="green">
                         <span class="type-btn-icon">✓</span> Positive
@@ -130,13 +119,13 @@
                 </div>
             </div>
             <div class="selection-popover-section">
-                <label class="selection-popover-label">Comment <span class="optional-hint">(optional)</span></label>
-                <textarea id="annotation-comment" class="annotation-comment-input" placeholder="Add a comment..." rows="3"></textarea>
+                <label class="selection-popover-label">Criterion</label>
+                <div id="criterion-buttons" class="criterion-buttons"></div>
             </div>
         </div>
         <div class="selection-popover-footer">
             <span class="selection-popover-hint">Press <kbd>⌘</kbd>+<kbd>Enter</kbd> to add</span>
-            <button id="selection-popover-add" class="selection-popover-add-btn">Add</button>
+            <button id="selection-popover-add" class="selection-popover-add-btn" title="Select a criteria first">Add</button>
         </div>
     </div>
 
@@ -177,6 +166,6 @@
         </div>
     </div>
 
-    <script src="app.js?v=33"></script>
+    <script src="app.js?v=42"></script>
 </body>
 </html>

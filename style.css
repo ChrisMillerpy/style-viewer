@@ -683,6 +683,9 @@ body:has(.feedback-chip.active) #essay-content::selection {
     border-radius: 3px;
     cursor: pointer;
     position: relative;
+    /* Explicitly no styling until revealed */
+    background-color: transparent;
+    text-decoration: none;
 }
 
 /* Preview state - light background when feedback revealed */
@@ -690,21 +693,13 @@ body:has(.feedback-chip.active) #essay-content::selection {
     background-color: rgba(209, 250, 229, 0.4);
 }
 
-/* User-added highlights are more visible with underline */
-.essay-highlight.user-added {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 3px;
-}
-
+/* User-added highlights */
 .essay-highlight.user-added[data-type="green"] {
     background-color: rgba(167, 243, 208, 0.6) !important;
-    text-decoration-color: #10b981;
 }
 
 .essay-highlight.user-added[data-type="amber"] {
     background-color: rgba(253, 230, 138, 0.6) !important;
-    text-decoration-color: #f59e0b;
 }
 
 /* Flash animation when highlight is added */
@@ -739,6 +734,13 @@ body:has(.feedback-chip.active) #essay-content::selection {
 
 .essay-highlight.preview[data-type="amber"] {
     background-color: rgba(254, 243, 199, 0.4);
+}
+
+/* Selection preview - shows selected text while popover is open */
+.essay-highlight.selection-preview {
+    background-color: rgba(167, 139, 250, 0.35);
+    border-radius: 3px;
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.3);
 }
 
 /* Active state - full color when clicked */
@@ -1741,7 +1743,7 @@ body:has(.feedback-chip.active) #essay-content::selection {
 }
 
 .rubric-source {
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 600;
     color: #94a3b8;
     text-transform: uppercase;
@@ -1752,8 +1754,8 @@ body:has(.feedback-chip.active) #essay-content::selection {
 .rubric-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 10px;
-    line-height: 1.35;
+    font-size: 11px;
+    line-height: 1.4;
 }
 
 .rubric-table th,
@@ -1777,7 +1779,7 @@ body:has(.feedback-chip.active) #essay-content::selection {
     color: #475569;
     text-align: center;
     width: 15.6%;
-    font-size: 9px;
+    font-size: 10px;
 }
 
 .rubric-td-skills {
@@ -2057,9 +2059,6 @@ body:has(.feedback-chip.active) #essay-content::selection {
     align-items: center;
     gap: 6px;
     animation: toolbarSlideIn 0.15s ease-out;
-    /* Default position - will be overridden by JS */
-    top: 100px;
-    right: 20px;
 }
 
 .annotation-toolbar.hidden {
@@ -2197,6 +2196,173 @@ body:has(.feedback-chip.active) #essay-content::selection {
     cursor: not-allowed;
     transform: none;
     box-shadow: none;
+}
+
+/* Draft chip - inline editable feedback in sidebar */
+.draft-chip {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 12px 10px !important;
+    border: 2px dashed currentColor !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+    border-radius: 8px;
+    margin-bottom: 6px;
+}
+
+.draft-chip.feedback-chip-amber {
+    border-color: #f59e0b !important;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important;
+}
+
+.draft-chip.feedback-chip-green {
+    border-color: #10b981 !important;
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%) !important;
+}
+
+/* Close button - top right */
+.draft-close-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    line-height: 1;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: #9ca3af;
+    cursor: pointer;
+    transition: all 0.15s;
+    padding: 0;
+}
+
+.draft-close-btn:hover {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Row 1: Text input */
+.draft-row-1 {
+    width: 100%;
+}
+
+.draft-chip-input {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 13px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 6px;
+    background: white;
+    color: #374151;
+    outline: none;
+    font-family: inherit;
+}
+
+.draft-chip-input:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+.draft-chip-input::placeholder {
+    color: #9ca3af;
+}
+
+/* Row 2: Type buttons - full width */
+.draft-row-2 {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+}
+
+.draft-type-btn {
+    flex: 1;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.draft-type-btn[data-type="amber"] {
+    color: #b45309;
+}
+
+.draft-type-btn[data-type="amber"]:hover {
+    border-color: #fcd34d;
+    background: #fffbeb;
+}
+
+.draft-type-btn[data-type="amber"].selected {
+    border-color: #f59e0b;
+    background: #fef3c7;
+}
+
+.draft-type-btn[data-type="green"] {
+    color: #047857;
+}
+
+.draft-type-btn[data-type="green"]:hover {
+    border-color: #a7f3d0;
+    background: #ecfdf5;
+}
+
+.draft-type-btn[data-type="green"].selected {
+    border-color: #10b981;
+    background: #d1fae5;
+}
+
+/* Row 3: Hint + Save button */
+.draft-row-3 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.draft-hint {
+    font-size: 11px;
+    color: #6b7280;
+    font-style: italic;
+}
+
+.draft-save-btn {
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-left: auto;
+}
+
+.draft-save-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+}
+
+/* Highlighter pen cursor for annotation mode */
+.annotation-mode-amber,
+.annotation-mode-amber * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='rotate(-45 16 16)'%3E%3Crect x='12' y='4' width='8' height='20' rx='2' fill='%23f59e0b' stroke='%23b45309' stroke-width='1.5'/%3E%3Crect x='13' y='6' width='6' height='4' fill='%23fcd34d' rx='1'/%3E%3Cpath d='M14 24 L18 24 L16 30 Z' fill='%23f59e0b' stroke='%23b45309' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E") 4 28, crosshair !important;
+}
+
+.annotation-mode-green,
+.annotation-mode-green * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='rotate(-45 16 16)'%3E%3Crect x='12' y='4' width='8' height='20' rx='2' fill='%2310b981' stroke='%23047857' stroke-width='1.5'/%3E%3Crect x='13' y='6' width='6' height='4' fill='%2334d399' rx='1'/%3E%3Cpath d='M14 24 L18 24 L16 30 Z' fill='%2310b981' stroke='%23047857' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E") 4 28, crosshair !important;
 }
 
 /* ===== SELECTION POPOVER ===== */

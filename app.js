@@ -11,6 +11,9 @@
     let feedbackRevealed = false;
     let globalListenersAdded = false;
     
+    // Check if running on localhost - always reveal feedback on localhost
+    const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    
     // Dual grade system
     let teacherFinalGrade = null; // /10
     let teacherSacGrade = null;   // /40
@@ -373,7 +376,7 @@
         if (currentExample === exampleId) return;
         
         currentExample = exampleId;
-        feedbackRevealed = false;
+        feedbackRevealed = isLocalhost; // On localhost, always stay revealed
         updateExampleButtons();
         loadExample(exampleId);
         hideFeedback();
@@ -459,6 +462,12 @@
     
     // Hide feedback and show reveal button
     function hideFeedback() {
+        // On localhost, always reveal feedback immediately
+        if (isLocalhost) {
+            revealFeedback();
+            return;
+        }
+        
         // Show grade bar, hide sidebar
         document.getElementById('grade-bar').classList.remove('hidden');
         document.getElementById('feedback-sidebar').classList.remove('revealed');
@@ -582,6 +591,12 @@
         
         // Setup grade adjustment buttons
         setupGradeButtons();
+        
+        // On localhost, auto-reveal feedback after render
+        if (isLocalhost) {
+            feedbackRevealed = true;
+            revealFeedback();
+        }
     }
     
     // Extract highlights from nested feedback structure into flat map
@@ -1328,132 +1343,233 @@
         }
     }
     
-    // Add a new custom feedback chip - show annotation toolbar
+    // Add a new custom feedback chip - create inline draft in sidebar
     function addNewFeedbackChip(addButton, sectionIndex) {
-        // Show the annotation toolbar instead of creating inline chip
-        showAnnotationToolbar(parseInt(sectionIndex), addButton);
-        return; // Don't create inline chip
+        const chipsContainer = addButton.closest('.feedback-chips-container');
+        if (!chipsContainer) return;
         
-        /* OLD CODE - inline editing:
-        // Create a unique ID for the new feedback
-        const customId = 'custom-' + Date.now();
-        const section = currentData.feedback[sectionIndex];
-        const newPointIndex = section && section.points ? section.points.length : 0;
-        const citeId = `${sectionIndex}-${newPointIndex}`;
+        // Remove any existing draft chips first
+        const existingDraft = document.querySelector('.draft-chip');
+        if (existingDraft) existingDraft.remove();
         
-        // Create the chip element
-        const chip = document.createElement('div');
-        chip.className = 'feedback-chip feedback-chip-amber editing';
-        chip.setAttribute('data-cite', citeId);
-        chip.setAttribute('data-type', 'amber');
-        chip.setAttribute('data-section', sectionIndex);
-        chip.setAttribute('data-custom', 'true');
+        // Create the draft chip element (same format as existing chips)
+        const draftChip = document.createElement('div');
+        draftChip.className = 'feedback-chip feedback-chip-amber draft-chip editing';
+        draftChip.setAttribute('data-section', sectionIndex);
         
-        // Create chip content (CSS handles bullet via ::before)
-        chip.innerHTML = `
-            <input type="text" class="feedback-chip-input" placeholder="Type feedback..." autofocus>
-            <button class="feedback-chip-save" title="Save">✓</button>
-            <button class="feedback-chip-cancel" title="Cancel">×</button>
+        // Create the chip content with 3 rows + close button top right
+        draftChip.innerHTML = `
+            <button class="draft-close-btn" title="Cancel (Esc)">×</button>
+            <div class="draft-row-1">
+                <input type="text" class="draft-chip-input" placeholder="Type feedback...">
+            </div>
+            <div class="draft-row-2">
+                <button class="draft-type-btn selected" data-type="amber">✎ Improve</button>
+                <button class="draft-type-btn" data-type="green">✓ Keep</button>
+            </div>
+            <div class="draft-row-3">
+                <span class="draft-hint">Select text in essay to highlight</span>
+                <button class="draft-save-btn" title="Save (Enter)">Save</button>
+            </div>
         `;
         
         // Insert before the add button
-        addButton.parentNode.insertBefore(chip, addButton);
-        */
-        
-        const input = chip.querySelector('.feedback-chip-input');
-        const saveBtn = chip.querySelector('.feedback-chip-save');
-        const cancelBtn = chip.querySelector('.feedback-chip-cancel');
+        chipsContainer.insertBefore(draftChip, addButton);
         
         // Focus the input
-        setTimeout(() => input.focus(), 10);
+        const input = draftChip.querySelector('.draft-chip-input');
+        setTimeout(() => input.focus(), 50);
         
-        // Save handler
-        const saveNewFeedback = () => {
+        // Set up event handlers - use global toolbarAnnotationType for highlight sync
+        toolbarAnnotationType = 'amber';
+        toolbarSectionIndex = parseInt(sectionIndex);
+        pendingHighlights = []; // Reset pending highlights
+        
+        // Type toggle buttons
+        const typeButtons = draftChip.querySelectorAll('.draft-type-btn');
+        typeButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                typeButtons.forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                toolbarAnnotationType = btn.getAttribute('data-type');
+                
+                // Update chip color
+                draftChip.classList.remove('feedback-chip-amber', 'feedback-chip-green');
+                draftChip.classList.add(`feedback-chip-${toolbarAnnotationType}`);
+                
+                // Update cursor
+                updateAnnotationCursor(toolbarAnnotationType);
+            });
+        });
+        
+        // Save function
+        const saveDraft = () => {
             const text = input.value.trim();
-            if (text) {
-                // Add to the actual data (no highlights - annotation is optional)
-                if (section && section.points) {
-                    const newPoint = {
-                        text: text,
-                        type: 'amber',
-                        highlights: [] // Empty - no annotation required
-                    };
-                    section.points.push(newPoint);
-                }
-                
-                // Save to state for export tracking
-                saveCustomFeedback(sectionIndex, citeId, text);
-                
-                // Convert to regular chip (CSS handles bullet via ::before)
-                chip.classList.remove('editing');
+            if (!text) {
+                // Remove pending highlights from DOM
+                pendingHighlights.forEach(h => {
+                    if (h.element && h.element.parentNode) {
+                        const parent = h.element.parentNode;
+                        while (h.element.firstChild) {
+                            parent.insertBefore(h.element.firstChild, h.element);
+                        }
+                        h.element.remove();
+                    }
+                });
+                pendingHighlights = [];
+                draftChip.remove();
+                toolbarActive = false;
+                removeAnnotationCursor();
+                return;
+            }
+            
+            const section = currentData.feedback[sectionIndex];
+            if (!section || !section.points) {
+                draftChip.remove();
+                toolbarActive = false;
+                removeAnnotationCursor();
+                return;
+            }
+            
+            // Generate new point ID
+            const newPointIndex = section.points.length;
+            const citeId = `${sectionIndex}-${newPointIndex}`;
+            
+            // Create the permanent chip (same format as existing ones)
+            const chip = document.createElement('div');
+            chip.className = `feedback-chip feedback-chip-${toolbarAnnotationType} user-added`;
+            chip.setAttribute('data-cite', citeId);
+            chip.setAttribute('data-type', toolbarAnnotationType);
+            chip.setAttribute('data-section', sectionIndex);
+            chip.setAttribute('data-custom', 'true');
+            
                 chip.innerHTML = `
                     <span class="feedback-chip-text">${text}</span>
                     <button class="feedback-chip-edit" title="Edit">✎</button>
-                    <button class="feedback-chip-delete" title="Remove">×</button>
-                `;
-                
-                // Add event listeners to the new buttons
-                const editBtn = chip.querySelector('.feedback-chip-edit');
-                const deleteBtn = chip.querySelector('.feedback-chip-delete');
-                
-                // Add chip click handler for annotation selection mode (can add highlights later)
+                <button class="feedback-chip-delete" title="Delete">×</button>
+            `;
+            
+            // Replace draft chip with permanent chip
+            draftChip.replaceWith(chip);
+            
+            // Convert any pending highlights to permanent highlights for this chip
+            pendingHighlights.forEach(h => {
+                if (h.element) {
+                    h.element.setAttribute('data-highlight', citeId);
+                    h.element.classList.remove('toolbar-pending');
+                }
+            });
+            
+            // Add the point to the data
+            section.points.push({
+                text: text,
+                cite: pendingHighlights.map(h => h.text),
+                type: toolbarAnnotationType
+            });
+            
+            // Reset pending highlights
+            pendingHighlights = [];
+            
+            // Save to localStorage
+            saveCustomFeedback(sectionIndex, citeId, text);
+            
+            // Set up click handler for the new chip
                 chip.addEventListener('click', (e) => {
                     if (e.target.classList.contains('feedback-chip-delete') ||
-                        e.target.classList.contains('feedback-chip-edit') ||
-                        e.target.classList.contains('feedback-chip-input') ||
-                        chip.classList.contains('editing')) {
+                    e.target.classList.contains('feedback-chip-edit')) {
                         return;
                     }
                     e.stopPropagation();
-                    e.preventDefault();
-                    toggleHighlight(citeId, chip);
-                });
-                
-                editBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    e.preventDefault();
-                    enterEditMode(chip);
-                });
-                
+                toggleHighlight(citeId, chip);
+            });
+            
+            // Set up delete handler
+            const deleteBtn = chip.querySelector('.feedback-chip-delete');
+            if (deleteBtn) {
                 deleteBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    e.preventDefault();
-                    deleteCustomFeedback(sectionIndex, citeId);
-                    chip.style.opacity = '0';
-                    chip.style.transform = 'translateX(-10px)';
-                    setTimeout(() => chip.remove(), 200);
-                });
-            } else {
-                // No text, remove the chip
+                    if (confirm('Delete this feedback point?')) {
                 chip.remove();
+                        deleteCustomFeedback(sectionIndex, citeId);
+                    }
+                });
             }
+            
+            // Clean up
+            toolbarActive = false;
+            removeAnnotationCursor();
         };
         
-        // Cancel handler
-        const cancelNewFeedback = () => {
-            chip.remove();
-        };
-        
+        // Save button
+        const saveBtn = draftChip.querySelector('.draft-save-btn');
         saveBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            saveNewFeedback();
+            saveDraft();
         });
         
-        cancelBtn.addEventListener('click', (e) => {
+        // Close button (top right)
+        const closeBtn = draftChip.querySelector('.draft-close-btn');
+        closeBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            cancelNewFeedback();
+            // Remove pending highlights from DOM
+            pendingHighlights.forEach(h => {
+                if (h.element && h.element.parentNode) {
+                    const parent = h.element.parentNode;
+                    while (h.element.firstChild) {
+                        parent.insertBefore(h.element.firstChild, h.element);
+                    }
+                    h.element.remove();
+                }
+            });
+            pendingHighlights = [];
+            draftChip.remove();
+            toolbarActive = false;
+            removeAnnotationCursor();
         });
         
+        // Input key handlers
         input.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
+            if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();
-                saveNewFeedback();
+                saveDraft();
             } else if (e.key === 'Escape') {
                 e.preventDefault();
-                cancelNewFeedback();
+                // Remove pending highlights from DOM
+                pendingHighlights.forEach(h => {
+                    if (h.element && h.element.parentNode) {
+                        const parent = h.element.parentNode;
+                        while (h.element.firstChild) {
+                            parent.insertBefore(h.element.firstChild, h.element);
+                        }
+                        h.element.remove();
+                    }
+                });
+                pendingHighlights = [];
+                draftChip.remove();
+                toolbarActive = false;
+                removeAnnotationCursor();
             }
         });
+        
+        // Prevent clicks from bubbling
+        draftChip.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+        
+        // Apply highlighter cursor to essay
+        toolbarActive = true;
+        updateAnnotationCursor(toolbarAnnotationType);
     }
+    
+    // Remove the annotation cursor from essay
+    function removeAnnotationCursor() {
+        const essayContent = document.getElementById('essay-content');
+        if (essayContent) {
+            essayContent.classList.remove('annotation-mode-amber', 'annotation-mode-green');
+        }
+    }
+    
     
     // Save custom feedback to state
     function saveCustomFeedback(sectionIndex, customId, text) {
@@ -1651,6 +1767,27 @@
                     const sectionIndex = chip.getAttribute('data-section');
                     const isCustom = chip.getAttribute('data-custom') === 'true';
                     
+                    // Remove associated highlights and bubbles from the essay
+                    if (citeId) {
+                        const highlights = document.querySelectorAll(`.essay-highlight[data-highlight="${citeId}"]`);
+                        highlights.forEach(highlight => {
+                            // Remove any bubble first
+                            const bubble = highlight.querySelector('.highlight-bubble');
+                            if (bubble) bubble.remove();
+                            
+                            // Unwrap the highlight (keep the text, remove the span)
+                            const parent = highlight.parentNode;
+                            while (highlight.firstChild) {
+                                parent.insertBefore(highlight.firstChild, highlight);
+                            }
+                            parent.removeChild(highlight);
+                            parent.normalize();
+                        });
+                        
+                        // Also remove any floating bubbles with this citeId
+                        document.querySelectorAll(`.highlight-bubble[data-cite-id="${citeId}"]`).forEach(b => b.remove());
+                    }
+                    
                     chip.style.opacity = '0';
                     chip.style.transform = 'translateX(-10px)';
                     setTimeout(() => {
@@ -1696,12 +1833,13 @@
             document.addEventListener('click', (e) => {
                 // When toolbar is active, only close if clicking completely outside of allowed areas
                 if (toolbarActive) {
+                    const clickedDraftChip = e.target.closest('.draft-chip');
                     const clickedToolbar = e.target.closest('#annotation-toolbar');
                     const clickedEssay = e.target.closest('#essay-content') || e.target.closest('#essay-column') || e.target.closest('#essay-scroll-area');
                     const clickedAddBtn = e.target.closest('.feedback-add-btn');
                     
                     // Only close toolbar if clicking completely outside
-                    if (!clickedToolbar && !clickedEssay && !clickedAddBtn) {
+                    if (!clickedDraftChip && !clickedToolbar && !clickedEssay && !clickedAddBtn) {
                         hideAnnotationToolbar(true);
                     }
                     return; // Don't do anything else when toolbar is active
@@ -1787,6 +1925,11 @@
                     return;
                 }
                 
+                // Don't allow any highlighting before feedback is revealed
+                if (!feedbackRevealed) {
+                    return;
+                }
+                
                 // Check if toolbar mode is active (sidebar-first workflow)
                 if (toolbarActive) {
                     addToolbarHighlight(range.cloneRange(), selectedText);
@@ -1823,9 +1966,16 @@
     let pendingSelectionText = null;
     let selectedCriterionIndex = null;
     let selectedAnnotationType = 'amber';
+    let selectionPopoverOpen = false; // Prevent duplicate shows
+    let pendingSelectionHighlight = null; // Temporary highlight element to show selection
+    let selectionPopoverSetup = false; // Prevent duplicate setup
     
     // Setup selection popover event handlers
     function setupSelectionPopover() {
+        // Only setup once
+        if (selectionPopoverSetup) return;
+        selectionPopoverSetup = true;
+        
         const popover = document.getElementById('selection-popover');
         if (!popover) return;
         
@@ -1857,12 +2007,40 @@
         // Only show if feedback is revealed
         if (!feedbackRevealed) return;
         
+        // Prevent duplicate shows
+        if (selectionPopoverOpen) return;
+        
         const popover = document.getElementById('selection-popover');
         if (!popover) return;
         
         // Store the selection for later
         pendingSelectionRange = range.cloneRange();
         pendingSelectionText = selectedText;
+        
+        // Create a temporary preview highlight so user can see what's selected
+        try {
+            // Remove any existing preview highlight first
+            removePendingSelectionHighlight();
+            
+            const previewSpan = document.createElement('span');
+            previewSpan.className = 'essay-highlight selection-preview';
+            
+            try {
+                range.surroundContents(previewSpan);
+            } catch (e) {
+                // If surroundContents fails (selection spans elements), use extractContents
+                const contents = range.extractContents();
+                previewSpan.appendChild(contents);
+                range.insertNode(previewSpan);
+            }
+            
+            pendingSelectionHighlight = previewSpan;
+            
+            // Clear the browser selection since we now have a visual highlight
+            window.getSelection().removeAllRanges();
+        } catch (err) {
+            console.error('Error creating preview highlight:', err);
+        }
         
         // Populate criterion buttons based on current feedback sections
         populateCriterionButtons();
@@ -1874,13 +2052,19 @@
             btn.classList.toggle('selected', btn.getAttribute('data-type') === 'amber');
         });
         
-        // Position the popover near the selection
-        const rects = range.getClientRects();
-        if (rects.length === 0) return;
-        const lastRect = rects[rects.length - 1];
+        // Position the popover near the selection/preview highlight
+        let lastRect;
+        if (pendingSelectionHighlight) {
+            lastRect = pendingSelectionHighlight.getBoundingClientRect();
+        } else {
+            const rects = range.getClientRects();
+            if (rects.length === 0) return;
+            lastRect = rects[rects.length - 1];
+        }
         
         // Show popover to measure it
         popover.classList.remove('hidden');
+        selectionPopoverOpen = true;
         const popoverRect = popover.getBoundingClientRect();
         
         // Position below the selection, centered horizontally
@@ -1914,6 +2098,25 @@
         }
     }
     
+    // Remove the pending selection highlight and restore original text
+    function removePendingSelectionHighlight() {
+        if (pendingSelectionHighlight && pendingSelectionHighlight.parentNode) {
+            const parent = pendingSelectionHighlight.parentNode;
+            
+            // Move all children out of the highlight span
+            while (pendingSelectionHighlight.firstChild) {
+                parent.insertBefore(pendingSelectionHighlight.firstChild, pendingSelectionHighlight);
+            }
+            
+            // Remove the empty span
+            parent.removeChild(pendingSelectionHighlight);
+            
+            // Normalize to merge adjacent text nodes
+            parent.normalize();
+        }
+        pendingSelectionHighlight = null;
+    }
+    
     // Hide the selection popover
     function hideSelectionPopover() {
         const popover = document.getElementById('selection-popover');
@@ -1926,6 +2129,10 @@
             }
         }
         
+        // Remove the preview highlight
+        removePendingSelectionHighlight();
+        
+        selectionPopoverOpen = false;
         pendingSelectionRange = null;
         pendingSelectionText = null;
         selectedCriterionIndex = null;
@@ -1965,12 +2172,19 @@
     function updateAddButtonState() {
         const addBtn = document.getElementById('selection-popover-add');
         if (addBtn) {
-            addBtn.disabled = selectedCriterionIndex === null;
+            const needsCriteria = selectedCriterionIndex === null;
+            addBtn.disabled = needsCriteria;
+            addBtn.title = needsCriteria ? 'Select a criteria first' : '';
         }
     }
     
     // Confirm and add the annotation from selection popover
     function confirmSelectionPopover() {
+        // Prevent duplicate calls
+        if (!selectionPopoverOpen) {
+            return;
+        }
+        
         if (selectedCriterionIndex === null) {
             return;
         }
@@ -1993,15 +2207,49 @@
         // Create display text: use comment if provided, otherwise generate from selected text
         const displayText = comment || (pendingSelectionText ? `"${pendingSelectionText.substring(0, 40)}${pendingSelectionText.length > 40 ? '...' : ''}"` : 'New feedback');
         
-        // Create the new point - no highlights (annotations are never created from selection popover)
+        // Create the new point with the highlight
         const newPoint = {
             text: displayText,
             type: selectedAnnotationType,
-            highlights: [] // Empty - no annotations
+            highlights: pendingSelectionText ? [{
+                text: pendingSelectionText,
+                type: selectedAnnotationType,
+                comment: comment
+            }] : []
         };
         
-        // Add to the data
-        section.points.push(newPoint);
+        // NOTE: Don't add to section.points - we track in editState.customFeedback instead
+        // renderFeedback renders from both sources, so adding to both causes duplicates
+        
+        // Convert the preview highlight to a permanent one (just color, no annotation bubble)
+        if (pendingSelectionHighlight && pendingSelectionHighlight.parentNode) {
+            pendingSelectionHighlight.className = 'essay-highlight user-added';
+            pendingSelectionHighlight.classList.remove('selection-preview');
+            pendingSelectionHighlight.setAttribute('data-highlight', citeId);
+            pendingSelectionHighlight.setAttribute('data-type', selectedAnnotationType);
+            
+            // NOTE: Don't add data-comment-encoded - we don't want annotation bubbles
+            // The comment is stored in the chip text in the sidebar
+            
+            // Add click handler
+            const highlightSpan = pendingSelectionHighlight;
+            highlightSpan.addEventListener('click', (e) => {
+                if (selectionModeChip) return;
+                e.stopPropagation();
+                e.preventDefault();
+                toggleHighlight(citeId);
+            });
+            
+            // Flash animation
+            highlightSpan.classList.add('citation-added');
+            setTimeout(() => {
+                highlightSpan.classList.remove('citation-added');
+                applyPreviewHighlights();
+            }, 600);
+            
+            // Clear the reference so hideSelectionPopover doesn't remove it
+            pendingSelectionHighlight = null;
+        }
         
         // Track in edit state for export
         if (!editState.customFeedback[currentExample]) {
@@ -2016,13 +2264,23 @@
             type: selectedAnnotationType
         });
         
+        // Track the citation
+        if (pendingSelectionText) {
+            saveCitationAdd(citeId, pendingSelectionText, selectedAnnotationType, comment);
+        }
+        
         // Re-render feedback to show the new chip
         renderFeedback(currentData.feedback, currentData.justification);
         setupCitationHandlers();
         setupGradeButtons();
         
-        // Hide popover
+        // Hide popover (won't remove highlight since we cleared pendingSelectionHighlight)
         hideSelectionPopover();
+        
+        // Activate the new highlight
+        setTimeout(() => {
+            toggleHighlight(citeId);
+        }, 100);
     }
     
     // ===== ANNOTATION TOOLBAR (Sidebar-first mode) =====
@@ -2031,6 +2289,8 @@
     let toolbarAnnotationType = 'amber';
     let pendingHighlights = []; // Array of { text, type, comment, element }
     let toolbarButtonRef = null; // Reference to the button that opened toolbar
+    
+    let draftChipElement = null;
     
     // Show the annotation toolbar for a section
     function showAnnotationToolbar(sectionIndex, buttonElement) {
@@ -2054,6 +2314,9 @@
         if (textInput) {
             textInput.value = '';
         }
+        
+        // Create draft chip preview
+        createDraftChip(sectionIndex, buttonElement);
         
         // Show toolbar first to measure it
         toolbar.classList.remove('hidden');
@@ -2084,10 +2347,71 @@
         // Hide selection popover if open
         hideSelectionPopover();
         
+        // Apply highlighter cursor to essay
+        updateAnnotationCursor();
+        
         // Focus text input after a short delay
         if (textInput) {
             setTimeout(() => textInput.focus(), 50);
         }
+    }
+    
+    // Update the highlighter cursor based on selected type
+    function updateAnnotationCursor() {
+        const essayContent = document.getElementById('essay-content');
+        if (!essayContent) return;
+        
+        // Remove both cursor classes
+        essayContent.classList.remove('annotation-mode-amber', 'annotation-mode-green');
+        
+        // Add the appropriate cursor class if toolbar is active
+        if (toolbarActive) {
+            essayContent.classList.add(`annotation-mode-${toolbarAnnotationType}`);
+        }
+    }
+    
+    // Create a draft chip that shows in the sidebar while editing
+    function createDraftChip(sectionIndex, addButton) {
+        // Remove any existing draft chip
+        removeDraftChip();
+        
+        // Find the section's chip container
+        const section = currentData.feedback[sectionIndex];
+        if (!section) return;
+        
+        // Find the add button's parent container (chips container)
+        const chipsContainer = addButton?.closest('.feedback-chips-container');
+        if (!chipsContainer) return;
+        
+        // Create draft chip
+        draftChipElement = document.createElement('div');
+        draftChipElement.className = 'feedback-chip feedback-chip-amber draft-chip';
+        draftChipElement.innerHTML = '<span class="draft-chip-text">New feedback...</span>';
+        
+        // Insert before the add button
+        chipsContainer.insertBefore(draftChipElement, addButton);
+    }
+    
+    // Update the draft chip text as user types
+    function updateDraftChip(text, type) {
+        if (!draftChipElement) return;
+        
+        const textSpan = draftChipElement.querySelector('.draft-chip-text');
+        if (textSpan) {
+            textSpan.textContent = text || 'New feedback...';
+        }
+        
+        // Update type styling
+        draftChipElement.classList.remove('feedback-chip-amber', 'feedback-chip-green');
+        draftChipElement.classList.add(type === 'green' ? 'feedback-chip-green' : 'feedback-chip-amber');
+    }
+    
+    // Remove draft chip
+    function removeDraftChip() {
+        if (draftChipElement && draftChipElement.parentNode) {
+            draftChipElement.remove();
+        }
+        draftChipElement = null;
     }
     
     // Hide the annotation toolbar
@@ -2095,6 +2419,15 @@
         const toolbar = document.getElementById('annotation-toolbar');
         if (toolbar) {
             toolbar.classList.add('hidden');
+        }
+        
+        // Remove draft chip
+        removeDraftChip();
+        
+        // Remove highlighter cursor
+        const essayContent = document.getElementById('essay-content');
+        if (essayContent) {
+            essayContent.classList.remove('annotation-mode-amber', 'annotation-mode-green');
         }
         
         // Remove any temporary highlights if cancelling
@@ -2122,7 +2455,7 @@
         const toolbar = document.getElementById('annotation-toolbar');
         if (!toolbar) return;
         
-        // Text input - Enter to save, Escape to cancel
+        // Text input - Enter to save, Escape to cancel, update draft on input
         const textInput = document.getElementById('annotation-text-input');
         if (textInput) {
             textInput.addEventListener('keydown', (e) => {
@@ -2134,6 +2467,11 @@
                     hideAnnotationToolbar(true);
                 }
             });
+            
+            // Update draft chip as user types
+            textInput.addEventListener('input', () => {
+                updateDraftChip(textInput.value, toolbarAnnotationType);
+            });
         }
         
         // Type toggle buttons
@@ -2144,6 +2482,11 @@
                 typeButtons.forEach(b => b.classList.remove('selected'));
                 btn.classList.add('selected');
                 toolbarAnnotationType = btn.getAttribute('data-type');
+                // Update draft chip type
+                const textInput = document.getElementById('annotation-text-input');
+                updateDraftChip(textInput?.value || '', toolbarAnnotationType);
+                // Update cursor to match selected type
+                updateAnnotationCursor();
             });
         });
         
