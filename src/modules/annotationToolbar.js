@@ -8,7 +8,7 @@ import { saveCustomFeedback, saveCitationAdd } from '../state/editState.js';
 import { renderFeedback } from './feedbackRenderer.js';
 import { setupCitationHandlers } from './citationHandlers.js';
 import { setupGradeButtons } from './gradeControls.js';
-import { toggleHighlight, getSelectionModeChip } from './highlights.js';
+import { toggleHighlight, getSelectionModeChip, deactivateHighlight } from './highlights.js';
 
 // ============= MODULE STATE =============
 
@@ -31,24 +31,31 @@ export function getPendingHighlights() { return pendingHighlights; }
  * @param {string} type - Optional type override
  */
 export function updateAnnotationCursor(type) {
+    const essayScrollArea = document.getElementById('essay-scroll-area');
     const essayContent = document.getElementById('essay-content');
-    if (!essayContent) return;
     
-    essayContent.classList.remove('annotation-mode-amber', 'annotation-mode-green');
-    
-    if (toolbarActive) {
-        essayContent.classList.add(`annotation-mode-${type || toolbarAnnotationType}`);
-    }
+    [essayScrollArea, essayContent].forEach(el => {
+        if (el) {
+            el.classList.remove('annotation-mode-amber', 'annotation-mode-green');
+            if (toolbarActive) {
+                el.classList.add(`annotation-mode-${type || toolbarAnnotationType}`);
+            }
+        }
+    });
 }
 
 /**
  * Remove annotation cursor from essay
  */
 export function removeAnnotationCursor() {
+    const essayScrollArea = document.getElementById('essay-scroll-area');
     const essayContent = document.getElementById('essay-content');
-    if (essayContent) {
-        essayContent.classList.remove('annotation-mode-amber', 'annotation-mode-green');
-    }
+    
+    [essayScrollArea, essayContent].forEach(el => {
+        if (el) {
+            el.classList.remove('annotation-mode-amber', 'annotation-mode-green');
+        }
+    });
 }
 
 // ============= DRAFT CHIP =============
@@ -112,6 +119,12 @@ function removeDraftChip() {
 export function addNewFeedbackChip(addButton, sectionIndex) {
     const chipsContainer = addButton.closest('.feedback-chips-container');
     if (!chipsContainer) return;
+    
+    // Deactivate all existing highlights so user sees clean slate for new annotation
+    deactivateHighlight();
+    
+    // Hide previews from other highlights - user should focus on their new annotation
+    hideOtherHighlightPreviews();
     
     // Remove existing draft
     const existingDraft = document.querySelector('.draft-chip');
@@ -325,6 +338,15 @@ export function hideAnnotationToolbar(removeHighlights = true) {
 // ============= TOOLBAR HIGHLIGHTS =============
 
 /**
+ * Hide preview from all non-pending highlights (so user focuses on current annotation)
+ */
+export function hideOtherHighlightPreviews() {
+    document.querySelectorAll('.essay-highlight:not(.toolbar-pending)').forEach(h => {
+        h.classList.remove('preview');
+    });
+}
+
+/**
  * Add a highlight in toolbar mode
  * @param {Range} range - Selection range
  * @param {string} text - Selected text
@@ -332,8 +354,17 @@ export function hideAnnotationToolbar(removeHighlights = true) {
 export function addToolbarHighlight(range, text) {
     try {
         const highlightSpan = document.createElement('span');
-        highlightSpan.className = `essay-highlight user-added preview toolbar-pending`;
+        highlightSpan.className = `essay-highlight user-added active toolbar-pending`;
         highlightSpan.setAttribute('data-type', toolbarAnnotationType);
+        
+        // Add the correct color class based on type
+        if (toolbarAnnotationType === 'green') {
+            highlightSpan.classList.add('highlight-green');
+        } else if (toolbarAnnotationType === 'yellow') {
+            highlightSpan.classList.add('highlight-yellow');
+        } else {
+            highlightSpan.classList.add('highlight-amber');
+        }
         
         try {
             range.surroundContents(highlightSpan);
@@ -354,6 +385,9 @@ export function addToolbarHighlight(range, text) {
         });
         
         window.getSelection().removeAllRanges();
+        
+        // Keep other highlights hidden
+        hideOtherHighlightPreviews();
     } catch (error) {
         console.error('Error adding toolbar highlight:', error);
     }

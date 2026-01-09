@@ -107,10 +107,17 @@ function createEditableBubble(highlight, citeId, type, initialComment = '', isNe
     // Use originalText if provided, otherwise get text content (excluding bubble)
     const highlightText = originalText || highlight.childNodes[0]?.textContent || highlight.textContent;
     
-    // Handle blur (save)
+    // Handle blur (save or delete if empty)
     bubbleText.addEventListener('blur', () => {
         bubble.classList.remove('editing');
         const comment = bubbleText.textContent.trim();
+        
+        // If this is a new annotation and comment is empty, delete it instead of saving
+        if (isNew && !hasSaved && !comment) {
+            // Delete the highlight without saving
+            deleteCitation(highlight);
+            return;
+        }
         
         // Save the comment
         highlight.setAttribute('data-comment-encoded', encodeBase64(comment));

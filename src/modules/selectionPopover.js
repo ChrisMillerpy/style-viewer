@@ -5,7 +5,7 @@
 
 import { getCurrentData, isFeedbackRevealed } from '../state/appState.js';
 import { saveCitationAdd, saveCustomFeedback, editState } from '../state/editState.js';
-import { toggleHighlight } from './highlights.js';
+import { toggleHighlight, deactivateHighlight } from './highlights.js';
 import { renderFeedback } from './feedbackRenderer.js';
 import { setupCitationHandlers } from './citationHandlers.js';
 import { setupGradeButtons } from './gradeControls.js';
@@ -65,6 +65,15 @@ export function setupSelectionPopover() {
 // ============= SHOW POPOVER =============
 
 /**
+ * Hide preview from all highlights except the pending selection
+ */
+function hideOtherHighlightPreviews() {
+    document.querySelectorAll('.essay-highlight:not(.selection-preview)').forEach(h => {
+        h.classList.remove('preview');
+    });
+}
+
+/**
  * Show the selection popover near selected text
  * @param {Range} range - Selection range
  * @param {string} selectedText - Selected text
@@ -75,6 +84,9 @@ export function showSelectionPopover(range, selectedText) {
     const popover = document.getElementById('selection-popover');
     if (!popover) return;
     
+    // Deactivate all existing highlights so user focuses on new annotation
+    deactivateHighlight();
+    
     pendingSelectionRange = range.cloneRange();
     pendingSelectionText = selectedText;
     
@@ -83,7 +95,7 @@ export function showSelectionPopover(range, selectedText) {
         removePendingSelectionHighlight();
         
         const previewSpan = document.createElement('span');
-        previewSpan.className = 'essay-highlight selection-preview';
+        previewSpan.className = 'essay-highlight selection-preview active highlight-amber';
         
         try {
             range.surroundContents(previewSpan);
@@ -95,6 +107,9 @@ export function showSelectionPopover(range, selectedText) {
         
         pendingSelectionHighlight = previewSpan;
         window.getSelection().removeAllRanges();
+        
+        // Hide previews from other highlights - user should focus on their new annotation
+        hideOtherHighlightPreviews();
     } catch (err) {
         console.error('Error creating preview highlight:', err);
     }

@@ -32,6 +32,20 @@ export function enterSelectionMode(chip, citeId) {
     selectionModeChip = { chip, citeId };
     chip.classList.add('selection-mode', 'active');
     setActiveHighlight(citeId);
+    
+    // Apply highlighter cursor based on chip type
+    // Apply to scroll area so cursor doesn't disappear at text edges
+    const chipType = chip.getAttribute('data-type') || 'amber';
+    const essayScrollArea = document.getElementById('essay-scroll-area');
+    const essayContent = document.getElementById('essay-content');
+    const cursorClass = `annotation-mode-${chipType === 'green' ? 'green' : 'amber'}`;
+    
+    [essayScrollArea, essayContent].forEach(el => {
+        if (el) {
+            el.classList.remove('annotation-mode-amber', 'annotation-mode-green');
+            el.classList.add(cursorClass);
+        }
+    });
 }
 
 /**
@@ -42,6 +56,15 @@ export function exitSelectionMode() {
         selectionModeChip.chip.classList.remove('selection-mode');
         selectionModeChip = null;
     }
+    
+    // Remove highlighter cursor from both scroll area and content
+    const essayScrollArea = document.getElementById('essay-scroll-area');
+    const essayContent = document.getElementById('essay-content');
+    [essayScrollArea, essayContent].forEach(el => {
+        if (el) {
+            el.classList.remove('annotation-mode-amber', 'annotation-mode-green');
+        }
+    });
 }
 
 // ============= HIGHLIGHT TOGGLE =============
