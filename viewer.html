@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Essay Feedback Viewer</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style.css?v=31">
+    <link rel="stylesheet" href="style.css?v=33">
 </head>
 <body class="bg-gray-50 min-h-screen">
     <nav class="bg-white shadow-sm border-b border-gray-200">
@@ -38,7 +38,7 @@
                 <div class="text-xs font-semibold">Example</div>
                 <div class="text-2xl font-bold">67</div>
             </button>
-            <button class="example-sidebar-btn active" data-example="87">
+            <button class="example-sidebar-btn" data-example="87">
                 <div class="text-xs font-semibold">Example</div>
                 <div class="text-2xl font-bold">87</div>
             </button>
@@ -46,27 +46,27 @@
                 <div class="text-xs font-semibold">Example</div>
                 <div class="text-2xl font-bold">95</div>
             </button>
-            <button class="example-sidebar-btn" data-example="8529">
-                <div class="text-xs font-semibold">Blake</div>
+            <button class="example-sidebar-btn active" data-example="8529">
+                <div class="text-xs font-semibold">Example</div>
                 <div class="text-lg font-bold">8529</div>
             </button>
             <button class="example-sidebar-btn" data-example="38795">
-                <div class="text-xs font-semibold">Julian</div>
+                <div class="text-xs font-semibold">Example</div>
                 <div class="text-lg font-bold">38795</div>
             </button>
             <button class="example-sidebar-btn" data-example="5775">
-                <div class="text-xs font-semibold">Willis</div>
+                <div class="text-xs font-semibold">Example</div>
                 <div class="text-lg font-bold">5775</div>
             </button>
             <button class="example-sidebar-btn" data-example="5792">
-                <div class="text-xs font-semibold">Scalise</div>
+                <div class="text-xs font-semibold">Example</div>
                 <div class="text-lg font-bold">5792</div>
             </button>
         </aside>
 
         <div class="flex-1 flex gap-0 px-6 py-8 max-w-[1800px] mx-auto" id="main-content">
             <!-- Essay Column - Full width initially -->
-            <div class="essay-column flex-1 bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 relative" id="essay-column">
+            <div class="essay-column flex-1 bg-white rounded-lg shadow-lg overflow-clip transition-all duration-300 relative" id="essay-column">
                 <div class="p-8 pb-24 overflow-y-auto h-full" id="essay-scroll-area">
                     <h3 class="text-lg font-bold text-gray-900 mb-3">Question</h3>
                     <p id="essay-question" class="text-sm text-gray-700 mb-6 leading-relaxed"></p>
@@ -88,7 +88,7 @@
             <!-- Feedback Sidebar - Hidden initially, slides in on reveal -->
             <div class="feedback-sidebar bg-white rounded-lg shadow-lg overflow-hidden" id="feedback-sidebar">
                 <div id="feedback-shown-state" class="h-full flex flex-col">
-                    <div class="flex-1 overflow-y-auto p-3">
+                    <div class="flex-1 overflow-y-auto overflow-x-hidden p-3">
                         <div id="feedback-content"></div>
                     </div>
                 </div>

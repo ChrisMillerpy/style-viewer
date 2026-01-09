@@ -6,7 +6,7 @@
     const EXAMPLES = ['06', '22', '66', '67', '87', '95', '8529', '38795', '5775', '5792'];
     const STORAGE_KEY = 'essayFeedbackViewerState';
     
-    let currentExample = '87';
+    let currentExample = '8529';
     let activeHighlight = null;
     let feedbackRevealed = false;
     let globalListenersAdded = false;
@@ -3109,9 +3109,10 @@
     
     // Attach scroll listener
     function attachScrollListener() {
-        const essayColumn = document.querySelector('.essay-column');
-        if (essayColumn) {
-            essayColumn.addEventListener('scroll', () => {
+        // The actual scrolling element is #essay-scroll-area, not .essay-column
+        const essayScrollArea = document.getElementById('essay-scroll-area');
+        if (essayScrollArea) {
+            essayScrollArea.addEventListener('scroll', () => {
                 requestAnimationFrame(updateBubblePositionsOnScroll);
             }, { passive: true });
         }
