@@ -15,7 +15,7 @@
             "title": "Coherent response to the topic",
             "points": [
                 {
-                    "text": "Consistent focus on authorial intent",
+                    "text": "Consistent authorial intent focus",
                     "type": "green",
                     "highlights": [
                         { "text": "Sophocles explores how characters overestimate", "comment": "Good - addressing authorial purpose" },
@@ -24,7 +24,7 @@
                     ]
                 },
                 {
-                    "text": "Clear thesis linking power to downfall",
+                    "text": "Clear thesis",
                     "type": "green",
                     "highlights": [
                         { "text": "investigates the capacity of power within humanity itself", "comment": "Directly addresses the prompt" },
@@ -37,14 +37,14 @@
             "title": "Understanding of the text",
             "points": [
                 {
-                    "text": "Excellent paragraph structure - synthesises multiple characters",
+                    "text": "Excellent paragraph structure",
                     "type": "green",
                     "highlights": [
-                        { "text": "Thus, the audience is provided how being too confident can lead to the hamartia of an individual such as Oedipus. Similarly, Jocasta had also thought", "comment": "Excellent - integrating Oedipus and Jocasta in same paragraph to support one idea. Advanced level synthesis." }
+                        { "text": "Thus, the audience is provided how being too confident can lead to the hamartia of an individual such as Oedipus. Similarly, Jocasta had also thought", "comment": "Excellent - integrating Oedipus and Jocasta in same paragraph. Advanced level synthesis." }
                     ]
                 },
                 {
-                    "text": "High volume of evidence with specific text features",
+                    "text": "Strong evidence analysis",
                     "type": "green",
                     "highlights": [
                         { "text": "\"turns sharply\" out of the scene, via stage direction", "comment": "Good eye for detail - analysing stage directions" },
@@ -53,11 +53,11 @@
                     ]
                 },
                 {
-                    "text": "Incorrect claim about 'running' motif needs evidence",
+                    "text": "Questionable claim",
                     "type": "amber",
                     "highlights": [
-                        { "text": "she pinned his feet together to prevent him from \"running\"", "comment": "Incorrect - the pins were to leave Oedipus to die, not prevent running. This claim needs textual evidence." },
-                        { "text": "the tragedy utilises the motif of running", "comment": "The 'running' motif is not established in the text - unsupported interpretation" }
+                        { "text": "she pinned his feet together to prevent him from \"running\"", "comment": "Incorrect - the pins were to leave Oedipus to die, not prevent running" },
+                        { "text": "the tragedy utilises the motif of running", "comment": "The 'running' motif is not established in the text - needs evidence" }
                     ]
                 }
             ]
@@ -66,7 +66,7 @@
             "title": "Fluent expression",
             "points": [
                 {
-                    "text": "Good use of metalanguage",
+                    "text": "Good metalanguage",
                     "type": "green",
                     "highlights": [
                         { "text": "hamartia", "comment": "Appropriate Greek tragedy terminology" },
@@ -75,16 +75,16 @@
                     ]
                 },
                 {
-                    "text": "Awkward vocabulary disrupts flow",
+                    "text": "Awkward vocabulary",
                     "type": "amber",
                     "highlights": [
-                        { "text": "exuberantly demonstrates", "comment": "'Exuberantly' doesn't fit - try 'effectively' or 'powerfully'" },
-                        { "text": "active repetition", "comment": "Unclear - do you mean 'emphatic repetition' or 'anaphora'?" },
-                        { "text": "As a total", "comment": "Should be: 'In total' or 'Overall'" }
+                        { "text": "exuberantly demonstrates", "comment": "'Exuberantly' doesn't fit - try 'effectively'" },
+                        { "text": "active repetition", "comment": "Unclear - do you mean 'emphatic repetition'?" },
+                        { "text": "As a total", "comment": "Should be 'Overall'" }
                     ]
                 },
                 {
-                    "text": "Fix spelling errors",
+                    "text": "Spelling error",
                     "type": "amber",
                     "highlights": [
                         { "text": "unjust sacrafice", "comment": "Spelling: sacrifice*" }
@@ -94,7 +94,7 @@
         },
         {
             "title": "Next Steps",
-            "content": "Expression is the main area holding this essay back from a higher score. Focus on precision in vocabulary and phrasing. Ensure claims about motifs are supported by clear textual evidence - avoid unconventional interpretations without backing them up."
+            "content": "Expression is the main area holding this essay back. Focus on precision in vocabulary. Ensure claims about motifs are supported by clear textual evidence."
         }
     ]
 }

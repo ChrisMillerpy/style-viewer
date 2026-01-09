@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Essay Feedback Viewer</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body class="bg-gray-50 min-h-screen">
     <nav class="bg-white shadow-sm border-b border-gray-200">
@@ -96,6 +96,78 @@
         </div>
     </main>
 
+    <!-- Sidebar-first annotation mode toolbar -->
+    <div id="annotation-toolbar" class="annotation-toolbar hidden">
+        <div class="annotation-type-toggle">
+            <button class="annotation-type-btn type-good" data-type="green">
+                <span class="type-icon">✓</span> Keep
+            </button>
+            <button class="annotation-type-btn type-improve selected" data-type="amber">
+                <span class="type-icon">✎</span> Improve
+            </button>
+        </div>
+        <div class="annotation-toolbar-actions">
+            <button id="annotation-cancel-btn" class="annotation-cancel-btn" title="Cancel (Esc)">×</button>
+            <button id="annotation-done-btn" class="annotation-done-btn" title="Done (Enter)">✓</button>
+        </div>
+    </div>
+
+    <!-- Selection Popover for adding annotations -->
+    <div id="selection-popover" class="selection-popover hidden">
+        <div class="selection-popover-header">
+            <span class="selection-popover-title">Add annotation</span>
+            <button id="selection-popover-close" class="selection-popover-close">×</button>
+        </div>
+        <div class="selection-popover-content">
+            <div class="selection-popover-section">
+                <label class="selection-popover-label">Criterion</label>
+                <div id="criterion-buttons" class="criterion-buttons"></div>
+            </div>
+            <div class="selection-popover-section">
+                <label class="selection-popover-label">Type</label>
+                <div class="type-buttons">
+                    <button class="type-btn type-btn-positive" data-type="green">
+                        <span class="type-btn-icon">✓</span> Positive
+                    </button>
+                    <button class="type-btn type-btn-negative selected" data-type="amber">
+                        <span class="type-btn-icon">!</span> Needs work
+                    </button>
+                </div>
+            </div>
+            <div class="selection-popover-section">
+                <label class="selection-popover-label">Comment <span class="optional-hint">(optional)</span></label>
+                <textarea id="annotation-comment" class="annotation-comment-input" placeholder="Add a comment for this annotation..." rows="3"></textarea>
+            </div>
+        </div>
+        <div class="selection-popover-footer">
+            <span class="selection-popover-hint">Press <kbd>⌘</kbd>+<kbd>Enter</kbd> to add</span>
+            <button id="selection-popover-add" class="selection-popover-add-btn">Add</button>
+        </div>
+    </div>
+
+    <!-- Reset Button (bottom left) -->
+    <button id="reset-btn" class="fixed bottom-4 left-4 px-3 py-1.5 text-xs font-medium text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 rounded-lg transition-colors shadow-sm">
+        Reset
+    </button>
+
+    <!-- Reset Confirmation Modal -->
+    <div id="reset-modal" class="rubric-modal hidden">
+        <div class="reset-modal-backdrop rubric-modal-backdrop"></div>
+        <div class="rubric-modal-container" style="max-width: 400px;">
+            <div class="rubric-modal-header">
+                <h3 class="rubric-modal-title">Reset All Edits?</h3>
+                <button id="reset-modal-close" class="rubric-modal-close">×</button>
+            </div>
+            <div class="rubric-modal-body">
+                <p class="text-gray-600 text-sm mb-4">This will clear all your saved edits and reload fresh data from the JSON files.</p>
+                <div class="flex gap-3 justify-end">
+                    <button id="reset-cancel" class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50">Cancel</button>
+                    <button id="reset-confirm" class="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-lg hover:bg-red-700">Reset</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Rubric Modal -->
     <div id="rubric-modal" class="rubric-modal hidden">
         <div class="rubric-modal-backdrop"></div>
@@ -110,6 +182,6 @@
         </div>
     </div>
 
-    <script src="app.js?v=22"></script>
+    <script src="app.js?v=27"></script>
 </body>
 </html>

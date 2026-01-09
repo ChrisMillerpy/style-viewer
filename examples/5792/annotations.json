@@ -15,15 +15,15 @@
             "title": "Coherent response to the topic",
             "points": [
                 {
-                    "text": "Good engagement with rationality vs hubris/emotion",
+                    "text": "Good engagement with prompt",
                     "type": "green",
                     "highlights": [
-                        { "text": "His passion overides his reason therefore showing no room for rational thinking", "comment": "Good - directly addressing the prompt's focus on rationality" },
+                        { "text": "His passion overides his reason therefore showing no room for rational thinking", "comment": "Directly addresses the prompt's focus on rationality" },
                         { "text": "Creon a man that is King due to his rationality", "comment": "Good contrast between rational and irrational" }
                     ]
                 },
                 {
-                    "text": "Effective use of Oedipus/Creon contrast",
+                    "text": "Effective character contrast",
                     "type": "green",
                     "highlights": [
                         { "text": "Sophocles uses Creon as an example of a perfect pious Athenian male", "comment": "Good foil analysis" }
@@ -35,7 +35,7 @@
             "title": "Understanding of the text",
             "points": [
                 {
-                    "text": "Good use of high-level vocabulary and context",
+                    "text": "Good vocabulary and context",
                     "type": "green",
                     "highlights": [
                         { "text": "didactic", "comment": "Good metalanguage" },
@@ -47,7 +47,7 @@
                     "text": "Underdeveloped conclusion",
                     "type": "amber",
                     "highlights": [
-                        { "text": "Overall, Oedipus the King by Sophocles to an extent has rationality in characters Creon and Tiresias but is also filled with irrational decisions by Oedipus.", "comment": "Conclusion is only one sentence - expand to summarise key arguments and restate thesis" }
+                        { "text": "Overall, Oedipus the King by Sophocles to an extent has rationality in characters Creon and Tiresias but is also filled with irrational decisions by Oedipus.", "comment": "Only one sentence - expand to summarise key arguments" }
                     ]
                 }
             ]
@@ -56,11 +56,11 @@
             "title": "Fluent expression",
             "points": [
                 {
-                    "text": "Sentence fragments throughout",
+                    "text": "Sentence fragments",
                     "type": "amber",
                     "highlights": [
-                        { "text": "Tragedy Oedipus the King by playwright Sophocles, first performed in the midst of the peloponnesian war.", "comment": "Fragment - no main verb. Try: 'The tragedy Oedipus the King was written by Sophocles...'" },
-                        { "text": "To an extent attempts to see situation in a calculated and sensible maner", "comment": "Fragment - missing subject. Try: 'The play shows characters attempting...'" },
+                        { "text": "Tragedy Oedipus the King by playwright Sophocles, first performed in the midst of the peloponnesian war.", "comment": "Fragment - no main verb" },
+                        { "text": "To an extent attempts to see situation in a calculated and sensible maner", "comment": "Fragment - missing subject" },
                         { "text": "Leading to Oedipus divine retribution", "comment": "Fragment - connect to previous sentence" }
                     ]
                 },
@@ -79,7 +79,7 @@
         },
         {
             "title": "Next Steps",
-            "content": "Focus on proofreading for spelling and grammar - read your essay aloud to catch sentence fragments. Develop your introduction and conclusion more fully. Even writing another full paragraph would boost your mark significantly."
+            "content": "Focus on proofreading - read your essay aloud to catch fragments. Develop intro and conclusion more fully. Writing another paragraph would boost your mark."
         }
     ]
 }

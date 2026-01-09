@@ -15,7 +15,7 @@
             "title": "Coherent response to the topic",
             "points": [
                 {
-                    "text": "Consistently focused on authorial intent",
+                    "text": "Consistent authorial intent",
                     "type": "green",
                     "highlights": [
                         { "text": "Sophocles prompts the readers and viewers", "comment": "Good - focusing on what Sophocles wants the audience to do" },
@@ -23,7 +23,7 @@
                     ]
                 },
                 {
-                    "text": "Strong introduction with relevant historical context",
+                    "text": "Strong intro with context",
                     "type": "green",
                     "highlights": [
                         { "text": "Amidst the Pelopponesian war that saw a sophist movement away from the ancient gods", "comment": "Excellent historical context relevant to themes" }
@@ -35,7 +35,7 @@
             "title": "Understanding of the text",
             "points": [
                 {
-                    "text": "Good use of literary devices",
+                    "text": "Good literary devices",
                     "type": "green",
                     "highlights": [
                         { "text": "the employment of a FOIL character Creon", "comment": "Good identification of foil" },
@@ -44,10 +44,10 @@
                     ]
                 },
                 {
-                    "text": "Evidence feels distracted - lists techniques rather than building argument",
+                    "text": "Evidence feels distracted",
                     "type": "amber",
                     "highlights": [
-                        { "text": "\"O triple roads, it all comes back\". The employment of the blind prophet and motif of crossroads, serve to diminish the leaders power", "comment": "Good quote but analysis lists techniques rather than building toward your argument about power limits" }
+                        { "text": "\"O triple roads, it all comes back\". The employment of the blind prophet and motif of crossroads, serve to diminish the leaders power", "comment": "Lists techniques rather than building toward your argument" }
                     ]
                 }
             ]
@@ -64,18 +64,18 @@
                     ]
                 },
                 {
-                    "text": "Clunky syntax disrupts flow",
+                    "text": "Clunky syntax",
                     "type": "amber",
                     "highlights": [
-                        { "text": "Sophocles implementation of a paradox within the characters, aids the readership", "comment": "Awkward - try: 'Sophocles's use of paradox helps readers...'" },
-                        { "text": "The exhibition of a leaders pride is established early", "comment": "Clunky - try: 'Oedipus's pride is established early when he...'" }
+                        { "text": "Sophocles implementation of a paradox within the characters, aids the readership", "comment": "Try: 'Sophocles's use of paradox helps readers...'" },
+                        { "text": "The exhibition of a leaders pride is established early", "comment": "Try: 'Oedipus's pride is established early when he...'" }
                     ]
                 }
             ]
         },
         {
             "title": "Next Steps",
-            "content": "Focus on deeper mechanistic unpacking of HOW techniques create meaning rather than listing them. Ensure evidence consistently progresses your core argument. Proofread carefully for vocabulary errors."
+            "content": "Focus on deeper unpacking of HOW techniques create meaning rather than listing them. Proofread carefully for vocabulary errors."
         }
     ]
 }

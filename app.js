@@ -39,11 +39,40 @@
     
     // Initialize the page
     function init() {
-        loadStateFromStorage();
         setupExampleButtons();
         setupExportImportButtons();
         loadExample(currentExample);
         setupRubricModal();
+        setupResetButton();
+    }
+    
+    // Setup reset button
+    function setupResetButton() {
+        const resetBtn = document.getElementById('reset-btn');
+        const resetModal = document.getElementById('reset-modal');
+        const resetConfirm = document.getElementById('reset-confirm');
+        const resetCancel = document.getElementById('reset-cancel');
+        const resetClose = document.getElementById('reset-modal-close');
+        const resetBackdrop = resetModal?.querySelector('.reset-modal-backdrop');
+        
+        if (resetBtn && resetModal) {
+            resetBtn.addEventListener('click', () => {
+                resetModal.classList.remove('hidden');
+            });
+            
+            const closeModal = () => {
+                resetModal.classList.add('hidden');
+            };
+            
+            resetCancel?.addEventListener('click', closeModal);
+            resetClose?.addEventListener('click', closeModal);
+            resetBackdrop?.addEventListener('click', closeModal);
+            
+            resetConfirm?.addEventListener('click', () => {
+                localStorage.removeItem(STORAGE_KEY);
+                location.reload();
+            });
+        }
     }
     
     // Load state from localStorage
@@ -719,7 +748,7 @@
             html += '</div>';
         html += '<button id="grade-final-up" class="grade-btn">+</button>';
             html += '</div>';
-        html += '<span class="edexia-suggestion diff-match" id="edexia-final-suggestion">✨' + edexiaFinalGrade + '</span>';
+        html += '<span class="edexia-suggestion diff-match has-tooltip" id="edexia-final-suggestion" data-tooltip="AI predicted grade for externals">✨' + edexiaFinalGrade + '</span>';
             html += '</div>';
         
         // Grade /40 with rubric link below
@@ -735,7 +764,7 @@
         html += '</div>';
         html += '<button id="rubric-btn" class="rubric-link">View rubric →</button>';
         html += '</div>';
-        html += '<span class="edexia-suggestion diff-match" id="edexia-sac-suggestion">✨' + edexiaSacGrade + '</span>';
+        html += '<span class="edexia-suggestion diff-match has-tooltip" id="edexia-sac-suggestion" data-tooltip="AI predicted grade for SACs">✨' + edexiaSacGrade + '</span>';
         html += '</div>';
         
         html += '</div>'; // End grade-row
@@ -1127,10 +1156,12 @@
     
     // Calculate total SAC grade from row selections
     function calculateRubricTotal() {
-        // Each row contributes: value maps to mark contribution
-        // 0 (VL) = ~1.6, 1 (VL/L) = ~2.5, 2 (L) = ~3.4, 3 (L/M) = ~4.2, 4 (M) = ~5.0
-        // 5 (M/H) = ~5.8, 6 (H) = ~6.6, 7 (H/VH) = ~7.4, 8 (VH) = ~8.0
-        const markPerValue = [1.6, 2.5, 3.4, 4.2, 5.0, 5.8, 6.6, 7.4, 8.0];
+        // Each row contributes based on band midpoints divided by 5 criteria
+        // Band ranges: VL(1-8), L(9-16), M(17-24), H(25-32), VH(33-40)
+        // Per criterion midpoints: VL=0.9, L=2.5, M=4.1, H=5.7, VH=7.3
+        // 0 (VL) = 0.9, 1 (VL/L) = 1.7, 2 (L) = 2.5, 3 (L/M) = 3.3, 4 (M) = 4.1
+        // 5 (M/H) = 4.9, 6 (H) = 5.7, 7 (H/VH) = 6.5, 8 (VH) = 7.3
+        const markPerValue = [0.9, 1.7, 2.5, 3.3, 4.1, 4.9, 5.7, 6.5, 7.3];
         
         let total = 0;
         rowBandSelections.forEach(value => {
@@ -1266,6 +1297,12 @@
     
     // Add a new custom feedback chip
     function addNewFeedbackChip(addButton, sectionIndex) {
+        // Show the annotation toolbar instead of creating inline chip
+        showAnnotationToolbar(parseInt(sectionIndex), addButton);
+    }
+    
+    // Legacy function kept for reference - now using toolbar mode
+    function addNewFeedbackChipLegacy(addButton, sectionIndex) {
         // Create a unique ID for the new feedback
         const customId = 'custom-' + Date.now();
         
@@ -1613,10 +1650,21 @@
             globalListenersAdded = true;
         
             document.addEventListener('click', (e) => {
-                // Allow clicking essay content when a chip is active (for text selection to add highlights)
+                // Allow clicking essay content when toolbar is active or chip is active
+                if (toolbarActive) {
+                    // Only close toolbar if clicking completely outside
+                    if (!e.target.closest('#annotation-toolbar') && !e.target.closest('#essay-content') && !e.target.closest('.feedback-add-btn')) {
+                        hideAnnotationToolbar(true);
+                    }
+                    return; // Don't do anything else when toolbar is active
+                }
                 const activeChip = document.querySelector('.feedback-chip.active');
                 if (activeChip && e.target.closest('#essay-content')) {
                     return; // Don't deactivate - user might be selecting text to add annotation
+                }
+                // Close selection popover when clicking outside
+                if (!e.target.closest('#selection-popover') && !e.target.closest('#essay-content')) {
+                    hideSelectionPopover();
                 }
                 if (!e.target.closest('.citation-circle') && 
                     !e.target.closest('.essay-highlight') &&
@@ -1628,39 +1676,58 @@
             
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
+                    // Close toolbar first if open
+                    if (toolbarActive) {
+                        hideAnnotationToolbar();
+                        return;
+                    }
+                    hideSelectionPopover();
                     deactivateHighlight();
                 }
+                // Handle Enter for annotation toolbar (no modifier needed)
+                if (e.key === 'Enter' && !e.target.closest('input, textarea, [contenteditable]')) {
+                    if (toolbarActive && pendingHighlights.length > 0) {
+                        e.preventDefault();
+                        saveAnnotationToolbar();
+                        return;
+                    }
+                }
+                // Handle Cmd+Enter (Mac) or Ctrl+Enter (Windows) for selection popover
+                if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+                    const popover = document.getElementById('selection-popover');
+                    if (popover && !popover.classList.contains('hidden')) {
+                        e.preventDefault();
+                        confirmSelectionPopover();
+                    }
+                }
             });
+            
+            // Setup selection popover handlers
+            setupSelectionPopover();
             
             // Citation mode: detect text selection in essay when a chip is active
             // Using document-level listener for robustness
             document.addEventListener('mouseup', (e) => {
-                // Only proceed if we have an active chip (citation mode)
-                const activeChip = document.querySelector('.feedback-chip.active');
-                if (!activeChip) {
-                    console.log('[Highlight] No active chip');
+                // Don't process if clicking inside popover or toolbar
+                if (e.target.closest('#selection-popover') || e.target.closest('#annotation-toolbar')) {
                     return;
                 }
                 
                 const selection = window.getSelection();
                 if (!selection || selection.rangeCount === 0) {
-                    console.log('[Highlight] No selection');
                     return;
                 }
                 
                 const selectedText = selection.toString().trim();
-                console.log('[Highlight] Selected text:', selectedText);
                 
                 // Need at least 2 characters of selection
                 if (!selectedText || selectedText.length < 2) {
-                    console.log('[Highlight] Selection too short');
                     return;
                 }
                 
                 // Make sure the selection is within the essay
                 const essayContentEl = document.getElementById('essay-content');
                 if (!essayContentEl) {
-                    console.log('[Highlight] No essay content');
                     return;
                 }
                 
@@ -1669,11 +1736,19 @@
                 // Handle both text nodes and element nodes
                 const containerElement = container.nodeType === Node.TEXT_NODE ? container.parentElement : container;
                 if (!essayContentEl.contains(containerElement)) {
-                    console.log('[Highlight] Selection outside essay');
                     return;
                 }
                 
-                // Get the citation data from the active chip
+                // Check if toolbar mode is active (sidebar-first workflow)
+                if (toolbarActive) {
+                    addToolbarHighlight(range.cloneRange(), selectedText);
+                    return;
+                }
+                
+                // Check if we have an active chip (existing citation mode)
+                const activeChip = document.querySelector('.feedback-chip.active');
+                if (activeChip) {
+                    // Existing behavior: add to active chip's criterion
                 const citeId = activeChip.getAttribute('data-cite');
                 const citeType = activeChip.getAttribute('data-type') || 'amber';
                 
@@ -1684,8 +1759,524 @@
                 
                 // Clear selection
                 selection.removeAllRanges();
+                } else {
+                    // New behavior: show selection popover
+                    showSelectionPopover(range, selectedText);
+                }
+            });
+            
+            // Setup annotation toolbar
+            setupAnnotationToolbar();
+        }
+    }
+    
+    // Selection popover state
+    let pendingSelectionRange = null;
+    let pendingSelectionText = null;
+    let selectedCriterionIndex = null;
+    let selectedAnnotationType = 'amber';
+    
+    // Setup selection popover event handlers
+    function setupSelectionPopover() {
+        const popover = document.getElementById('selection-popover');
+        if (!popover) return;
+        
+        // Close button
+        const closeBtn = document.getElementById('selection-popover-close');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', hideSelectionPopover);
+        }
+        
+        // Add button
+        const addBtn = document.getElementById('selection-popover-add');
+        if (addBtn) {
+            addBtn.addEventListener('click', confirmSelectionPopover);
+        }
+        
+        // Type buttons
+        const typeButtons = popover.querySelectorAll('.type-btn');
+        typeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                typeButtons.forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                selectedAnnotationType = btn.getAttribute('data-type');
+            });
+        });
+    }
+    
+    // Show the selection popover near the selected text
+    function showSelectionPopover(range, selectedText) {
+        // Only show if feedback is revealed
+        if (!feedbackRevealed) return;
+        
+        const popover = document.getElementById('selection-popover');
+        if (!popover) return;
+        
+        // Store the selection for later
+        pendingSelectionRange = range.cloneRange();
+        pendingSelectionText = selectedText;
+        
+        // Populate criterion buttons based on current feedback sections
+        populateCriterionButtons();
+        
+        // Reset type selection to "Needs work" (amber)
+        selectedAnnotationType = 'amber';
+        const typeButtons = popover.querySelectorAll('.type-btn');
+        typeButtons.forEach(btn => {
+            btn.classList.toggle('selected', btn.getAttribute('data-type') === 'amber');
+        });
+        
+        // Position the popover near the selection
+        const rects = range.getClientRects();
+        if (rects.length === 0) return;
+        
+        // Use the last rect (end of selection) for positioning
+        const lastRect = rects[rects.length - 1];
+        
+        // Show popover to measure it
+        popover.classList.remove('hidden');
+        const popoverRect = popover.getBoundingClientRect();
+        
+        // Position below the selection, centered horizontally
+        let left = lastRect.left + (lastRect.width / 2) - (popoverRect.width / 2);
+        let top = lastRect.bottom + 10;
+        
+        // Keep within viewport
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+        
+        if (left < 10) left = 10;
+        if (left + popoverRect.width > viewportWidth - 10) {
+            left = viewportWidth - popoverRect.width - 10;
+        }
+        
+        if (top + popoverRect.height > viewportHeight - 10) {
+            // Position above the selection instead
+            top = lastRect.top - popoverRect.height - 10;
+        }
+        
+        popover.style.left = `${left}px`;
+        popover.style.top = `${top}px`;
+        
+        // Update add button state
+        updateAddButtonState();
+        
+        // Focus the comment textarea
+        const commentInput = document.getElementById('annotation-comment');
+        if (commentInput) {
+            setTimeout(() => commentInput.focus(), 50);
+        }
+    }
+    
+    // Hide the selection popover
+    function hideSelectionPopover() {
+        const popover = document.getElementById('selection-popover');
+        if (popover) {
+            popover.classList.add('hidden');
+            // Clear the comment textarea
+            const commentInput = document.getElementById('annotation-comment');
+            if (commentInput) {
+                commentInput.value = '';
+            }
+        }
+        pendingSelectionRange = null;
+        pendingSelectionText = null;
+        selectedCriterionIndex = null;
+    }
+    
+    // Populate criterion buttons from current feedback data
+    function populateCriterionButtons() {
+        const container = document.getElementById('criterion-buttons');
+        if (!container || !currentData || !currentData.feedback) return;
+        
+        container.innerHTML = '';
+        selectedCriterionIndex = null;
+        
+        currentData.feedback.forEach((section, index) => {
+            // Only show sections that have points (not content-only sections like "Next Steps")
+            if (!section.points) return;
+            
+            const btn = document.createElement('button');
+            btn.className = 'criterion-btn';
+            btn.textContent = section.title || `Section ${index + 1}`;
+            btn.setAttribute('data-section', index);
+            
+            btn.addEventListener('click', () => {
+                // Deselect all
+                container.querySelectorAll('.criterion-btn').forEach(b => b.classList.remove('selected'));
+                // Select this one
+                btn.classList.add('selected');
+                selectedCriterionIndex = index;
+                updateAddButtonState();
+            });
+            
+            container.appendChild(btn);
+        });
+    }
+    
+    // Update the Add button enabled state
+    function updateAddButtonState() {
+        const addBtn = document.getElementById('selection-popover-add');
+        if (addBtn) {
+            addBtn.disabled = selectedCriterionIndex === null;
+        }
+    }
+    
+    // Confirm and add the annotation from selection popover
+    function confirmSelectionPopover() {
+        if (selectedCriterionIndex === null || !pendingSelectionRange || !pendingSelectionText) {
+            return;
+        }
+        
+        // Find the section and create a new point
+        const section = currentData.feedback[selectedCriterionIndex];
+        if (!section || !section.points) {
+            hideSelectionPopover();
+            return;
+        }
+        
+        // Get the comment from textarea
+        const commentInput = document.getElementById('annotation-comment');
+        const comment = commentInput ? commentInput.value.trim() : '';
+        
+        // Generate a new point ID
+        const newPointIndex = section.points.length;
+        const citeId = `${selectedCriterionIndex}-${newPointIndex}`;
+        
+        // Create display text: use comment if provided, otherwise generate from selected text
+        const displayText = comment || `"${pendingSelectionText.substring(0, 40)}${pendingSelectionText.length > 40 ? '...' : ''}"`;
+        
+        // Create the new point
+        const newPoint = {
+            text: displayText,
+            type: selectedAnnotationType,
+            highlights: [{
+                text: pendingSelectionText,
+                type: selectedAnnotationType,
+                comment: comment
+            }]
+        };
+        
+        // Add to the data
+        section.points.push(newPoint);
+        
+        // Try to wrap the selection with a highlight span
+        try {
+            // Check if the range is still valid
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(pendingSelectionRange);
+            
+            const highlightSpan = document.createElement('span');
+            highlightSpan.className = 'essay-highlight user-added preview';
+            highlightSpan.setAttribute('data-highlight', citeId);
+            highlightSpan.setAttribute('data-type', selectedAnnotationType);
+            
+            // Add comment if provided
+            if (comment) {
+                const encodedComment = btoa(unescape(encodeURIComponent(comment)));
+                highlightSpan.setAttribute('data-comment-encoded', encodedComment);
+            }
+            
+            try {
+                pendingSelectionRange.surroundContents(highlightSpan);
+            } catch (e) {
+                const contents = pendingSelectionRange.extractContents();
+                highlightSpan.appendChild(contents);
+                pendingSelectionRange.insertNode(highlightSpan);
+            }
+            
+            // Add click handler
+            highlightSpan.addEventListener('click', (e) => {
+                if (selectionModeChip) return;
+                e.stopPropagation();
+                e.preventDefault();
+                toggleHighlight(citeId);
+            });
+            
+            // Flash animation
+            highlightSpan.classList.add('citation-added');
+            setTimeout(() => {
+                highlightSpan.classList.remove('citation-added');
+                applyPreviewHighlights();
+            }, 600);
+            
+            selection.removeAllRanges();
+        } catch (err) {
+            console.error('Error creating highlight:', err);
+        }
+        
+        // Track in edit state for export
+        if (!editState.customFeedback[currentExample]) {
+            editState.customFeedback[currentExample] = {};
+        }
+        if (!editState.customFeedback[currentExample][selectedCriterionIndex]) {
+            editState.customFeedback[currentExample][selectedCriterionIndex] = [];
+        }
+        editState.customFeedback[currentExample][selectedCriterionIndex].push({
+            id: citeId,
+            text: newPoint.text,
+            type: selectedAnnotationType
+        });
+        
+        // Also track the citation
+        saveCitationAdd(citeId, pendingSelectionText, selectedAnnotationType, comment);
+        
+        // Re-render feedback to show the new chip
+        renderFeedback(currentData.feedback, currentData.justification);
+        setupCitationHandlers();
+        setupGradeButtons();
+        
+        // Hide popover
+        hideSelectionPopover();
+        
+        // Activate the new highlight
+        setTimeout(() => {
+            toggleHighlight(citeId);
+        }, 100);
+    }
+    
+    // ===== ANNOTATION TOOLBAR (Sidebar-first mode) =====
+    let toolbarActive = false;
+    let toolbarSectionIndex = null;
+    let toolbarAnnotationType = 'amber';
+    let pendingHighlights = []; // Array of { text, type, comment, element }
+    let toolbarButtonRef = null; // Reference to the button that opened toolbar
+    
+    // Show the annotation toolbar for a section
+    function showAnnotationToolbar(sectionIndex, buttonElement) {
+        const toolbar = document.getElementById('annotation-toolbar');
+        if (!toolbar) return;
+        
+        toolbarActive = true;
+        toolbarSectionIndex = sectionIndex;
+        toolbarAnnotationType = 'amber';
+        pendingHighlights = [];
+        toolbarButtonRef = buttonElement;
+        
+        // Reset type buttons
+        const typeButtons = toolbar.querySelectorAll('.annotation-type-btn');
+        typeButtons.forEach(btn => {
+            btn.classList.toggle('selected', btn.getAttribute('data-type') === 'amber');
+        });
+        
+        // Show toolbar first to measure it
+        toolbar.classList.remove('hidden');
+        
+        // Position near the button
+        if (buttonElement) {
+            const btnRect = buttonElement.getBoundingClientRect();
+            const toolbarRect = toolbar.getBoundingClientRect();
+            
+            // Position above the button, aligned to its right edge
+            let left = btnRect.right - toolbarRect.width;
+            let top = btnRect.top - toolbarRect.height - 8;
+            
+            // Keep within viewport
+            if (left < 10) left = 10;
+            if (top < 10) {
+                // Position below button instead
+                top = btnRect.bottom + 8;
+            }
+            
+            toolbar.style.left = `${left}px`;
+            toolbar.style.top = `${top}px`;
+        }
+        
+        // Update done button state
+        updateToolbarDoneButton();
+        
+        // Hide selection popover if open
+        hideSelectionPopover();
+    }
+    
+    // Hide the annotation toolbar
+    function hideAnnotationToolbar(removeHighlights = true) {
+        const toolbar = document.getElementById('annotation-toolbar');
+        if (toolbar) {
+            toolbar.classList.add('hidden');
+        }
+        
+        // Remove any temporary highlights if cancelling
+        if (removeHighlights) {
+            pendingHighlights.forEach(h => {
+                if (h.element && h.element.parentNode) {
+                    // Unwrap the highlight
+                    const parent = h.element.parentNode;
+                    while (h.element.firstChild) {
+                        parent.insertBefore(h.element.firstChild, h.element);
+                    }
+                    h.element.remove();
+                }
             });
         }
+        
+        toolbarActive = false;
+        toolbarSectionIndex = null;
+        toolbarButtonRef = null;
+        pendingHighlights = [];
+    }
+    
+    // Setup annotation toolbar event handlers
+    function setupAnnotationToolbar() {
+        const toolbar = document.getElementById('annotation-toolbar');
+        if (!toolbar) return;
+        
+        // Type toggle buttons
+        const typeButtons = toolbar.querySelectorAll('.annotation-type-btn');
+        typeButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                typeButtons.forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                toolbarAnnotationType = btn.getAttribute('data-type');
+            });
+        });
+        
+        // Cancel button
+        const cancelBtn = document.getElementById('annotation-cancel-btn');
+        if (cancelBtn) {
+            cancelBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                hideAnnotationToolbar(true);
+            });
+        }
+        
+        // Done button
+        const doneBtn = document.getElementById('annotation-done-btn');
+        if (doneBtn) {
+            doneBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                saveAnnotationToolbar();
+            });
+        }
+        
+        // Prevent clicks on toolbar from closing it
+        toolbar.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+    }
+    
+    // Update the Done button enabled state
+    function updateToolbarDoneButton() {
+        const doneBtn = document.getElementById('annotation-done-btn');
+        if (doneBtn) {
+            doneBtn.disabled = pendingHighlights.length === 0;
+        }
+    }
+    
+    // Add a highlight in toolbar mode
+    function addToolbarHighlight(range, text) {
+        // Create temporary highlight span
+        const highlightSpan = document.createElement('span');
+        highlightSpan.className = `essay-highlight user-added preview toolbar-pending`;
+        highlightSpan.setAttribute('data-type', toolbarAnnotationType);
+        
+        try {
+            range.surroundContents(highlightSpan);
+        } catch (e) {
+            const contents = range.extractContents();
+            highlightSpan.appendChild(contents);
+            range.insertNode(highlightSpan);
+        }
+        
+        // Flash animation
+        highlightSpan.classList.add('citation-added');
+        setTimeout(() => highlightSpan.classList.remove('citation-added'), 600);
+        
+        // Add to pending list
+        pendingHighlights.push({
+            text: text,
+            type: toolbarAnnotationType,
+            comment: '',
+            element: highlightSpan
+        });
+        
+        updateToolbarDoneButton();
+        
+        // Clear selection
+        window.getSelection().removeAllRanges();
+    }
+    
+    // Save all pending highlights as one feedback point
+    function saveAnnotationToolbar() {
+        if (pendingHighlights.length === 0) return;
+        
+        const section = currentData.feedback[toolbarSectionIndex];
+        if (!section || !section.points) {
+            hideAnnotationToolbar(true);
+            return;
+        }
+        
+        // Generate title from first highlight
+        const firstHighlight = pendingHighlights[0];
+        const displayTitle = `"${firstHighlight.text.substring(0, 40)}${firstHighlight.text.length > 40 ? '...' : ''}"`;
+        
+        // Generate new point ID
+        const newPointIndex = section.points.length;
+        const citeId = `${toolbarSectionIndex}-${newPointIndex}`;
+        
+        // Create the new point with all highlights
+        const newPoint = {
+            text: displayTitle,
+            type: toolbarAnnotationType,
+            highlights: pendingHighlights.map(h => ({
+                text: h.text,
+                type: h.type,
+                comment: ''
+            }))
+        };
+        
+        // Add to data
+        section.points.push(newPoint);
+        
+        // Update highlight elements with final citeId and add click handlers
+        pendingHighlights.forEach(h => {
+            if (h.element) {
+                h.element.classList.remove('toolbar-pending');
+                h.element.setAttribute('data-highlight', citeId);
+                
+                // Add click handler
+                h.element.addEventListener('click', (e) => {
+                    if (selectionModeChip || toolbarActive) return;
+                    e.stopPropagation();
+                    e.preventDefault();
+                    toggleHighlight(citeId);
+                });
+            }
+        });
+        
+        // Track in edit state
+        if (!editState.customFeedback[currentExample]) {
+            editState.customFeedback[currentExample] = {};
+        }
+        if (!editState.customFeedback[currentExample][toolbarSectionIndex]) {
+            editState.customFeedback[currentExample][toolbarSectionIndex] = [];
+        }
+        editState.customFeedback[currentExample][toolbarSectionIndex].push({
+            id: citeId,
+            text: displayTitle,
+            type: toolbarAnnotationType
+        });
+        
+        // Track citations
+        pendingHighlights.forEach(h => {
+            saveCitationAdd(citeId, h.text, h.type, '');
+        });
+        
+        // Re-render feedback
+        renderFeedback(currentData.feedback, currentData.justification);
+        setupCitationHandlers();
+        setupGradeButtons();
+        
+        // Save the citeId before clearing
+        const savedCiteId = citeId;
+        
+        // Clear toolbar state (don't remove highlights since we're keeping them)
+        hideAnnotationToolbar(false);
+        
+        // Activate the new highlight
+        setTimeout(() => toggleHighlight(savedCiteId), 100);
     }
     
     // Add a new citation highlight by wrapping selected text
@@ -1737,7 +2328,7 @@
     }
     
     // Save a newly added citation to edit state
-    function saveCitationAdd(citeId, text, type) {
+    function saveCitationAdd(citeId, text, type, comment = '') {
         // Ensure citationAdds exists
         if (!editState.citationAdds) {
             editState.citationAdds = {};
@@ -1751,6 +2342,7 @@
         editState.citationAdds[currentExample][citeId].push({
             text: text,
             type: type,
+            comment: comment,
             addedAt: Date.now()
         });
         saveStateToStorage();
