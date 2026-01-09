@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Essay Feedback Viewer</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style.css?v=16">
+    <link rel="stylesheet" href="style.css?v=23">
 </head>
 <body class="bg-gray-50 min-h-screen">
     <nav class="bg-white shadow-sm border-b border-gray-200">
@@ -98,18 +98,13 @@
 
     <!-- Sidebar-first annotation mode toolbar -->
     <div id="annotation-toolbar" class="annotation-toolbar hidden">
+        <input type="text" id="annotation-text-input" class="annotation-text-input" placeholder="Feedback text...">
         <div class="annotation-type-toggle">
-            <button class="annotation-type-btn type-good" data-type="green">
-                <span class="type-icon">✓</span> Keep
-            </button>
-            <button class="annotation-type-btn type-improve selected" data-type="amber">
-                <span class="type-icon">✎</span> Improve
-            </button>
+            <button class="annotation-type-btn type-good" data-type="green" title="Keep">✓</button>
+            <button class="annotation-type-btn type-improve selected" data-type="amber" title="Improve">✎</button>
         </div>
-        <div class="annotation-toolbar-actions">
-            <button id="annotation-cancel-btn" class="annotation-cancel-btn" title="Cancel (Esc)">×</button>
-            <button id="annotation-done-btn" class="annotation-done-btn" title="Done (Enter)">✓</button>
-        </div>
+        <button id="annotation-cancel-btn" class="annotation-cancel-btn" title="Cancel (Esc)">×</button>
+        <button id="annotation-done-btn" class="annotation-done-btn" title="Done (Enter)">✓</button>
     </div>
 
     <!-- Selection Popover for adding annotations -->
@@ -136,7 +131,7 @@
             </div>
             <div class="selection-popover-section">
                 <label class="selection-popover-label">Comment <span class="optional-hint">(optional)</span></label>
-                <textarea id="annotation-comment" class="annotation-comment-input" placeholder="Add a comment for this annotation..." rows="3"></textarea>
+                <textarea id="annotation-comment" class="annotation-comment-input" placeholder="Add a comment..." rows="3"></textarea>
             </div>
         </div>
         <div class="selection-popover-footer">
@@ -182,6 +177,6 @@
         </div>
     </div>
 
-    <script src="app.js?v=27"></script>
+    <script src="app.js?v=33"></script>
 </body>
 </html>

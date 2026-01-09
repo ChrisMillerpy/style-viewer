@@ -340,21 +340,30 @@
         
         if (closeBtn) {
             closeBtn.addEventListener('click', () => {
-                modal.classList.add('hidden');
+                // Restore original selections on close (acts like cancel)
+                rowBandSelections = [...originalRowBandSelections];
+                rubricBandsModified = false;
+                closeRubricModal();
             });
         }
         
         if (modal) {
             modal.addEventListener('click', (e) => {
                 if (e.target === modal) {
-                    modal.classList.add('hidden');
+                    // Clicking outside acts like cancel
+                    rowBandSelections = [...originalRowBandSelections];
+                    rubricBandsModified = false;
+                    closeRubricModal();
                 }
             });
         }
         
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
-                modal.classList.add('hidden');
+                // Escape acts like cancel
+                rowBandSelections = [...originalRowBandSelections];
+                rubricBandsModified = false;
+                closeRubricModal();
             }
         });
     }
@@ -840,8 +849,7 @@
                 }
                 const processedContent = processCiteTags(displayContent);
                 html += `<div class="feedback-content-wrapper" data-section="${index}">`;
-                html += `<div class="text-sm text-gray-900 leading-relaxed feedback-content-text">${processedContent}</div>`;
-                html += `<button class="feedback-content-edit-btn" data-section="${index}" title="Edit">✎</button>`;
+                html += `<div class="text-sm text-gray-900 leading-relaxed feedback-content-text" data-section="${index}">${processedContent}</div>`;
                 html += `</div>`;
             }
             
@@ -953,6 +961,10 @@
         }
     }
     
+    // Track if bands have been modified in current modal session
+    let rubricBandsModified = false;
+    let originalRowBandSelections = [];
+    
     // Open rubric modal
     function openRubricModal() {
         const modal = document.getElementById('rubric-modal');
@@ -963,30 +975,21 @@
         const bands = ['Very Low', 'Low', 'Medium', 'High', 'Very High'];
         const bandRanges = ['1–8', '9–16', '17–24', '25–32', '33–40'];
         
-        // Initialize row selections from criteriaBands if available, otherwise from SAC grade
+        // Initialize row selections from criteriaBands if available
         initializeRowBandSelectionsFromCriteria();
         
         // Fallback: if no criteriaBands, initialize based on current SAC grade
         if (!criteriaBands || Object.keys(criteriaBands).length === 0) {
-        const avgValue = Math.round((currentSacGrade - 4) / 4.5); // Map grade to 0-8 scale
+            const avgValue = Math.round((currentSacGrade - 4) / 4.5);
             const clampedValue = Math.max(0, Math.min(8, avgValue));
             rowBandSelections = [clampedValue, clampedValue, clampedValue, clampedValue, clampedValue];
         }
         
-        // Grade display at top of modal
-        let html = '<div class="rubric-grade-display">';
-        html += '<div class="rubric-grade-controls">';
-        html += '<button id="rubric-grade-down" class="grade-btn">−</button>';
-        html += '<div class="grade-value-wrapper">';
-        html += '<span id="rubric-grade-value" class="grade-value">' + currentSacGrade + '</span>';
-        html += '<span class="grade-max">/40</span>';
-        html += '</div>';
-        html += '<button id="rubric-grade-up" class="grade-btn">+</button>';
-        html += '</div>';
-        html += '<span class="edexia-suggestion" id="rubric-edexia-suggestion">✨' + edexiaSacGrade + '</span>';
-        html += '</div>';
+        // Store original selections for cancel
+        originalRowBandSelections = [...rowBandSelections];
+        rubricBandsModified = false;
         
-        html += '<table class="vcaa-rubric-table">';
+        let html = '<table class="vcaa-rubric-table">';
         
         // Header row with band names and dividers
         html += '<thead><tr>';
@@ -1023,11 +1026,23 @@
         
         html += '</table>';
         
-        // Add total score display
-        html += '<div class="vcaa-total-row">';
-        html += '<span class="vcaa-total-label">Calculated SAC Grade:</span>';
-        html += `<span class="vcaa-total-value" id="vcaa-total-value">${calculateRubricTotal()}</span>`;
-        html += '<span class="vcaa-total-max">/40</span>';
+        // Bottom section: SAC grade input + Save/Cancel
+        html += '<div class="rubric-footer">';
+        html += '<div class="rubric-footer-left">';
+        html += '<label class="rubric-grade-label">SAC Grade</label>';
+        html += '<div class="rubric-grade-input-wrapper">';
+        html += `<input type="number" id="rubric-sac-input" class="rubric-sac-input" value="${currentSacGrade}" min="1" max="40" placeholder="—">`;
+        html += '<span class="rubric-grade-max">/40</span>';
+        html += '</div>';
+        html += `<span class="edexia-suggestion" id="rubric-edexia-suggestion">✨${edexiaSacGrade}</span>`;
+        html += '</div>';
+        html += '<div class="rubric-footer-right">';
+        html += '<button id="rubric-cancel-btn" class="rubric-cancel-btn">Cancel</button>';
+        html += '<div class="rubric-save-wrapper">';
+        html += '<button id="rubric-save-btn" class="rubric-save-btn" disabled>Save <kbd>↵</kbd></button>';
+        html += '<div class="rubric-save-tooltip">Enter SAC grade first</div>';
+        html += '</div>';
+        html += '</div>';
         html += '</div>';
         
         content.innerHTML = html;
@@ -1055,42 +1070,68 @@
             });
         });
         
-        // Setup grade buttons in modal
-        const rubricGradeUp = document.getElementById('rubric-grade-up');
-        const rubricGradeDown = document.getElementById('rubric-grade-down');
-        
-        if (rubricGradeUp) {
-            rubricGradeUp.addEventListener('click', () => {
-                if (currentSacGrade < 40) {
-                    currentSacGrade++;
-                    updateRubricGradeDisplay();
+        // Setup SAC grade input
+        const sacInput = document.getElementById('rubric-sac-input');
+        if (sacInput) {
+            sacInput.addEventListener('input', () => {
+                updateRubricSaveButton();
+            });
+            
+            // Allow Enter key to save
+            sacInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const saveBtn = document.getElementById('rubric-save-btn');
+                    if (saveBtn && !saveBtn.disabled) {
+                        saveRubricChanges();
+                    }
                 }
             });
         }
         
-        if (rubricGradeDown) {
-            rubricGradeDown.addEventListener('click', () => {
-                if (currentSacGrade > 1) {
-                    currentSacGrade--;
-                    updateRubricGradeDisplay();
-                }
+        // Setup Cancel button
+        const cancelBtn = document.getElementById('rubric-cancel-btn');
+        if (cancelBtn) {
+            cancelBtn.addEventListener('click', () => {
+                // Restore original selections
+                rowBandSelections = [...originalRowBandSelections];
+                rubricBandsModified = false;
+                closeRubricModal();
             });
+        }
+        
+        // Setup Save button
+        const saveBtn = document.getElementById('rubric-save-btn');
+        if (saveBtn) {
+            saveBtn.addEventListener('click', () => {
+                saveRubricChanges();
+            });
+        }
+        
+        // Update save button state
+        updateRubricSaveButton();
+    }
+    
+    // Update save button enabled state
+    function updateRubricSaveButton() {
+        const saveBtn = document.getElementById('rubric-save-btn');
+        const sacInput = document.getElementById('rubric-sac-input');
+        
+        if (saveBtn && sacInput) {
+            const hasValidGrade = sacInput.value !== '' && !isNaN(parseInt(sacInput.value));
+            // Enable save if bands were modified AND user has entered a grade, OR if just changing grade without modifying bands
+            saveBtn.disabled = rubricBandsModified && !hasValidGrade;
         }
     }
     
-    // Update grade display in both modal and main page
-    function updateRubricGradeDisplay() {
-        // Update modal display
-        const rubricGradeValue = document.getElementById('rubric-grade-value');
-        if (rubricGradeValue) {
-            rubricGradeValue.textContent = currentSacGrade;
-        }
+    // Save rubric changes
+    function saveRubricChanges() {
+        const sacInput = document.getElementById('rubric-sac-input');
         
-        // Update calculated total display
-        const vcaaTotalValue = document.getElementById('vcaa-total-value');
-        if (vcaaTotalValue) {
-            vcaaTotalValue.textContent = currentSacGrade;
-        }
+        if (sacInput && sacInput.value !== '') {
+            const newGrade = parseInt(sacInput.value);
+            if (!isNaN(newGrade) && newGrade >= 1 && newGrade <= 40) {
+                currentSacGrade = newGrade;
         
         // Update main page display
         const sacDisplay = document.getElementById('grade-sac-display');
@@ -1100,11 +1141,32 @@
         
         updateGradeComparison();
         saveGradeEdit('sac', currentSacGrade);
+            }
+        }
+        
+        // Save band selections
+        const bandNames = ['Very Low', 'Very Low', 'Low', 'Low', 'Medium', 'Medium', 'High', 'High', 'Very High'];
+        rowBandSelections.forEach((value, index) => {
+            const bandName = bandNames[value] || 'Medium';
+            saveRubricBandEdit(index, bandName);
+        });
+        
+        rubricBandsModified = false;
+        closeRubricModal();
+    }
+    
+    // Close rubric modal
+    function closeRubricModal() {
+        const modal = document.getElementById('rubric-modal');
+        if (modal) {
+            modal.classList.add('hidden');
+        }
     }
     
     // Select a band for a specific row
     function selectRowBand(rowIndex, value) {
         rowBandSelections[rowIndex] = value;
+        rubricBandsModified = true;
         
         const content = document.getElementById('rubric-modal-content');
         const row = content.querySelector(`tr[data-row="${rowIndex}"]`);
@@ -1126,49 +1188,20 @@
                 if (cell) cell.classList.add('vcaa-selected');
             } else {
                 // Border selection (odd values: 1, 3, 5, 7)
-                const bandIndex = Math.floor(value / 2);
                 const zone = row.querySelector(`.vcaa-border-zone[data-value="${value}"]`);
                 if (zone) zone.classList.add('vcaa-line-selected');
             }
         }
         
-        // Update total
-        const newTotal = calculateRubricTotal();
-        const totalDisplay = document.getElementById('vcaa-total-value');
-        if (totalDisplay) {
-            totalDisplay.textContent = newTotal;
+        // Clear SAC grade input when bands change
+        const sacInput = document.getElementById('rubric-sac-input');
+        if (sacInput) {
+            sacInput.value = '';
+            sacInput.placeholder = '—';
         }
         
-        // Update main SAC grade display
-        currentSacGrade = newTotal;
-        const sacDisplay = document.getElementById('grade-sac-display');
-        if (sacDisplay) {
-            sacDisplay.textContent = currentSacGrade;
-        }
-        updateGradeComparison();
-        saveGradeEdit('sac', currentSacGrade);
-        
-        // Save the band selection (convert value to band name)
-        const bandNames = ['Very Low', 'Very Low', 'Low', 'Low', 'Medium', 'Medium', 'High', 'High', 'Very High'];
-        const bandName = bandNames[value] || 'Medium';
-        saveRubricBandEdit(rowIndex, bandName);
-    }
-    
-    // Calculate total SAC grade from row selections
-    function calculateRubricTotal() {
-        // Each row contributes based on band midpoints divided by 5 criteria
-        // Band ranges: VL(1-8), L(9-16), M(17-24), H(25-32), VH(33-40)
-        // Per criterion midpoints: VL=0.9, L=2.5, M=4.1, H=5.7, VH=7.3
-        // 0 (VL) = 0.9, 1 (VL/L) = 1.7, 2 (L) = 2.5, 3 (L/M) = 3.3, 4 (M) = 4.1
-        // 5 (M/H) = 4.9, 6 (H) = 5.7, 7 (H/VH) = 6.5, 8 (VH) = 7.3
-        const markPerValue = [0.9, 1.7, 2.5, 3.3, 4.1, 4.9, 5.7, 6.5, 7.3];
-        
-        let total = 0;
-        rowBandSelections.forEach(value => {
-            total += markPerValue[value];
-        });
-        
-        return Math.round(total);
+        // Update save button state
+        updateRubricSaveButton();
     }
     
     // Get CSS class for band level
@@ -1295,21 +1328,23 @@
         }
     }
     
-    // Add a new custom feedback chip
+    // Add a new custom feedback chip - show annotation toolbar
     function addNewFeedbackChip(addButton, sectionIndex) {
         // Show the annotation toolbar instead of creating inline chip
         showAnnotationToolbar(parseInt(sectionIndex), addButton);
-    }
-    
-    // Legacy function kept for reference - now using toolbar mode
-    function addNewFeedbackChipLegacy(addButton, sectionIndex) {
+        return; // Don't create inline chip
+        
+        /* OLD CODE - inline editing:
         // Create a unique ID for the new feedback
         const customId = 'custom-' + Date.now();
+        const section = currentData.feedback[sectionIndex];
+        const newPointIndex = section && section.points ? section.points.length : 0;
+        const citeId = `${sectionIndex}-${newPointIndex}`;
         
         // Create the chip element
         const chip = document.createElement('div');
         chip.className = 'feedback-chip feedback-chip-amber editing';
-        chip.setAttribute('data-cite', customId);
+        chip.setAttribute('data-cite', citeId);
         chip.setAttribute('data-type', 'amber');
         chip.setAttribute('data-section', sectionIndex);
         chip.setAttribute('data-custom', 'true');
@@ -1323,6 +1358,7 @@
         
         // Insert before the add button
         addButton.parentNode.insertBefore(chip, addButton);
+        */
         
         const input = chip.querySelector('.feedback-chip-input');
         const saveBtn = chip.querySelector('.feedback-chip-save');
@@ -1335,8 +1371,18 @@
         const saveNewFeedback = () => {
             const text = input.value.trim();
             if (text) {
-                // Save to state
-                saveCustomFeedback(sectionIndex, customId, text);
+                // Add to the actual data (no highlights - annotation is optional)
+                if (section && section.points) {
+                    const newPoint = {
+                        text: text,
+                        type: 'amber',
+                        highlights: [] // Empty - no annotation required
+                    };
+                    section.points.push(newPoint);
+                }
+                
+                // Save to state for export tracking
+                saveCustomFeedback(sectionIndex, citeId, text);
                 
                 // Convert to regular chip (CSS handles bullet via ::before)
                 chip.classList.remove('editing');
@@ -1350,7 +1396,7 @@
                 const editBtn = chip.querySelector('.feedback-chip-edit');
                 const deleteBtn = chip.querySelector('.feedback-chip-delete');
                 
-                // Add chip click handler for annotation selection mode
+                // Add chip click handler for annotation selection mode (can add highlights later)
                 chip.addEventListener('click', (e) => {
                     if (e.target.classList.contains('feedback-chip-delete') ||
                         e.target.classList.contains('feedback-chip-edit') ||
@@ -1360,7 +1406,7 @@
                     }
                     e.stopPropagation();
                     e.preventDefault();
-                    toggleHighlight(customId, chip);
+                    toggleHighlight(citeId, chip);
                 });
                 
                 editBtn.addEventListener('click', (e) => {
@@ -1372,7 +1418,7 @@
                 deleteBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
                     e.preventDefault();
-                    deleteCustomFeedback(sectionIndex, customId);
+                    deleteCustomFeedback(sectionIndex, citeId);
                     chip.style.opacity = '0';
                     chip.style.transform = 'translateX(-10px)';
                     setTimeout(() => chip.remove(), 200);
@@ -1551,10 +1597,9 @@
         
         highlights.forEach(highlight => {
             highlight.addEventListener('click', (e) => {
-                // If we're in selection mode for adding annotations, don't trigger other highlights
-                // Let the click pass through for text selection
-                if (selectionModeChip) {
-                    return; // Don't stop propagation, allow selection
+                // If we're in toolbar mode or selection mode, don't trigger - allow text selection
+                if (toolbarActive || selectionModeChip) {
+                    return;
                 }
                 e.stopPropagation();
                 e.preventDefault();
@@ -1566,8 +1611,9 @@
         // Handle feedback chip clicks
         feedbackChips.forEach(chip => {
             chip.addEventListener('click', (e) => {
-                // Don't trigger if clicking delete or edit button, or if in edit mode
-                if (e.target.classList.contains('feedback-chip-delete') ||
+                // Don't trigger if toolbar is active, or clicking delete/edit button, or if in edit mode
+                if (toolbarActive ||
+                    e.target.classList.contains('feedback-chip-delete') ||
                     e.target.classList.contains('feedback-chip-edit') ||
                     e.target.classList.contains('feedback-chip-input') ||
                     chip.classList.contains('editing')) {
@@ -1632,15 +1678,13 @@
             });
         });
         
-        // Handle content edit button clicks (for Next Steps and similar sections)
-        const contentEditButtons = document.querySelectorAll('.feedback-content-edit-btn');
-        contentEditButtons.forEach(btn => {
-            btn.addEventListener('click', (e) => {
+        // Handle click on content wrapper to enter edit mode (for Next Steps and similar sections)
+        const contentWrappers = document.querySelectorAll('.feedback-content-wrapper');
+        contentWrappers.forEach(wrapper => {
+            wrapper.addEventListener('click', (e) => {
                 e.stopPropagation();
-                e.preventDefault();
-                const wrapper = btn.closest('.feedback-content-wrapper');
-                if (wrapper && !wrapper.classList.contains('editing')) {
-                    enterContentEditMode(wrapper);
+                if (!wrapper.classList.contains('editing')) {
+                    enterContentEditMode(wrapper, e);
                 }
             });
         });
@@ -1650,10 +1694,14 @@
             globalListenersAdded = true;
         
             document.addEventListener('click', (e) => {
-                // Allow clicking essay content when toolbar is active or chip is active
+                // When toolbar is active, only close if clicking completely outside of allowed areas
                 if (toolbarActive) {
+                    const clickedToolbar = e.target.closest('#annotation-toolbar');
+                    const clickedEssay = e.target.closest('#essay-content') || e.target.closest('#essay-column') || e.target.closest('#essay-scroll-area');
+                    const clickedAddBtn = e.target.closest('.feedback-add-btn');
+                    
                     // Only close toolbar if clicking completely outside
-                    if (!e.target.closest('#annotation-toolbar') && !e.target.closest('#essay-content') && !e.target.closest('.feedback-add-btn')) {
+                    if (!clickedToolbar && !clickedEssay && !clickedAddBtn) {
                         hideAnnotationToolbar(true);
                     }
                     return; // Don't do anything else when toolbar is active
@@ -1829,8 +1877,6 @@
         // Position the popover near the selection
         const rects = range.getClientRects();
         if (rects.length === 0) return;
-        
-        // Use the last rect (end of selection) for positioning
         const lastRect = rects[rects.length - 1];
         
         // Show popover to measure it
@@ -1879,6 +1925,7 @@
                 commentInput.value = '';
             }
         }
+        
         pendingSelectionRange = null;
         pendingSelectionText = null;
         selectedCriterionIndex = null;
@@ -1924,7 +1971,7 @@
     
     // Confirm and add the annotation from selection popover
     function confirmSelectionPopover() {
-        if (selectedCriterionIndex === null || !pendingSelectionRange || !pendingSelectionText) {
+        if (selectedCriterionIndex === null) {
             return;
         }
         
@@ -1944,67 +1991,17 @@
         const citeId = `${selectedCriterionIndex}-${newPointIndex}`;
         
         // Create display text: use comment if provided, otherwise generate from selected text
-        const displayText = comment || `"${pendingSelectionText.substring(0, 40)}${pendingSelectionText.length > 40 ? '...' : ''}"`;
+        const displayText = comment || (pendingSelectionText ? `"${pendingSelectionText.substring(0, 40)}${pendingSelectionText.length > 40 ? '...' : ''}"` : 'New feedback');
         
-        // Create the new point
+        // Create the new point - no highlights (annotations are never created from selection popover)
         const newPoint = {
             text: displayText,
             type: selectedAnnotationType,
-            highlights: [{
-                text: pendingSelectionText,
-                type: selectedAnnotationType,
-                comment: comment
-            }]
+            highlights: [] // Empty - no annotations
         };
         
         // Add to the data
         section.points.push(newPoint);
-        
-        // Try to wrap the selection with a highlight span
-        try {
-            // Check if the range is still valid
-            const selection = window.getSelection();
-            selection.removeAllRanges();
-            selection.addRange(pendingSelectionRange);
-            
-            const highlightSpan = document.createElement('span');
-            highlightSpan.className = 'essay-highlight user-added preview';
-            highlightSpan.setAttribute('data-highlight', citeId);
-            highlightSpan.setAttribute('data-type', selectedAnnotationType);
-            
-            // Add comment if provided
-            if (comment) {
-                const encodedComment = btoa(unescape(encodeURIComponent(comment)));
-                highlightSpan.setAttribute('data-comment-encoded', encodedComment);
-            }
-            
-            try {
-                pendingSelectionRange.surroundContents(highlightSpan);
-            } catch (e) {
-                const contents = pendingSelectionRange.extractContents();
-                highlightSpan.appendChild(contents);
-                pendingSelectionRange.insertNode(highlightSpan);
-            }
-            
-            // Add click handler
-            highlightSpan.addEventListener('click', (e) => {
-                if (selectionModeChip) return;
-                e.stopPropagation();
-                e.preventDefault();
-                toggleHighlight(citeId);
-            });
-            
-            // Flash animation
-            highlightSpan.classList.add('citation-added');
-            setTimeout(() => {
-                highlightSpan.classList.remove('citation-added');
-                applyPreviewHighlights();
-            }, 600);
-            
-            selection.removeAllRanges();
-        } catch (err) {
-            console.error('Error creating highlight:', err);
-        }
         
         // Track in edit state for export
         if (!editState.customFeedback[currentExample]) {
@@ -2019,9 +2016,6 @@
             type: selectedAnnotationType
         });
         
-        // Also track the citation
-        saveCitationAdd(citeId, pendingSelectionText, selectedAnnotationType, comment);
-        
         // Re-render feedback to show the new chip
         renderFeedback(currentData.feedback, currentData.justification);
         setupCitationHandlers();
@@ -2029,11 +2023,6 @@
         
         // Hide popover
         hideSelectionPopover();
-        
-        // Activate the new highlight
-        setTimeout(() => {
-            toggleHighlight(citeId);
-        }, 100);
     }
     
     // ===== ANNOTATION TOOLBAR (Sidebar-first mode) =====
@@ -2059,6 +2048,12 @@
         typeButtons.forEach(btn => {
             btn.classList.toggle('selected', btn.getAttribute('data-type') === 'amber');
         });
+        
+        // Clear and focus text input
+        const textInput = document.getElementById('annotation-text-input');
+        if (textInput) {
+            textInput.value = '';
+        }
         
         // Show toolbar first to measure it
         toolbar.classList.remove('hidden');
@@ -2088,6 +2083,11 @@
         
         // Hide selection popover if open
         hideSelectionPopover();
+        
+        // Focus text input after a short delay
+        if (textInput) {
+            setTimeout(() => textInput.focus(), 50);
+        }
     }
     
     // Hide the annotation toolbar
@@ -2121,6 +2121,20 @@
     function setupAnnotationToolbar() {
         const toolbar = document.getElementById('annotation-toolbar');
         if (!toolbar) return;
+        
+        // Text input - Enter to save, Escape to cancel
+        const textInput = document.getElementById('annotation-text-input');
+        if (textInput) {
+            textInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    saveAnnotationToolbar();
+                } else if (e.key === 'Escape') {
+                    e.preventDefault();
+                    hideAnnotationToolbar(true);
+                }
+            });
+        }
         
         // Type toggle buttons
         const typeButtons = toolbar.querySelectorAll('.annotation-type-btn');
@@ -2167,40 +2181,49 @@
     
     // Add a highlight in toolbar mode
     function addToolbarHighlight(range, text) {
-        // Create temporary highlight span
-        const highlightSpan = document.createElement('span');
-        highlightSpan.className = `essay-highlight user-added preview toolbar-pending`;
-        highlightSpan.setAttribute('data-type', toolbarAnnotationType);
-        
         try {
-            range.surroundContents(highlightSpan);
-        } catch (e) {
-            const contents = range.extractContents();
-            highlightSpan.appendChild(contents);
-            range.insertNode(highlightSpan);
+            // Create temporary highlight span
+            const highlightSpan = document.createElement('span');
+            highlightSpan.className = `essay-highlight user-added preview toolbar-pending`;
+            highlightSpan.setAttribute('data-type', toolbarAnnotationType);
+            
+            try {
+                range.surroundContents(highlightSpan);
+            } catch (e) {
+                const contents = range.extractContents();
+                highlightSpan.appendChild(contents);
+                range.insertNode(highlightSpan);
+            }
+            
+            // Flash animation
+            highlightSpan.classList.add('citation-added');
+            setTimeout(() => highlightSpan.classList.remove('citation-added'), 600);
+            
+            // Add to pending list
+            pendingHighlights.push({
+                text: text,
+                type: toolbarAnnotationType,
+                comment: '',
+                element: highlightSpan
+            });
+            
+            updateToolbarDoneButton();
+            
+            // Clear selection
+            window.getSelection().removeAllRanges();
+        } catch (error) {
+            console.error('Error adding toolbar highlight:', error);
         }
-        
-        // Flash animation
-        highlightSpan.classList.add('citation-added');
-        setTimeout(() => highlightSpan.classList.remove('citation-added'), 600);
-        
-        // Add to pending list
-        pendingHighlights.push({
-            text: text,
-            type: toolbarAnnotationType,
-            comment: '',
-            element: highlightSpan
-        });
-        
-        updateToolbarDoneButton();
-        
-        // Clear selection
-        window.getSelection().removeAllRanges();
     }
     
     // Save all pending highlights as one feedback point
     function saveAnnotationToolbar() {
-        if (pendingHighlights.length === 0) return;
+        // Get text from input
+        const textInput = document.getElementById('annotation-text-input');
+        const feedbackText = textInput ? textInput.value.trim() : '';
+        
+        // Need either text or highlights
+        if (!feedbackText && pendingHighlights.length === 0) return;
         
         const section = currentData.feedback[toolbarSectionIndex];
         if (!section || !section.points) {
@@ -2208,9 +2231,12 @@
             return;
         }
         
-        // Generate title from first highlight
-        const firstHighlight = pendingHighlights[0];
-        const displayTitle = `"${firstHighlight.text.substring(0, 40)}${firstHighlight.text.length > 40 ? '...' : ''}"`;
+        // Use input text, or generate from first highlight if no text
+        let displayTitle = feedbackText;
+        if (!displayTitle && pendingHighlights.length > 0) {
+            const firstHighlight = pendingHighlights[0];
+            displayTitle = `"${firstHighlight.text.substring(0, 40)}${firstHighlight.text.length > 40 ? '...' : ''}"`;
+        }
         
         // Generate new point ID
         const newPointIndex = section.points.length;
@@ -2830,7 +2856,8 @@
         textSpan.parentNode.insertBefore(input, textSpan);
         textSpan.parentNode.insertBefore(saveBtn, textSpan);
         input.focus();
-        input.select();
+        // Place cursor at end instead of selecting all
+        input.setSelectionRange(input.value.length, input.value.length);
         
         // Handle save
         const saveEdit = () => {
@@ -2875,95 +2902,98 @@
     }
     
     // Enter edit mode for a content section (like Next Steps)
-    function enterContentEditMode(wrapper) {
+    function enterContentEditMode(wrapper, clickEvent) {
         const contentDiv = wrapper.querySelector('.feedback-content-text');
-        const editBtn = wrapper.querySelector('.feedback-content-edit-btn');
-        if (!contentDiv) return;
+        if (!contentDiv || wrapper.classList.contains('editing')) return;
         
         const sectionIndex = wrapper.getAttribute('data-section');
         const currentText = contentDiv.textContent;
+        
+        // Try to get cursor position from click before modifying DOM
+        let cursorPosition = currentText.length; // Default to end
+        if (clickEvent) {
+            // Use caretRangeFromPoint to find where in the text the user clicked
+            const range = document.caretRangeFromPoint(clickEvent.clientX, clickEvent.clientY);
+            if (range && contentDiv.contains(range.startContainer)) {
+                // Calculate total offset by walking through text nodes
+                const walker = document.createTreeWalker(contentDiv, NodeFilter.SHOW_TEXT, null, false);
+                let totalOffset = 0;
+                let node;
+                while ((node = walker.nextNode())) {
+                    if (node === range.startContainer) {
+                        cursorPosition = totalOffset + range.startOffset;
+                        break;
+                    }
+                    totalOffset += node.textContent.length;
+                }
+            }
+        }
+        
         wrapper.classList.add('editing');
         
-        // Hide the content and edit button
+        // Get computed styles from the text element BEFORE hiding it
+        const computedStyle = window.getComputedStyle(contentDiv);
+        const fontSize = computedStyle.fontSize;
+        const lineHeight = computedStyle.lineHeight;
+        const fontFamily = computedStyle.fontFamily;
+        
+        // Hide the content div
         contentDiv.style.display = 'none';
-        if (editBtn) editBtn.style.display = 'none';
         
-        // Create textarea (content is typically longer)
+        // Create textarea that looks exactly like the text
         const textarea = document.createElement('textarea');
-        textarea.className = 'feedback-content-textarea';
+        textarea.className = 'feedback-content-inline-textarea';
         textarea.value = currentText;
-        textarea.rows = 4;
         
-        // Create button container
-        const btnContainer = document.createElement('div');
-        btnContainer.className = 'feedback-content-edit-buttons';
+        // Copy exact styles from the original text
+        textarea.style.fontSize = fontSize;
+        textarea.style.lineHeight = lineHeight;
+        textarea.style.fontFamily = fontFamily;
         
-        // Create save button
-        const saveBtn = document.createElement('button');
-        saveBtn.className = 'feedback-content-save-btn';
-        saveBtn.innerHTML = '✓ Save';
-        saveBtn.title = 'Save';
-        
-        // Create cancel button
-        const cancelBtn = document.createElement('button');
-        cancelBtn.className = 'feedback-content-cancel-btn';
-        cancelBtn.innerHTML = '× Cancel';
-        cancelBtn.title = 'Cancel';
-        
-        btnContainer.appendChild(saveBtn);
-        btnContainer.appendChild(cancelBtn);
-        
-        // Insert textarea and buttons
+        // Insert textarea
         wrapper.insertBefore(textarea, contentDiv);
-        wrapper.insertBefore(btnContainer, contentDiv);
-        textarea.focus();
         
-        // Handle save
-        const saveEdit = () => {
+        // Auto-resize to fit content
+        const autoResize = () => {
+            textarea.style.height = 'auto';
+            textarea.style.height = textarea.scrollHeight + 'px';
+        };
+        autoResize();
+        textarea.addEventListener('input', autoResize);
+        
+        // Focus and place cursor at click position
+        textarea.focus();
+        textarea.setSelectionRange(cursorPosition, cursorPosition);
+        
+        // Handle save on blur
+        const saveAndExit = () => {
             const newText = textarea.value.trim();
             if (newText) {
                 contentDiv.textContent = newText;
                 // Save to editState
                 saveContentEdit(sectionIndex, newText);
             }
-            exitContentEditMode(wrapper, textarea, btnContainer);
+            exitContentEditMode(wrapper, textarea);
         };
         
-        saveBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            e.preventDefault();
-            saveEdit();
-        });
-        
-        cancelBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            e.preventDefault();
-            exitContentEditMode(wrapper, textarea, btnContainer);
-        });
+        textarea.addEventListener('blur', saveAndExit);
         
         textarea.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 e.preventDefault();
-                exitContentEditMode(wrapper, textarea, btnContainer);
-            }
-            // Allow Enter for newlines in textarea, Ctrl/Cmd+Enter to save
-            if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
-                e.preventDefault();
-                saveEdit();
+                textarea.removeEventListener('blur', saveAndExit);
+                exitContentEditMode(wrapper, textarea);
             }
         });
     }
     
     // Exit edit mode for a content section
-    function exitContentEditMode(wrapper, textarea, btnContainer) {
+    function exitContentEditMode(wrapper, textarea) {
         const contentDiv = wrapper.querySelector('.feedback-content-text');
-        const editBtn = wrapper.querySelector('.feedback-content-edit-btn');
         
         wrapper.classList.remove('editing');
         if (contentDiv) contentDiv.style.display = '';
-        if (editBtn) editBtn.style.display = '';
         if (textarea && textarea.parentNode) textarea.remove();
-        if (btnContainer && btnContainer.parentNode) btnContainer.remove();
     }
     
     // Save content edit to editState
