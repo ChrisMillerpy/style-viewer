@@ -1,0 +1,185 @@
+# Essay Feedback Viewer - Cursor Rules
+
+## Project Overview
+This is an **Essay Feedback Viewer** application that allows teachers to review AI-generated feedback on student essays. Teachers can view essays, reveal AI feedback, adjust grades, add/edit/delete annotations, and export reviewed annotations.
+
+## Tech Stack
+- **Vanilla JavaScript** with ES Modules (no build step required)
+- **Tailwind CSS** via CDN
+- **Custom CSS** in `style.css`
+- **HTML** entry point: `viewer.html`
+
+## Architecture
+
+### Module Structure
+The application is organized into ES modules under `/src/`:
+
+```
+src/
+├── main.js                    # Entry point - initializes app
+├── state/
+│   ├── appState.js           # Global app state (current example, grades, etc.)
+│   └── editState.js          # Edit tracking & localStorage persistence
+├── modules/
+│   ├── exampleLoader.js      # Load examples, parse markdown
+│   ├── gradeControls.js      # Grade +/- buttons, comparison UI
+│   ├── rubricModal.js        # VCAA SAC rubric modal
+│   ├── feedbackRenderer.js   # Render feedback chips in sidebar
+│   ├── essayRenderer.js      # Render essay with highlights
+│   ├── highlights.js         # Highlight activation/deactivation
+│   ├── bubbles.js            # Bubble positioning/collision
+│   ├── selectionPopover.js   # Popover for adding annotations
+│   ├── annotationToolbar.js  # Draft chips, sidebar-first workflow
+│   ├── citationHandlers.js   # Click handlers for citations/chips
+│   ├── chipEditing.js        # Edit/delete feedback chips
+│   ├── citations.js          # Add/delete citation highlights
+│   └── export.js             # Export annotations to JSON
+├── data/
+│   └── vcaaRubric.js         # Static VCAA rubric criteria data
+└── utils/
+    └── helpers.js            # Utility functions (escapeRegex, etc.)
+```
+
+### State Management
+- **appState.js**: Holds global reactive state with getter/setter functions
+- **editState.js**: Tracks all user edits, persists to localStorage
+- State is NOT globally mutable - use the provided setters
+
+### Key Data Flow
+1. `main.js` initializes the app and loads saved state
+2. `exampleLoader.js` fetches example data (markdown + JSON)
+3. Renderers (`essayRenderer.js`, `feedbackRenderer.js`) build the UI
+4. Handlers (`citationHandlers.js`, etc.) manage interactions
+5. `editState.js` persists changes to localStorage
+6. `export.js` merges edits with original data for export
+
+## Key Patterns
+
+### Module Imports
+All modules use ES6 imports. Example:
+```javascript
+import { getCurrentExample, setCurrentExample } from '../state/appState.js';
+import { saveFeedbackEdit } from '../state/editState.js';
+```
+
+### State Access
+- Read state: `getCurrentExample()`, `isFeedbackRevealed()`
+- Write state: `setCurrentExample(value)`, `setFeedbackRevealed(true)`
+- Never directly modify module-level variables from outside
+
+### Event Handling
+- Citation/highlight clicks go through `citationHandlers.js`
+- Global keyboard/click listeners set up once via `setupGlobalListeners()`
+- Use `areGlobalListenersAdded()` to prevent duplicate listeners
+
+### Highlights System
+- Highlights have a `data-highlight` attribute with the citeId
+- Highlights have a `data-type` attribute: 'green', 'amber', or 'yellow'
+- Bubbles are positioned via `bubbles.js` with collision detection
+
+## File Descriptions
+
+| File | Purpose |
+|------|---------|
+| `viewer.html` | Main HTML file with layout and modals |
+| `style.css` | All custom CSS (3000+ lines) |
+| `src/main.js` | App entry point, initialization |
+| `src/state/appState.js` | Global state: current example, grades, flags |
+| `src/state/editState.js` | Edit tracking, localStorage save/load |
+| `src/modules/exampleLoader.js` | Fetch/parse examples, render content |
+| `src/modules/gradeControls.js` | Grade UI: buttons, comparison, editing |
+| `src/modules/rubricModal.js` | VCAA rubric modal with band selection |
+| `src/modules/feedbackRenderer.js` | Render feedback chips in sidebar |
+| `src/modules/essayRenderer.js` | Render essay text with highlights |
+| `src/modules/highlights.js` | Toggle/activate highlights, selection mode |
+| `src/modules/bubbles.js` | Bubble positioning, collision detection |
+| `src/modules/selectionPopover.js` | Popover for new annotations |
+| `src/modules/annotationToolbar.js` | Draft chips, sidebar-first workflow |
+| `src/modules/citationHandlers.js` | All click handlers for interactions |
+| `src/modules/chipEditing.js` | Edit mode for chips and content |
+| `src/modules/citations.js` | Add/delete citation highlights |
+| `src/modules/export.js` | Export annotations with edits merged |
+| `src/data/vcaaRubric.js` | Static VCAA rubric data |
+| `src/utils/helpers.js` | escapeRegex, isLocalhost, base64 helpers |
+
+## Common Tasks
+
+### Adding a New Feature
+1. Identify which module(s) it affects
+2. Add state if needed to `appState.js` or `editState.js`
+3. Implement in the appropriate module
+4. Export and import where needed
+5. If adding UI, may need to update `feedbackRenderer.js` or `essayRenderer.js`
+
+### Fixing a Bug
+1. Check the relevant module based on feature area
+2. State bugs → check `appState.js`/`editState.js`
+3. Click/interaction bugs → check `citationHandlers.js`
+4. Visual/rendering bugs → check renderer modules + `style.css`
+
+### Modifying Feedback Behavior
+- Chip rendering: `feedbackRenderer.js`
+- Chip editing: `chipEditing.js`
+- Chip click handling: `citationHandlers.js`
+- New chips: `annotationToolbar.js` or `selectionPopover.js`
+
+### Modifying Highlight Behavior
+- Highlight rendering: `essayRenderer.js`
+- Highlight activation: `highlights.js`
+- Bubble positioning: `bubbles.js`
+- Citation management: `citations.js`
+
+## Example Data Format
+Examples are stored in `examples/{id}/`:
+- `essay.md` - Question and essay text
+- `annotations.json` - Feedback data structure
+
+### annotations.json structure:
+```json
+{
+  "id": "8529",
+  "suggestedFinalGrade": 7,    // AI's suggested grade (0-10)
+  "suggestedSacGrade": 28,     // AI's suggested SAC grade (0-40)
+  "teacherFinalGrade": null,   // Teacher's grade (null if not yet set)
+  "teacherSacGrade": null,     // Teacher's SAC grade (null if not yet set)
+  "finalGrade": 7,             // Legacy field (same as suggestedFinalGrade)
+  "sacGrade": 28,              // Legacy field (same as suggestedSacGrade)
+  "criteriaBands": { "Ideas & Context": "High", ... },
+  "feedback": [
+    {
+      "title": "Section Title",
+      "points": [
+        {
+          "text": "Feedback text",
+          "type": "green|amber|yellow",
+          "highlights": [{ "text": "quoted text", "comment": "..." }]
+        }
+      ]
+    }
+  ]
+}
+```
+
+### Grade System
+The app tracks two separate grades:
+- **AI/Suggested grades**: What the AI suggests (shown with ✨ sparkle icon)
+- **Teacher grades**: What the teacher enters/adjusts (shown in +/- controls)
+
+These are stored separately in the JSON and in app state:
+- `suggestedFinalGrade` / `suggestedSacGrade` → AI grades (read-only in UI)
+- `teacherFinalGrade` / `teacherSacGrade` → Teacher grades (adjustable)
+- Legacy `finalGrade` / `sacGrade` kept for backwards compatibility
+
+## Testing
+Open `viewer.html` directly in a browser (ES modules require a server for some browsers).
+Use a local server: `npx serve .` or `python -m http.server`
+
+On localhost, feedback is auto-revealed for faster testing.
+
+## Important Notes
+- Don't modify the original `app.js` - it's kept for reference but not used
+- All new code goes in `src/` modules
+- Use `console.log` for debugging - no build step means no source maps needed
+- CSS is in `style.css` - uses BEM-ish naming
+- Tailwind is used for utility classes in HTML
+

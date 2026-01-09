@@ -108,17 +108,17 @@
             <div class="selection-popover-section">
                 <textarea id="annotation-comment" class="annotation-comment-input" placeholder="Add a comment..." rows="3"></textarea>
             </div>
-            <div class="selection-popover-section">
+            <div id="type-section" class="selection-popover-section">
                 <div class="type-buttons">
                     <button class="type-btn type-btn-positive" data-type="green">
                         <span class="type-btn-icon">✓</span> Positive
                     </button>
                     <button class="type-btn type-btn-negative selected" data-type="amber">
-                        <span class="type-btn-icon">!</span> Needs work
+                        <span class="type-btn-icon">✎</span> Improve
                     </button>
                 </div>
             </div>
-            <div class="selection-popover-section">
+            <div id="criterion-section" class="selection-popover-section">
                 <label class="selection-popover-label">Criterion</label>
                 <div id="criterion-buttons" class="criterion-buttons"></div>
             </div>
@@ -166,6 +166,6 @@
         </div>
     </div>
 
-    <script src="app.js?v=42"></script>
+    <script type="module" src="src/main.js?v=4"></script>
 </body>
 </html>

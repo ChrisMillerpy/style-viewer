@@ -718,12 +718,14 @@ body:has(.feedback-chip.active) #essay-content::selection {
     background-color: rgba(209, 250, 229, 0.4);
 }
 
-/* User-added highlights */
-.essay-highlight.user-added[data-type="green"] {
+/* User-added highlights - only show color when in preview or active state */
+.essay-highlight.user-added.preview[data-type="green"],
+.essay-highlight.user-added.active[data-type="green"] {
     background-color: rgba(167, 243, 208, 0.6) !important;
 }
 
-.essay-highlight.user-added[data-type="amber"] {
+.essay-highlight.user-added.preview[data-type="amber"],
+.essay-highlight.user-added.active[data-type="amber"] {
     background-color: rgba(253, 230, 138, 0.6) !important;
 }
 
@@ -847,6 +849,19 @@ body:has(.feedback-chip.active) #essay-content::selection {
 
 .highlight-bubble.editing {
     z-index: 1000;
+}
+
+/* Placeholder for empty bubble text */
+.bubble-text:empty::before {
+    content: attr(placeholder);
+    opacity: 0.6;
+    font-style: italic;
+}
+
+/* New bubble styling - ensure it's visible immediately */
+.highlight-bubble.new-bubble {
+    opacity: 1 !important;
+    visibility: visible !important;
 }
 
 /* Delete button - badge style at top right */
@@ -1590,39 +1605,24 @@ body:has(.feedback-chip.active) #essay-content::selection {
 .edexia-suggestion.has-tooltip::after {
     content: attr(data-tooltip);
     position: absolute;
-    bottom: calc(100% + 8px);
+    bottom: calc(100% + 4px);
     left: 50%;
     transform: translateX(-50%);
-    background: #1f2937;
+    background: rgba(0, 0, 0, 0.75);
     color: white;
-    padding: 6px 10px;
-    border-radius: 6px;
-    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 10px;
     font-weight: 500;
     white-space: nowrap;
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.15s, visibility 0.15s;
     z-index: 9999;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    pointer-events: none;
 }
 
-.edexia-suggestion.has-tooltip::before {
-    content: '';
-    position: absolute;
-    bottom: calc(100% + 2px);
-    left: 50%;
-    transform: translateX(-50%);
-    border: 6px solid transparent;
-    border-top-color: #1f2937;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.15s, visibility 0.15s;
-    z-index: 9999;
-}
-
-.edexia-suggestion.has-tooltip:hover::after,
-.edexia-suggestion.has-tooltip:hover::before {
+.edexia-suggestion.has-tooltip:hover::after {
     opacity: 1;
     visibility: visible;
 }

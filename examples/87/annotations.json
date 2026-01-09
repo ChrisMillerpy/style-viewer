@@ -1,5 +1,9 @@
 {
     "id": "87",
+    "suggestedFinalGrade": 2,
+    "suggestedSacGrade": 14,
+    "teacherFinalGrade": null,
+    "teacherSacGrade": null,
     "finalGrade": 2,
     "sacGrade": 14,
     "criteriaBands": {
