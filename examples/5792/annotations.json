@@ -1,88 +1,75 @@
 {
-    "id": "5792",
-    "suggestedFinalGrade": 4,
-    "suggestedSacGrade": 18,
-    "teacherFinalGrade": null,
-    "teacherSacGrade": null,
-    "finalGrade": 4,
-    "sacGrade": 18,
-    "criteriaBands": {
-        "Ideas & Context": "Medium",
-        "Language Analysis": "Low",
-        "Response to Topic": "Medium",
-        "Use of Evidence": "Medium",
-        "Structure & Expression": "Low"
-    },
-    "feedback": [
+  "id": "5792",
+  "grades": {
+    "aiSuggested": { "finalGrade": 4, "sacGrade": 18 },
+    "teacherInitial": null,
+    "teacherFinal": null
+  },
+  "aiFeedback": [
+    {
+      "title": "Coherent response to the topic",
+      "points": [
         {
-            "title": "Coherent response to the topic",
-            "points": [
-                {
-                    "text": "Good engagement with prompt",
-                    "type": "green",
-                    "highlights": [
-                        { "text": "His passion overides his reason therefore showing no room for rational thinking", "comment": "Directly addresses the prompt's focus on rationality" },
-                        { "text": "Creon a man that is King due to his rationality", "comment": "Good contrast between rational and irrational" }
-                    ]
-                },
-                {
-                    "text": "Effective character contrast",
-                    "type": "green",
-                    "highlights": [
-                        { "text": "Sophocles uses Creon as an example of a perfect pious Athenian male", "comment": "Good foil analysis" }
-                    ]
-                }
-            ]
+          "text": "Good engagement with prompt",
+          "highlights": [
+            { "text": "His passion overides his reason therefore showing no room for rational thinking", "comment": "Directly addresses the prompt's focus on rationality", "type": "green" },
+            { "text": "Creon a man that is King due to his rationality", "comment": "Good contrast between rational and irrational", "type": "green" }
+          ]
         },
         {
-            "title": "Understanding of the text",
-            "points": [
-                {
-                    "text": "Good vocabulary and context",
-                    "type": "green",
-                    "highlights": [
-                        { "text": "didactic", "comment": "Good metalanguage" },
-                        { "text": "hamartia of hubris", "comment": "Appropriate Greek tragedy terminology" },
-                        { "text": "the ethos of ancient Athens is that the gods are omniscient", "comment": "Good contextual understanding" }
-                    ]
-                },
-                {
-                    "text": "Underdeveloped conclusion",
-                    "type": "amber",
-                    "highlights": [
-                        { "text": "Overall, Oedipus the King by Sophocles to an extent has rationality in characters Creon and Tiresias but is also filled with irrational decisions by Oedipus.", "comment": "Only one sentence - expand to summarise key arguments" }
-                    ]
-                }
-            ]
-        },
-        {
-            "title": "Fluent expression",
-            "points": [
-                {
-                    "text": "Sentence fragments",
-                    "type": "amber",
-                    "highlights": [
-                        { "text": "Tragedy Oedipus the King by playwright Sophocles, first performed in the midst of the peloponnesian war.", "comment": "Fragment - no main verb" },
-                        { "text": "To an extent attempts to see situation in a calculated and sensible maner", "comment": "Fragment - missing subject" },
-                        { "text": "Leading to Oedipus divine retribution", "comment": "Fragment - connect to previous sentence" }
-                    ]
-                },
-                {
-                    "text": "Spelling mistakes",
-                    "type": "amber",
-                    "highlights": [
-                        { "text": "intellegiance", "comment": "Spelling: intelligence*" },
-                        { "text": "sphynx", "comment": "Spelling: sphinx*" },
-                        { "text": "maner", "comment": "Spelling: manner*" },
-                        { "text": "agressive", "comment": "Spelling: aggressive*" },
-                        { "text": "overides", "comment": "Spelling: overrides*" }
-                    ]
-                }
-            ]
-        },
-        {
-            "title": "Next Steps",
-            "content": "Focus on proofreading - read your essay aloud to catch fragments. Develop intro and conclusion more fully. Writing another paragraph would boost your mark."
+          "text": "Effective character contrast",
+          "highlights": [
+            { "text": "Sophocles uses Creon as an example of a perfect pious Athenian male", "comment": "Good foil analysis", "type": "green" }
+          ]
         }
-    ]
+      ]
+    },
+    {
+      "title": "Understanding of the text",
+      "points": [
+        {
+          "text": "Good vocabulary and context",
+          "highlights": [
+            { "text": "didactic", "comment": "Good metalanguage", "type": "green" },
+            { "text": "hamartia of hubris", "comment": "Appropriate Greek tragedy terminology", "type": "green" },
+            { "text": "the ethos of ancient Athens is that the gods are omniscient", "comment": "Good contextual understanding", "type": "green" }
+          ]
+        },
+        {
+          "text": "Underdeveloped conclusion",
+          "highlights": [
+            { "text": "Overall, Oedipus the King by Sophocles to an extent has rationality in characters Creon and Tiresias but is also filled with irrational decisions by Oedipus.", "comment": "Only one sentence - expand to summarise key arguments", "type": "yellow" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Fluent expression",
+      "points": [
+        {
+          "text": "Sentence fragments",
+          "highlights": [
+            { "text": "Tragedy Oedipus the King by playwright Sophocles, first performed in the midst of the peloponnesian war.", "comment": "Fragment - no main verb", "type": "yellow" },
+            { "text": "To an extent attempts to see situation in a calculated and sensible maner", "comment": "Fragment - missing subject", "type": "yellow" },
+            { "text": "Leading to Oedipus divine retribution", "comment": "Fragment - connect to previous sentence", "type": "yellow" }
+          ]
+        },
+        {
+          "text": "Spelling mistakes",
+          "highlights": [
+            { "text": "intellegiance", "comment": "Spelling: intelligence*", "type": "yellow" },
+            { "text": "sphynx", "comment": "Spelling: sphinx*", "type": "yellow" },
+            { "text": "maner", "comment": "Spelling: manner*", "type": "yellow" },
+            { "text": "agressive", "comment": "Spelling: aggressive*", "type": "yellow" },
+            { "text": "overides", "comment": "Spelling: overrides*", "type": "yellow" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Next Steps",
+      "content": "Focus on proofreading - read your essay aloud to catch fragments. Develop intro and conclusion more fully. Writing another paragraph would boost your mark."
+    }
+  ],
+  "teacherFeedback": null
 }

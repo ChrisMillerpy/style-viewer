@@ -1,115 +1,98 @@
 {
-    "id": "67",
-    "suggestedFinalGrade": 6,
-    "suggestedSacGrade": 24,
-    "teacherFinalGrade": null,
-    "teacherSacGrade": null,
-    "finalGrade": 6,
-    "sacGrade": 24,
-    "criteriaBands": {
-        "Ideas & Context": "Medium",
-        "Language Analysis": "Low",
-        "Response to Topic": "Medium",
-        "Use of Evidence": "Medium",
-        "Structure & Expression": "Medium"
-    },
-    "feedback": [
+  "id": "67",
+  "grades": {
+    "aiSuggested": { "finalGrade": 6, "sacGrade": 24 },
+    "teacherInitial": null,
+    "teacherFinal": null
+  },
+  "aiFeedback": [
+    {
+      "title": "Coherent response to the topic",
+      "points": [
         {
-            "title": "Coherent response to the topic",
-            "points": [
-                {
-                    "text": "Good understanding of \"How does\" command term",
-                    "type": "green",
-                    "highlights": [
-                        { "text": "Euripides utilises the concept of revenge to criticize the predispositions of women", "comment": "\"How\" - using theme of revenge" },
-                        { "text": "Euripides uses the theme of injustice to provide clarity", "comment": "\"How\" - using theme of injustice" },
-                        { "text": "Euripides utilises the theme of gender", "comment": "\"How\" - using theme of gender" }
-                    ]
-                },
-                {
-                    "text": "Include technique analysis alongside themes",
-                    "type": "amber",
-                    "highlights": [
-                        { "text": "Euripides utilises the concept of revenge", "comment": "All themes - where's your technique analysis? (e.g. dramatic irony, chorus function, stage craft)" },
-                        { "text": "Euripides uses the theme of injustice", "comment": "Another theme" },
-                        { "text": "Euripides utilises the theme of gender", "comment": "Theme again - try technique for one paragraph" }
-                    ]
-                },
-                {
-                    "text": "Third paragraph is underdeveloped",
-                    "type": "amber",
-                    "highlights": [
-                        { "text": "Additionally, Euripides utilises the theme of gender to highlight the importance for women despite their expected roles. After discovering Jason's affair, Medea states that women are the \"most miserable creatures\" due to their lack of a freedom during the Ancient Greek period. Euripides uses Medea's grief in order to spark emotions of empathy and understanding across the audience, and to highlight the negative effects that are a result of the expectations of women in society.", "comment": "Shortest paragraph - needs at least one more piece of evidence and more explanation" }
-                    ]
-                }
-            ]
+          "text": "Good understanding of \"How does\" command term",
+          "highlights": [
+            { "text": "Euripides utilises the concept of revenge to criticize the predispositions of women", "comment": "\"How\" - using theme of revenge", "type": "green" },
+            { "text": "Euripides uses the theme of injustice to provide clarity", "comment": "\"How\" - using theme of injustice", "type": "green" },
+            { "text": "Euripides utilises the theme of gender", "comment": "\"How\" - using theme of gender", "type": "green" }
+          ]
         },
         {
-            "title": "Understanding of the text",
-            "points": [
-                {
-                    "text": "Strong knowledge of text and context",
-                    "type": "green",
-                    "highlights": [
-                        { "text": "During this time period, societal expectations included inequalities that were favourable to males", "comment": "Good context" },
-                        { "text": "women were Pecieved as being physically incapable", "comment": "Good context" }
-                    ]
-                },
-                {
-                    "text": "Use distinct evidence from different characters",
-                    "type": "amber",
-                    "highlights": [
-                        { "text": "Medea, whilst Seeking revenge on her husband States that a \"wronged woman\" is capable of becoming \"the most savage creatuve.\"", "comment": "Two quotes making same point = one piece of evidence. Try: a quote from Jason showing HIS expectations of women" }
-                    ]
-                },
-                {
-                    "text": "Excellent authorial intent framing",
-                    "type": "green",
-                    "highlights": [
-                        { "text": "Euripides aims to Provoke reflection upon the audience", "comment": "Excellent authorial intent framing" },
-                        { "text": "Euripides uses Medea's grief in order to spark emotions of empathy", "comment": "Good - showing intent" }
-                    ]
-                },
-                {
-                    "text": "Each piece of evidence should add something new",
-                    "type": "amber",
-                    "highlights": [
-                        { "text": "In response to Jason trying to justify his disloyalty towards Medea, the chorus responds to Jason, rebuking that he has \"acted wrongly\" and is \"mistreating\" his wife.", "comment": "Good to include chorus - but these quotes reinforce the same point. Second piece of evidence should add something new" }
-                    ]
-                }
-            ]
+          "text": "Include technique analysis alongside themes",
+          "highlights": [
+            { "text": "Euripides utilises the concept of revenge", "comment": "All themes - where's your technique analysis? (e.g. dramatic irony, chorus function, stage craft)", "type": "yellow" },
+            { "text": "Euripides uses the theme of injustice", "comment": "Another theme", "type": "yellow" },
+            { "text": "Euripides utilises the theme of gender", "comment": "Theme again - try technique for one paragraph", "type": "yellow" }
+          ]
         },
         {
-            "title": "Fluent expression",
-            "points": [
-                {
-                    "text": "Good topic sentences for each paragraph",
-                    "type": "green",
-                    "highlights": [
-                        { "text": "Euripides utilises the concept of revenge to criticize the predispositions of women in ancient Greek society by presenting Medea as being equally capable", "comment": "Good topic sentence - states theme and stance" }
-                    ]
-                },
-                {
-                    "text": "Avoid starting with definitions",
-                    "type": "amber",
-                    "highlights": [
-                        { "text": "Justice refers to the event of achieving an outcome that is morally right.", "comment": "This is a definition, not your argument. Try: \"Euripides uses injustice to expose the hypocrisy of gendered moral standards\"" }
-                    ]
-                },
-                {
-                    "text": "Fix spelling errors",
-                    "type": "amber",
-                    "highlights": [
-                        { "text": "creatuve", "comment": "*creature" },
-                        { "text": "Pecieved", "comment": "*Perceived" },
-                        { "text": "unwaivering", "comment": "*unwavering" }
-                    ]
-                }
-            ]
-        },
-        {
-            "title": "Next Steps",
-            "content": "For your next essay, try dedicating one body paragraph to technique analysis (e.g. how does Euripides use the Chorus to challenge expectations?). Also, flesh out that third paragraph - what other quotes about gender could you include? Can you pull evidence from a character OTHER than Medea to show different perspectives on women's roles?"
+          "text": "Third paragraph is underdeveloped",
+          "highlights": [
+            { "text": "Additionally, Euripides utilises the theme of gender to highlight the importance for women despite their expected roles. After discovering Jason's affair, Medea states that women are the \"most miserable creatures\" due to their lack of a freedom during the Ancient Greek period. Euripides uses Medea's grief in order to spark emotions of empathy and understanding across the audience, and to highlight the negative effects that are a result of the expectations of women in society.", "comment": "Shortest paragraph - needs at least one more piece of evidence and more explanation", "type": "yellow" }
+          ]
         }
-    ]
+      ]
+    },
+    {
+      "title": "Understanding of the text",
+      "points": [
+        {
+          "text": "Strong knowledge of text and context",
+          "highlights": [
+            { "text": "During this time period, societal expectations included inequalities that were favourable to males", "comment": "Good context", "type": "green" },
+            { "text": "women were Pecieved as being physically incapable", "comment": "Good context", "type": "green" }
+          ]
+        },
+        {
+          "text": "Use distinct evidence from different characters",
+          "highlights": [
+            { "text": "Medea, whilst Seeking revenge on her husband States that a \"wronged woman\" is capable of becoming \"the most savage creatuve.\"", "comment": "Two quotes making same point = one piece of evidence. Try: a quote from Jason showing HIS expectations of women", "type": "yellow" }
+          ]
+        },
+        {
+          "text": "Excellent authorial intent framing",
+          "highlights": [
+            { "text": "Euripides aims to Provoke reflection upon the audience", "comment": "Excellent authorial intent framing", "type": "green" },
+            { "text": "Euripides uses Medea's grief in order to spark emotions of empathy", "comment": "Good - showing intent", "type": "green" }
+          ]
+        },
+        {
+          "text": "Each piece of evidence should add something new",
+          "highlights": [
+            { "text": "In response to Jason trying to justify his disloyalty towards Medea, the chorus responds to Jason, rebuking that he has \"acted wrongly\" and is \"mistreating\" his wife.", "comment": "Good to include chorus - but these quotes reinforce the same point. Second piece of evidence should add something new", "type": "yellow" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Fluent expression",
+      "points": [
+        {
+          "text": "Good topic sentences for each paragraph",
+          "highlights": [
+            { "text": "Euripides utilises the concept of revenge to criticize the predispositions of women in ancient Greek society by presenting Medea as being equally capable", "comment": "Good topic sentence - states theme and stance", "type": "green" }
+          ]
+        },
+        {
+          "text": "Avoid starting with definitions",
+          "highlights": [
+            { "text": "Justice refers to the event of achieving an outcome that is morally right.", "comment": "This is a definition, not your argument. Try: \"Euripides uses injustice to expose the hypocrisy of gendered moral standards\"", "type": "yellow" }
+          ]
+        },
+        {
+          "text": "Fix spelling errors",
+          "highlights": [
+            { "text": "creatuve", "comment": "*creature", "type": "yellow" },
+            { "text": "Pecieved", "comment": "*Perceived", "type": "yellow" },
+            { "text": "unwaivering", "comment": "*unwavering", "type": "yellow" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Next Steps",
+      "content": "For your next essay, try dedicating one body paragraph to technique analysis (e.g. how does Euripides use the Chorus to challenge expectations?). Also, flesh out that third paragraph - what other quotes about gender could you include? Can you pull evidence from a character OTHER than Medea to show different perspectives on women's roles?"
+    }
+  ],
+  "teacherFeedback": null
 }

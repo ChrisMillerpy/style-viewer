@@ -3,7 +3,7 @@
  * Handles the popover for adding annotations via text selection
  */
 
-import { getCurrentData, isFeedbackRevealed } from '../state/appState.js';
+import { getCurrentData, isFeedbackRevealed, getCurrentHighlightColor, setCurrentHighlightColor } from '../state/appState.js';
 import { saveCitationAdd, saveCustomFeedback, editState } from '../state/editState.js';
 import { toggleHighlight, deactivateHighlight } from './highlights.js';
 import { renderFeedback } from './feedbackRenderer.js';
@@ -17,7 +17,7 @@ import { addCitationHighlight } from './citations.js';
 let pendingSelectionRange = null;
 let pendingSelectionText = null;
 let selectedCriterionIndex = null;
-let selectedAnnotationType = 'amber';
+let selectedAnnotationType = 'yellow';
 let selectionPopoverOpen = false;
 let pendingSelectionHighlight = null;
 let selectionPopoverSetup = false;
@@ -51,13 +51,24 @@ export function setupSelectionPopover() {
         addBtn.addEventListener('click', confirmSelectionPopover);
     }
     
-    // Type buttons
+    // Type buttons - sync with global highlight color
     const typeButtons = popover.querySelectorAll('.type-btn');
     typeButtons.forEach(btn => {
         btn.addEventListener('click', () => {
             typeButtons.forEach(b => b.classList.remove('selected'));
             btn.classList.add('selected');
-            selectedAnnotationType = btn.getAttribute('data-type');
+            const newType = btn.getAttribute('data-type');
+            selectedAnnotationType = newType;
+            // Also update global highlight color
+            setCurrentHighlightColor(newType);
+            
+            // Sync the header color selector buttons
+            const headerSelector = document.getElementById('highlight-color-selector');
+            if (headerSelector) {
+                headerSelector.querySelectorAll('.highlight-color-btn').forEach(hBtn => {
+                    hBtn.classList.toggle('selected', hBtn.getAttribute('data-color') === newType);
+                });
+            }
         });
     });
 }
@@ -95,7 +106,8 @@ export function showSelectionPopover(range, selectedText) {
         removePendingSelectionHighlight();
         
         const previewSpan = document.createElement('span');
-        previewSpan.className = 'essay-highlight selection-preview active highlight-amber';
+        const previewColor = getCurrentHighlightColor();
+        previewSpan.className = `essay-highlight selection-preview active highlight-${previewColor}`;
         
         try {
             range.surroundContents(previewSpan);
@@ -117,11 +129,11 @@ export function showSelectionPopover(range, selectedText) {
     // Populate criterion buttons
     populateCriterionButtons();
     
-    // Reset type selection to amber
-    selectedAnnotationType = 'amber';
+    // Sync type selection with global highlight color
+    selectedAnnotationType = getCurrentHighlightColor();
     const typeButtons = popover.querySelectorAll('.type-btn');
     typeButtons.forEach(btn => {
-        btn.classList.toggle('selected', btn.getAttribute('data-type') === 'amber');
+        btn.classList.toggle('selected', btn.getAttribute('data-type') === selectedAnnotationType);
     });
     
     // Position popover

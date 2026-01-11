@@ -3,17 +3,21 @@
  * Sets up click handlers for citations, highlights, and feedback chips
  */
 
-import { isFeedbackRevealed, areGlobalListenersAdded, setGlobalListenersAdded } from '../state/appState.js';
+import { 
+    isFeedbackRevealed, areGlobalListenersAdded, setGlobalListenersAdded,
+    getCurrentHighlightColor
+} from '../state/appState.js';
 import { markFeedbackDeleted, deleteCustomFeedback } from '../state/editState.js';
 import { toggleHighlight, deactivateHighlight, getSelectionModeChip } from './highlights.js';
-import { enterEditMode, enterContentEditMode } from './chipEditing.js';
+import { enterEditMode, enterContentEditMode, setupInlineChipEditing } from './chipEditing.js';
 import { 
     isToolbarActive, 
     hideAnnotationToolbar, 
     addNewFeedbackChip,
     addToolbarHighlight,
     saveAnnotationToolbar,
-    getPendingHighlights
+    getPendingHighlights,
+    setupHighlightColorSelector
 } from './annotationToolbar.js';
 import { 
     setupSelectionPopover, 
@@ -36,6 +40,7 @@ export function setupCitationHandlers() {
     // Citation circles
     citations.forEach(citation => {
         citation.addEventListener('click', (e) => {
+            if (!isFeedbackRevealed()) return; // Block interactions pre-reveal
             e.stopPropagation();
             e.preventDefault();
             const citeId = citation.getAttribute('data-cite');
@@ -46,6 +51,7 @@ export function setupCitationHandlers() {
     // Highlights in essay
     highlights.forEach(highlight => {
         highlight.addEventListener('click', (e) => {
+            if (!isFeedbackRevealed()) return; // Block interactions pre-reveal
             const selectionModeChip = getSelectionModeChip();
             if (isToolbarActive() || selectionModeChip) return;
             e.stopPropagation();
@@ -55,14 +61,20 @@ export function setupCitationHandlers() {
         });
     });
     
-    // Feedback chips
+    // Feedback chips - setup inline editing and click-to-activate
     feedbackChips.forEach(chip => {
+        const textSpan = chip.querySelector('.feedback-chip-text');
+        
+        // Setup inline editing for the contenteditable text
+        if (textSpan) {
+            setupInlineChipEditing(textSpan, chip);
+        }
+        
+        // Click on chip (not on text) activates the highlight
         chip.addEventListener('click', (e) => {
             if (isToolbarActive() ||
                 e.target.classList.contains('feedback-chip-delete') ||
-                e.target.classList.contains('feedback-chip-edit') ||
-                e.target.classList.contains('feedback-chip-input') ||
-                chip.classList.contains('editing')) {
+                e.target.classList.contains('feedback-chip-text')) {
                 return;
             }
             e.stopPropagation();
@@ -70,19 +82,18 @@ export function setupCitationHandlers() {
             const citeId = chip.getAttribute('data-cite');
             toggleHighlight(citeId, chip);
         });
-    });
-    
-    // Edit buttons
-    const editButtons = document.querySelectorAll('.feedback-chip-edit');
-    editButtons.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            e.preventDefault();
-            const chip = btn.closest('.feedback-chip');
-            if (chip && !chip.classList.contains('editing')) {
-                enterEditMode(chip);
-            }
-        });
+        
+        // Click on text: activate highlight AND allow editing
+        if (textSpan) {
+            textSpan.addEventListener('mousedown', (e) => {
+                // Don't prevent default - let contenteditable work
+                const citeId = chip.getAttribute('data-cite');
+                // Activate the highlight if not already active
+                if (!chip.classList.contains('active')) {
+                    toggleHighlight(citeId, chip);
+                }
+            });
+        }
     });
     
     // Delete buttons
@@ -123,6 +134,7 @@ export function setupCitationHandlers() {
     // Setup global listeners once
     if (!areGlobalListenersAdded()) {
         setupGlobalListeners();
+        setupHighlightColorSelector();
         setGlobalListenersAdded(true);
     }
 }
@@ -131,7 +143,7 @@ export function setupCitationHandlers() {
  * Handle chip deletion
  * @param {HTMLElement} chip - The chip to delete
  */
-function handleChipDelete(chip) {
+export function handleChipDelete(chip) {
     const citeId = chip.getAttribute('data-cite');
     const sectionIndex = chip.getAttribute('data-section');
     const isCustom = chip.getAttribute('data-custom') === 'true';
@@ -242,6 +254,9 @@ function setupGlobalListeners() {
     
     // Text selection in essay
     document.addEventListener('mouseup', (e) => {
+        // Block all selection/annotation features until feedback is revealed
+        if (!isFeedbackRevealed()) return;
+        
         // Guard against non-element targets (e.g., document)
         const target = e.target;
         if (target.closest && (target.closest('#selection-popover') || target.closest('#annotation-toolbar'))) {
@@ -262,8 +277,6 @@ function setupGlobalListeners() {
         const containerElement = container.nodeType === Node.TEXT_NODE ? container.parentElement : container;
         if (!essayContentEl.contains(containerElement)) return;
         
-        if (!isFeedbackRevealed()) return;
-        
         // Toolbar mode
         if (isToolbarActive()) {
             addToolbarHighlight(range.cloneRange(), selectedText);
@@ -271,14 +284,15 @@ function setupGlobalListeners() {
         }
         
         // Active chip mode - directly add inline annotation with editable bubble
+        // Uses the global highlight color (from the color selector)
+        // Must have an active chip - no standalone annotations allowed
         const activeChip = document.querySelector('.feedback-chip.active');
         if (activeChip) {
             const citeId = activeChip.getAttribute('data-cite');
-            const citeType = activeChip.getAttribute('data-type') || 'amber';
-            addInlineAnnotation(range.cloneRange(), selectedText, citeId, citeType);
-        } else {
-            showSelectionPopover(range, selectedText);
+            // Use global highlight color, not the chip's original type
+            addInlineAnnotation(range.cloneRange(), selectedText, citeId);
         }
+        // If no active chip, do nothing - user must click a point first
     });
 }
 

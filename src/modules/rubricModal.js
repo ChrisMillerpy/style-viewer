@@ -5,17 +5,22 @@
 
 import { vcaaRubric, criterionTitles, bandNames, bandRanges } from '../data/vcaaRubric.js';
 import { 
-    getCurrentSacGrade, setCurrentSacGrade, 
-    getEdexiaSacGrade, getCriteriaBands 
+    getCurrentExample, getCurrentSacGrade, setCurrentSacGrade, 
+    getAiSuggestedSacGrade, isFeedbackRevealed, setTeacherPreRevealSacGrade
 } from '../state/appState.js';
-import { saveGradeEdit, saveRubricBandEdit } from '../state/editState.js';
+import { 
+    saveTeacherFinalGrade, saveTeacherFinalRubric, 
+    getTeacherFinalRubric, getTeacherFinal,
+    savePreRevealRubricBands, getPreRevealRubricBands, savePreRevealGrade
+} from '../state/editState.js';
 import { updateGradeComparison } from './gradeControls.js';
 
 // ============= MODULE STATE =============
 
 // Track individual row band selections (0-8 scale)
 // 0=VL, 2=L, 4=M, 6=H, 8=VH, odd numbers are "on the line"
-let rowBandSelections = [4, 4, 4, 4, 4]; // Default to Medium
+// null = not selected yet
+let rowBandSelections = [null, null, null, null, null]; // Default to empty (no selection)
 
 // Store original selections for cancel
 let originalRowBandSelections = [];
@@ -81,17 +86,44 @@ function bandToValue(bandName) {
 }
 
 /**
- * Initialize rowBandSelections from criteriaBands data
+ * Initialize rowBandSelections based on reveal state
+ * - Pre-reveal: Load from temporary pre-reveal state, or empty
+ * - Post-reveal: Load from teacherFinal in localStorage
+ * 
+ * IMPORTANT: We never load from AI suggestions. Rubric is teacher-only.
+ * Returns true if we found saved selections, false if using defaults.
  */
 function initializeRowBandSelectionsFromCriteria() {
-    const criteriaBands = getCriteriaBands();
-    if (criteriaBands && Object.keys(criteriaBands).length > 0) {
-        criterionTitles.forEach((title, index) => {
-            if (criteriaBands[title]) {
-                rowBandSelections[index] = bandToValue(criteriaBands[title]);
-            }
-        });
+    const isRevealed = isFeedbackRevealed();
+    
+    // Reset to empty (no selection) - teacher must make selections
+    rowBandSelections = [null, null, null, null, null];
+    
+    if (isRevealed) {
+        // Post-reveal: Load from teacherFinal rubricBands
+        const savedBands = getTeacherFinalRubric();
+        if (savedBands && Object.keys(savedBands).length > 0) {
+            criterionTitles.forEach((title, index) => {
+                if (savedBands[title]) {
+                    rowBandSelections[index] = bandToValue(savedBands[title]);
+                }
+            });
+            return true;
+        }
+    } else {
+        // Pre-reveal: Load from temporary app state (teacher's own selections)
+        const preRevealBands = getPreRevealRubricBands();
+        if (preRevealBands && Object.keys(preRevealBands).length > 0) {
+            criterionTitles.forEach((title, index) => {
+                if (preRevealBands[title]) {
+                    rowBandSelections[index] = bandToValue(preRevealBands[title]);
+                }
+            });
+            return true;
+        }
     }
+    
+    return false; // No saved selections, using defaults
 }
 
 /**
@@ -121,19 +153,29 @@ export function openRubricModal() {
     
     if (!modal || !content) return;
     
-    const currentSacGrade = getCurrentSacGrade();
-    const edexiaSacGrade = getEdexiaSacGrade();
-    const criteriaBands = getCriteriaBands();
+    const isRevealed = isFeedbackRevealed();
+    const aiSuggestedSacGrade = getAiSuggestedSacGrade();
     
-    // Initialize row selections from criteriaBands if available
-    initializeRowBandSelectionsFromCriteria();
-    
-    // Fallback: if no criteriaBands, initialize based on current SAC grade
-    if (!criteriaBands || Object.keys(criteriaBands).length === 0) {
-        const avgValue = Math.round((currentSacGrade - 4) / 4.5);
-        const clampedValue = Math.max(0, Math.min(8, avgValue));
-        rowBandSelections = [clampedValue, clampedValue, clampedValue, clampedValue, clampedValue];
+    // Get teacher's SAC grade (if they've entered one)
+    // Pre-reveal: from input field or null
+    // Post-reveal: from teacherFinal or null
+    let teacherSacGrade = null;
+    if (isRevealed) {
+        const teacherFinal = getTeacherFinal();
+        teacherSacGrade = teacherFinal?.sacGrade ?? null;
+    } else {
+        // Pre-reveal: check the input field value
+        const preRevealInput = document.getElementById('grade-sac-input');
+        if (preRevealInput && preRevealInput.value && preRevealInput.value !== '—') {
+            teacherSacGrade = parseInt(preRevealInput.value);
+            if (isNaN(teacherSacGrade)) teacherSacGrade = null;
+        }
     }
+    
+    // Initialize row selections from stored data (returns true if found saved selections)
+    const hasSavedSelections = initializeRowBandSelectionsFromCriteria();
+    
+    // NO FALLBACK from grades - rubric starts empty/default until teacher selects
     
     // Store original selections for cancel
     originalRowBandSelections = [...rowBandSelections];
@@ -159,29 +201,26 @@ export function openRubricModal() {
         html += `<td class="vcaa-td-skills">${row.keySkills}</td>`;
         bandNames.forEach((band, bandIndex) => {
             const cellValue = bandIndex * 2;
-            const isSelected = rowBandSelections[rowIndex] === cellValue;
-            const isLineSelected = rowBandSelections[rowIndex] === cellValue + 1 && bandIndex < 4;
+            const isSelected = rowBandSelections[rowIndex] === cellValue || rowBandSelections[rowIndex] === cellValue + 1;
             
             html += `<td class="vcaa-td-band ${isSelected ? 'vcaa-selected' : ''}" data-row="${rowIndex}" data-band-index="${bandIndex}" data-value="${cellValue}">`;
             html += `<div class="vcaa-cell-content">${row.bands[band]}</div>`;
-            if (bandIndex < 4) {
-                html += `<div class="vcaa-border-zone ${isLineSelected ? 'vcaa-line-selected' : ''}" data-row="${rowIndex}" data-value="${cellValue + 1}" title="Between ${band} and ${bandNames[bandIndex + 1]}"></div>`;
-            }
             html += '</td>';
         });
         html += '</tr>';
     });
     html += '</tbody></table>';
     
-    // Footer
+    // Footer - show teacher's grade if entered, otherwise empty placeholder
     html += '<div class="rubric-footer">';
     html += '<div class="rubric-footer-left">';
     html += '<label class="rubric-grade-label">SAC Grade</label>';
     html += '<div class="rubric-grade-input-wrapper">';
-    html += `<input type="number" id="rubric-sac-input" class="rubric-sac-input" value="${currentSacGrade}" min="1" max="40" placeholder="—">`;
+    const sacInputValue = teacherSacGrade !== null ? teacherSacGrade : '';
+    html += `<input type="number" id="rubric-sac-input" class="rubric-sac-input" value="${sacInputValue}" min="1" max="40" placeholder="—">`;
     html += '<span class="rubric-grade-max">/40</span>';
     html += '</div>';
-    html += `<span class="edexia-suggestion" id="rubric-edexia-suggestion">✨${edexiaSacGrade}</span>`;
+    html += `<span class="edexia-suggestion" id="rubric-edexia-suggestion">✨${aiSuggestedSacGrade}</span>`;
     html += '</div>';
     html += '<div class="rubric-footer-right">';
     html += '<button id="rubric-cancel-btn" class="rubric-cancel-btn">Cancel</button>';
@@ -195,23 +234,14 @@ export function openRubricModal() {
     
     // Setup click handlers for cells
     content.querySelectorAll('.vcaa-td-band').forEach(td => {
-        td.addEventListener('click', (e) => {
-            if (e.target.classList.contains('vcaa-border-zone')) return;
+        td.addEventListener('click', () => {
             const rowIndex = parseInt(td.getAttribute('data-row'));
             const value = parseInt(td.getAttribute('data-value'));
             selectRowBand(rowIndex, value);
         });
     });
     
-    // Setup click handlers for border zones
-    content.querySelectorAll('.vcaa-border-zone').forEach(zone => {
-        zone.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const rowIndex = parseInt(zone.getAttribute('data-row'));
-            const value = parseInt(zone.getAttribute('data-value'));
-            selectRowBand(rowIndex, value);
-        });
-    });
+    // Border zones ("on the line") are disabled - no click handlers
     
     // Setup SAC grade input
     const sacInput = document.getElementById('rubric-sac-input');
@@ -274,19 +304,11 @@ function selectRowBand(rowIndex, value) {
         row.querySelectorAll('.vcaa-td-band').forEach(td => {
             td.classList.remove('vcaa-selected');
         });
-        row.querySelectorAll('.vcaa-border-zone').forEach(zone => {
-            zone.classList.remove('vcaa-line-selected');
-        });
         
-        // Add new selection
-        if (value % 2 === 0) {
-            const bandIndex = value / 2;
-            const cell = row.querySelector(`.vcaa-td-band[data-band-index="${bandIndex}"]`);
-            if (cell) cell.classList.add('vcaa-selected');
-        } else {
-            const zone = row.querySelector(`.vcaa-border-zone[data-value="${value}"]`);
-            if (zone) zone.classList.add('vcaa-line-selected');
-        }
+        // Add new selection (only even values - full bands)
+        const bandIndex = Math.floor(value / 2);
+        const cell = row.querySelector(`.vcaa-td-band[data-band-index="${bandIndex}"]`);
+        if (cell) cell.classList.add('vcaa-selected');
     }
     
     // Clear SAC grade input when bands change
@@ -314,32 +336,61 @@ function updateRubricSaveButton() {
 
 /**
  * Save rubric changes
+ * Saves to different locations based on reveal state
  */
 function saveRubricChanges() {
     const sacInput = document.getElementById('rubric-sac-input');
+    const isRevealed = isFeedbackRevealed();
+    
+    // Build rubric bands object - only include selections that have been made
+    const bandNamesList = ['Very Low', 'Very Low', 'Low', 'Low', 'Medium', 'Medium', 'High', 'High', 'Very High'];
+    const rubricBands = {};
+    rowBandSelections.forEach((value, index) => {
+        // Only save if a selection has been made (not null)
+        if (value !== null) {
+            const bandName = bandNamesList[value];
+            rubricBands[criterionTitles[index]] = bandName;
+        }
+    });
     
     if (sacInput && sacInput.value !== '') {
         const newGrade = parseInt(sacInput.value);
         if (!isNaN(newGrade) && newGrade >= 1 && newGrade <= 40) {
             setCurrentSacGrade(newGrade);
             
-            // Update main page display
-            const sacDisplay = document.getElementById('grade-sac-display');
-            if (sacDisplay) {
-                sacDisplay.textContent = newGrade;
+            if (isRevealed) {
+                // Post-reveal: Save to teacherFinal
+                saveTeacherFinalGrade('sac', newGrade);
+                saveTeacherFinalRubric(rubricBands);
+                
+                // Update post-reveal display (sidebar)
+                const sacDisplay = document.getElementById('grade-sac-display');
+                if (sacDisplay) {
+                    sacDisplay.textContent = newGrade;
+                }
+                
+                updateGradeComparison();
+            } else {
+                // Pre-reveal: Save to localStorage so it persists
+                setTeacherPreRevealSacGrade(newGrade);
+                savePreRevealGrade('sac', newGrade);
+                savePreRevealRubricBands(rubricBands);
+                
+                // Update pre-reveal input (grade bar)
+                const preRevealSacInput = document.getElementById('grade-sac-input');
+                if (preRevealSacInput) {
+                    preRevealSacInput.value = newGrade;
+                }
             }
-            
-            updateGradeComparison();
-            saveGradeEdit('sac', newGrade);
+        }
+    } else {
+        // No grade entered, just save rubric bands
+        if (isRevealed) {
+            saveTeacherFinalRubric(rubricBands);
+        } else {
+            savePreRevealRubricBands(rubricBands);
         }
     }
-    
-    // Save band selections
-    const bandNamesList = ['Very Low', 'Very Low', 'Low', 'Low', 'Medium', 'Medium', 'High', 'High', 'Very High'];
-    rowBandSelections.forEach((value, index) => {
-        const bandName = bandNamesList[value] || 'Medium';
-        saveRubricBandEdit(index, criterionTitles[index], bandName);
-    });
     
     rubricBandsModified = false;
     closeRubricModal();

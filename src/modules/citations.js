@@ -3,28 +3,33 @@
  * Handles adding and deleting citation highlights
  */
 
-import { saveCitationAdd, saveCitationDelete, saveFeedbackEdit } from '../state/editState.js';
+import { saveCitationAdd, saveCitationDelete, saveFeedbackEdit, addHighlightToPoint } from '../state/editState.js';
+import { getCurrentHighlightColor, getCurrentData } from '../state/appState.js';
 import { applyPreviewHighlights } from './essayRenderer.js';
 import { toggleHighlight, deactivateHighlight, getSelectionModeChip } from './highlights.js';
 import { positionBubble } from './bubbles.js';
 import { encodeBase64 } from '../utils/helpers.js';
+import { updateChipColorFromHighlights } from './feedbackRenderer.js';
 
 // ============= INLINE ANNOTATION (Direct bubble on selection) =============
 
 /**
  * Add an inline annotation with editable bubble directly on text selection
+ * This is called when user selects text while a chip is active
  * @param {Range} range - Selection range
  * @param {string} selectedText - Selected text
  * @param {string} citeId - Citation ID from active chip
- * @param {string} citeType - Highlight type ('green', 'amber', 'yellow')
  */
-export function addInlineAnnotation(range, selectedText, citeId, citeType) {
+export function addInlineAnnotation(range, selectedText, citeId) {
     try {
+        // Use the global highlight color
+        const highlightColor = getCurrentHighlightColor();
+        
         // Create highlight span
         const highlightSpan = document.createElement('span');
-        highlightSpan.className = `essay-highlight user-added active highlight-${citeType}`;
+        highlightSpan.className = `essay-highlight user-added active highlight-${highlightColor}`;
         highlightSpan.setAttribute('data-highlight', citeId);
-        highlightSpan.setAttribute('data-type', citeType);
+        highlightSpan.setAttribute('data-type', highlightColor);
         highlightSpan.setAttribute('data-comment-encoded', ''); // Empty comment initially
         
         // Wrap selected text
@@ -40,7 +45,7 @@ export function addInlineAnnotation(range, selectedText, citeId, citeType) {
         window.getSelection().removeAllRanges();
         
         // Create editable bubble, passing original selected text
-        const bubble = createEditableBubble(highlightSpan, citeId, citeType, '', true, selectedText);
+        const bubble = createEditableBubble(highlightSpan, citeId, highlightColor, '', true, selectedText);
         
         // Position bubble after it's in DOM
         requestAnimationFrame(() => {
@@ -86,7 +91,7 @@ export function addInlineAnnotation(range, selectedText, citeId, citeType) {
 function createEditableBubble(highlight, citeId, type, initialComment = '', isNew = false, originalText = '') {
     const bubble = document.createElement('div');
     
-    let bubbleClass = 'bubble-amber';
+    let bubbleClass = 'bubble-yellow';
     if (type === 'green') bubbleClass = 'bubble-green';
     else if (type === 'yellow') bubbleClass = 'bubble-yellow';
     
@@ -99,7 +104,7 @@ function createEditableBubble(highlight, citeId, type, initialComment = '', isNe
     bubbleText.contentEditable = 'true';
     bubbleText.spellcheck = false;
     bubbleText.textContent = initialComment;
-    bubbleText.setAttribute('placeholder', 'Add comment...');
+    bubbleText.setAttribute('placeholder', 'Add comment (required)...');
     
     // Track if saved to prevent duplicate saves
     let hasSaved = !isNew;
@@ -126,8 +131,14 @@ function createEditableBubble(highlight, citeId, type, initialComment = '', isNe
         // If this is a new annotation, save the citation
         if (isNew && !hasSaved) {
             hasSaved = true;
+            
+            // Save to edit state (this handles teacher vs AI feedback internally)
             saveCitationAdd(citeId, highlightText, type, comment);
+            
             applyPreviewHighlights();
+            
+            // Update chip color based on new highlight (reads from DOM)
+            updateChipColorFromHighlights(citeId);
         }
     });
     
@@ -166,7 +177,7 @@ function createEditableBubble(highlight, citeId, type, initialComment = '', isNe
  * Add a new citation highlight by wrapping selected text
  * @param {Range} range - Selection range
  * @param {string} citeId - Citation ID
- * @param {string} citeType - Citation type ('green' or 'amber')
+ * @param {string} citeType - Citation type ('green' or 'yellow')
  * @param {string} comment - Optional comment
  */
 export function addCitationHighlight(range, citeId, citeType, comment = '') {
@@ -237,6 +248,10 @@ export function deleteCitation(highlightElement) {
     // Replace highlight with contents
     highlightElement.parentNode.replaceChild(fragment, highlightElement);
     
+    // Update chip color after deletion
+    if (citeId) {
+        updateChipColorFromHighlights(citeId);
+    }
+    
     deactivateHighlight();
 }
-

@@ -37,7 +37,8 @@ export function extractHighlightsFromFeedback(feedbackSections) {
                         .filter(h => !deletedTexts.includes(h.text))
                         .map(h => ({
                             text: h.text,
-                            type: h.type || point.type || 'amber',
+                            // Type is now required on each highlight; normalize amber to yellow
+                            type: h.type === 'amber' ? 'yellow' : (h.type || 'yellow'),
                             comment: h.comment
                         }));
                     
@@ -61,9 +62,11 @@ export function extractHighlightsFromFeedback(feedbackSections) {
                 // Avoid duplicates
                 const alreadyExists = highlightsMap[citeId].some(h => h.text === c.text);
                 if (!alreadyExists) {
+                    // Normalize amber to yellow
+                    const type = c.type === 'amber' ? 'yellow' : (c.type || 'yellow');
                     highlightsMap[citeId].push({
                         text: c.text,
-                        type: c.type || 'amber',
+                        type,
                         comment: c.comment || '',
                         isUserAdded: true
                     });
@@ -113,8 +116,10 @@ export function renderEssayText(text, highlights) {
                 commentAttr = `data-comment-encoded="${encodedComment}"`;
             }
             const userAddedClass = highlight.isUserAdded ? ' user-added' : '';
+            // Default to 'green' type if not specified
+            const highlightType = highlight.type || 'green';
             processedText = processedText.replace(regex, 
-                `<span class="essay-highlight${userAddedClass}" data-highlight="${highlight.id}" data-type="${highlight.type}" ${commentAttr}>$1</span>`
+                `<span class="essay-highlight${userAddedClass}" data-highlight="${highlight.id}" data-type="${highlightType}" ${commentAttr}>$1</span>`
             );
         }
     });
@@ -144,13 +149,14 @@ export function applyPreviewHighlights() {
         highlightsByText.get(text).push(highlight);
     });
     
-    // Apply preview class, handling green priority
+    // Apply preview class, handling green priority for overlapping highlights
     highlightsByText.forEach((highlights, text) => {
         const hasGreen = highlights.some(h => h.getAttribute('data-type') === 'green');
-        const hasOther = highlights.some(h => ['amber', 'yellow'].includes(h.getAttribute('data-type')));
+        const hasYellow = highlights.some(h => h.getAttribute('data-type') === 'yellow');
         
         highlights.forEach(highlight => {
-            if (hasGreen && hasOther) {
+            if (hasGreen && hasYellow) {
+                // When same text has both types, only show green preview
                 if (highlight.getAttribute('data-type') === 'green') {
                     highlight.classList.add('preview');
                 }

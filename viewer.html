@@ -5,21 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Essay Feedback Viewer</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style.css?v=34">
+    <link rel="stylesheet" href="style.css?v=38">
 </head>
 <body class="bg-gray-50 min-h-screen">
-    <nav class="bg-white shadow-sm border-b border-gray-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center">
-                <h1 class="text-xl font-semibold text-gray-900">Essay Feedback Viewer</h1>
-                <button id="export-btn" class="px-3 py-1.5 text-sm font-medium text-white bg-purple-600 hover:bg-purple-700 rounded-lg transition-colors shadow-sm">
-                    Export
-                </button>
-            </div>
-        </div>
-    </nav>
-
-    <main class="w-full flex h-[calc(100vh-80px)]">
+    <main class="w-full flex h-screen">
         <!-- Left Sidebar for Examples -->
         <aside class="w-28 bg-white border-r border-gray-200 flex flex-col items-center py-2 px-1 gap-2 overflow-y-auto">
             <button class="example-sidebar-btn" data-example="06">
@@ -67,6 +56,29 @@
         <div class="flex-1 flex gap-0 px-6 py-8 max-w-[1800px] mx-auto" id="main-content">
             <!-- Essay Column - Full width initially -->
             <div class="essay-column flex-1 bg-white rounded-lg shadow-lg overflow-clip transition-all duration-300 relative" id="essay-column">
+                <!-- Highlight Color Selector (only visible in annotation mode) -->
+                <div id="highlight-color-selector" class="highlight-color-selector hidden">
+                    <button class="highlight-color-btn highlight-color-btn-green" data-color="green" title="Highlight something good">
+                        <svg class="highlight-color-svg" viewBox="0 0 24 24" width="16" height="16">
+                            <g transform="rotate(135 12 12)">
+                                <rect x="9" y="2" width="6" height="16" rx="1.5" fill="#10b981" stroke="#047857" stroke-width="1"/>
+                                <rect x="10" y="3" width="4" height="3" fill="#34d399" rx="0.5"/>
+                                <path d="M10 18 L14 18 L12 22 Z" fill="#10b981" stroke="#047857" stroke-width="0.75"/>
+                            </g>
+                        </svg>
+                        <span>Good</span>
+                    </button>
+                    <button class="highlight-color-btn highlight-color-btn-yellow selected" data-color="yellow" title="Highlight something to improve">
+                        <svg class="highlight-color-svg" viewBox="0 0 24 24" width="16" height="16">
+                            <g transform="rotate(135 12 12)">
+                                <rect x="9" y="2" width="6" height="16" rx="1.5" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+                                <rect x="10" y="3" width="4" height="3" fill="#fcd34d" rx="0.5"/>
+                                <path d="M10 18 L14 18 L12 22 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.75"/>
+                            </g>
+                        </svg>
+                        <span>Improve</span>
+                    </button>
+                </div>
                 <div class="p-8 pb-24 overflow-y-auto h-full" id="essay-scroll-area">
                     <h3 class="text-lg font-bold text-gray-900 mb-3">Question</h3>
                     <p id="essay-question" class="text-sm text-gray-700 mb-6 leading-relaxed"></p>
@@ -88,6 +100,17 @@
             <!-- Feedback Sidebar - Hidden initially, slides in on reveal -->
             <div class="feedback-sidebar bg-white rounded-lg shadow-lg overflow-hidden" id="feedback-sidebar">
                 <div id="feedback-shown-state" class="h-full flex flex-col">
+                    <!-- Export button at top of sidebar -->
+                    <div class="sidebar-header">
+                        <button id="export-btn" class="export-sidebar-btn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Export Feedback
+                        </button>
+                    </div>
                     <div class="flex-1 overflow-y-auto overflow-x-hidden p-3">
                         <div id="feedback-content"></div>
                     </div>
@@ -113,7 +136,7 @@
                     <button class="type-btn type-btn-positive" data-type="green">
                         <span class="type-btn-icon">✓</span> Positive
                     </button>
-                    <button class="type-btn type-btn-negative selected" data-type="amber">
+                    <button class="type-btn type-btn-negative selected" data-type="yellow">
                         <span class="type-btn-icon">✎</span> Improve
                     </button>
                 </div>
@@ -166,6 +189,6 @@
         </div>
     </div>
 
-    <script type="module" src="src/main.js?v=4"></script>
+    <script type="module" src="src/main.js?v=7"></script>
 </body>
 </html>

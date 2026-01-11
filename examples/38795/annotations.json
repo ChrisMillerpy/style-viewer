@@ -1,98 +1,83 @@
 {
-    "id": "38795",
-    "suggestedFinalGrade": 8,
-    "suggestedSacGrade": 31,
-    "teacherFinalGrade": null,
-    "teacherSacGrade": null,
-    "finalGrade": 8,
-    "sacGrade": 31,
-    "criteriaBands": {
-        "Ideas & Context": "Very High",
-        "Language Analysis": "High",
-        "Response to Topic": "Medium",
-        "Use of Evidence": "High",
-        "Structure & Expression": "Medium"
-    },
-    "feedback": [
+  "id": "38795",
+  "grades": {
+    "aiSuggested": { "finalGrade": 8, "sacGrade": 31 },
+    "teacherInitial": null,
+    "teacherFinal": null
+  },
+  "aiFeedback": [
+    {
+      "title": "Coherent response to the topic",
+      "points": [
         {
-            "title": "Coherent response to the topic",
-            "points": [
-                {
-                    "text": "Strong grasp of prompt",
-                    "type": "green",
-                    "highlights": [
-                        { "text": "highlights how the betrayal of a person encourages both destruction and justice", "comment": "Clear thesis addressing both aspects of prompt" },
-                        { "text": "Euripides highlights how grief and suffering are catalysed by betrayal", "comment": "Excellent synthesis of prompt themes" }
-                    ]
-                },
-                {
-                    "text": "Excellent authorial intent focus",
-                    "type": "green",
-                    "highlights": [
-                        { "text": "Euripides invites the audience to consider if her actions were reasonable", "comment": "Strong audience positioning" },
-                        { "text": "This stage provides conflict and solace for the audience", "comment": "Sophisticated consideration of audience response" }
-                    ]
-                },
-                {
-                    "text": "Tangential at times",
-                    "type": "amber",
-                    "highlights": [
-                        { "text": "because in Ancient Greece, they were primarily men, most would already be against Medea's actions", "comment": "This drifts from the specific focus on betrayal/destruction/justice" }
-                    ]
-                }
-            ]
+          "text": "Strong grasp of prompt",
+          "highlights": [
+            { "text": "highlights how the betrayal of a person encourages both destruction and justice", "comment": "Clear thesis addressing both aspects of prompt", "type": "green" },
+            { "text": "Euripides highlights how grief and suffering are catalysed by betrayal", "comment": "Excellent synthesis of prompt themes", "type": "green" }
+          ]
         },
         {
-            "title": "Understanding of the text",
-            "points": [
-                {
-                    "text": "Good literary techniques",
-                    "type": "green",
-                    "highlights": [
-                        { "text": "The symbol of gold is used by Euripides to symbolise passion and power", "comment": "Good symbolism analysis" },
-                        { "text": "Medea's rage and grief were her hamartia", "comment": "Correct use of hamartia" },
-                        { "text": "the golden chariot acted as a deus ex machina", "comment": "Appropriate identification of dramatic device" }
-                    ]
-                },
-                {
-                    "text": "Clear signposting",
-                    "type": "green",
-                    "highlights": [
-                        { "text": "This is achieved through the use of the Chorus as a voice of reason, historical context, metaphors, and hamartia", "comment": "Clear roadmap for reader" }
-                    ]
-                },
-                {
-                    "text": "Sharper evidence selection needed",
-                    "type": "amber",
-                    "highlights": [
-                        { "text": "\"seek refuge in [his] land\"", "comment": "This quote is less impactful - choose quotes that directly support your point" }
-                    ]
-                }
-            ]
+          "text": "Excellent authorial intent focus",
+          "highlights": [
+            { "text": "Euripides invites the audience to consider if her actions were reasonable", "comment": "Strong audience positioning", "type": "green" },
+            { "text": "This stage provides conflict and solace for the audience", "comment": "Sophisticated consideration of audience response", "type": "green" }
+          ]
         },
         {
-            "title": "Fluent expression",
-            "points": [
-                {
-                    "text": "Sophisticated academic voice",
-                    "type": "green",
-                    "highlights": [
-                        { "text": "Euripides urges the audience to consider", "comment": "Consistent authorial intent framing" }
-                    ]
-                },
-                {
-                    "text": "Clunky phrasing",
-                    "type": "amber",
-                    "highlights": [
-                        { "text": "The passion one can gain, is displayed to be able to override reason", "comment": "Try: 'Euripides shows that passion can override reason'" },
-                        { "text": "can result in a seek for justice", "comment": "'Seek' should be 'search' or rephrase" }
-                    ]
-                }
-            ]
-        },
-        {
-            "title": "Next Steps",
-            "content": "Analytical depth and authorial intent focus are exceptional. To reach the highest band, work on expression flow and keep every paragraph tightly connected to the prompt."
+          "text": "Tangential at times",
+          "highlights": [
+            { "text": "because in Ancient Greece, they were primarily men, most would already be against Medea's actions", "comment": "This drifts from the specific focus on betrayal/destruction/justice", "type": "yellow" }
+          ]
         }
-    ]
+      ]
+    },
+    {
+      "title": "Understanding of the text",
+      "points": [
+        {
+          "text": "Good literary techniques",
+          "highlights": [
+            { "text": "The symbol of gold is used by Euripides to symbolise passion and power", "comment": "Good symbolism analysis", "type": "green" },
+            { "text": "Medea's rage and grief were her hamartia", "comment": "Correct use of hamartia", "type": "green" },
+            { "text": "the golden chariot acted as a deus ex machina", "comment": "Appropriate identification of dramatic device", "type": "green" }
+          ]
+        },
+        {
+          "text": "Clear signposting",
+          "highlights": [
+            { "text": "This is achieved through the use of the Chorus as a voice of reason, historical context, metaphors, and hamartia", "comment": "Clear roadmap for reader", "type": "green" }
+          ]
+        },
+        {
+          "text": "Sharper evidence selection needed",
+          "highlights": [
+            { "text": "\"seek refuge in [his] land\"", "comment": "This quote is less impactful - choose quotes that directly support your point", "type": "yellow" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Fluent expression",
+      "points": [
+        {
+          "text": "Sophisticated academic voice",
+          "highlights": [
+            { "text": "Euripides urges the audience to consider", "comment": "Consistent authorial intent framing", "type": "green" }
+          ]
+        },
+        {
+          "text": "Clunky phrasing",
+          "highlights": [
+            { "text": "The passion one can gain, is displayed to be able to override reason", "comment": "Try: 'Euripides shows that passion can override reason'", "type": "yellow" },
+            { "text": "can result in a seek for justice", "comment": "'Seek' should be 'search' or rephrase", "type": "yellow" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Next Steps",
+      "content": "Analytical depth and authorial intent focus are exceptional. To reach the highest band, work on expression flow and keep every paragraph tightly connected to the prompt."
+    }
+  ],
+  "teacherFeedback": null
 }

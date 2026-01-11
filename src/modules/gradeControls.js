@@ -6,46 +6,73 @@
 import {
     getCurrentFinalGrade, setCurrentFinalGrade,
     getCurrentSacGrade, setCurrentSacGrade,
+    getAiSuggestedFinalGrade, getAiSuggestedSacGrade,
+    getTeacherPreRevealFinalGrade, getTeacherPreRevealSacGrade,
+    setTeacherPreRevealFinalGrade, setTeacherPreRevealSacGrade,
+    getCurrentExample,
+    // Legacy aliases
     getEdexiaFinalGrade, getEdexiaSacGrade,
-    getTeacherFinalGrade, getTeacherSacGrade,
     setTeacherFinalGrade, setTeacherSacGrade
 } from '../state/appState.js';
-import { saveGradeEdit, getSavedGrade } from '../state/editState.js';
+import { 
+    saveTeacherFinalGrade, getTeacherFinalGrade, getTeacherFinal
+} from '../state/editState.js';
 import { openRubricModal } from './rubricModal.js';
 
 // ============= GRADE BAR (PRE-REVEAL) =============
 
 /**
- * Render the grade bar with dual inputs
+ * Render the grade bar with dual inputs (pre-reveal)
  */
 export function renderGradeBar() {
     const gradeBarContent = document.getElementById('grade-bar-content');
     if (!gradeBarContent) return;
+    
+    // Pre-reveal: Check for teacher's pre-reveal grades in app state
+    // These are temporary until reveal is clicked
+    const preRevealFinal = getTeacherPreRevealFinalGrade();
+    const preRevealSac = getTeacherPreRevealSacGrade();
+    const finalValue = preRevealFinal !== null ? preRevealFinal : '';
+    const sacValue = preRevealSac !== null ? preRevealSac : '';
     
     let html = '';
     
     // Grade input (/10)
     html += '<div class="grade-input-group">';
     html += '<div class="grade-input-wrapper">';
-    html += '<input type="text" class="grade-input" id="grade-final-input" placeholder="—" maxlength="2">';
+    html += `<input type="text" class="grade-input" id="grade-final-input" placeholder="—" maxlength="2" value="${finalValue}">`;
     html += '<span class="grade-input-max">/10</span>';
     html += '</div>';
     html += '</div>';
     
-    // Grade input (/40)
-    html += '<div class="grade-input-group">';
+    // Grade input (/40) with rubric link below
+    html += '<div class="grade-input-group grade-input-group--with-rubric">';
     html += '<div class="grade-input-wrapper">';
-    html += '<input type="text" class="grade-input" id="grade-sac-input" placeholder="—" maxlength="2">';
+    html += `<input type="text" class="grade-input" id="grade-sac-input" placeholder="—" maxlength="2" value="${sacValue}">`;
     html += '<span class="grade-input-max">/40</span>';
     html += '</div>';
+    html += '<button id="rubric-btn-prereview" class="rubric-link">View rubric →</button>';
     html += '</div>';
     
     gradeBarContent.innerHTML = html;
+    
     setupGradeInputHandlers();
+    setupPreRevealRubricButton();
+}
+
+/**
+ * Setup rubric button handler for pre-reveal state
+ */
+function setupPreRevealRubricButton() {
+    const rubricBtn = document.getElementById('rubric-btn-prereview');
+    if (rubricBtn) {
+        rubricBtn.addEventListener('click', openRubricModal);
+    }
 }
 
 /**
  * Setup grade input handlers (pre-reveal)
+ * These update temporary app state - will be captured as teacherInitial on reveal
  */
 function setupGradeInputHandlers() {
     const finalInput = document.getElementById('grade-final-input');
@@ -58,9 +85,10 @@ function setupGradeInputHandlers() {
             if (!isNaN(value)) {
                 if (value > 10) { finalInput.value = 10; value = 10; }
                 if (value < 1 && finalInput.value !== '') { finalInput.value = 1; value = 1; }
-                setTeacherFinalGrade(value);
+                // Update temporary pre-reveal state (NOT saved to localStorage yet)
+                setTeacherPreRevealFinalGrade(value);
             } else {
-                setTeacherFinalGrade(null);
+                setTeacherPreRevealFinalGrade(null);
             }
         });
         finalInput.addEventListener('keydown', (e) => {
@@ -75,9 +103,10 @@ function setupGradeInputHandlers() {
             if (!isNaN(value)) {
                 if (value > 40) { sacInput.value = 40; value = 40; }
                 if (value < 1 && sacInput.value !== '') { sacInput.value = 1; value = 1; }
-                setTeacherSacGrade(value);
+                // Update temporary pre-reveal state (NOT saved to localStorage yet)
+                setTeacherPreRevealSacGrade(value);
             } else {
-                setTeacherSacGrade(null);
+                setTeacherPreRevealSacGrade(null);
             }
         });
         sacInput.addEventListener('keydown', (e) => {
@@ -89,7 +118,8 @@ function setupGradeInputHandlers() {
 // ============= GRADE CONTROLS (POST-REVEAL) =============
 
 /**
- * Setup grade adjustment button handlers
+ * Setup grade adjustment button handlers (post-reveal)
+ * These update teacherFinal grades in localStorage
  */
 export function setupGradeButtons() {
     // Final grade buttons
@@ -105,7 +135,8 @@ export function setupGradeButtons() {
                 setCurrentFinalGrade(grade);
                 finalDisplay.textContent = grade;
                 updateGradeComparison();
-                saveGradeEdit('final', grade);
+                // Save to teacherFinal (post-reveal changes)
+                saveTeacherFinalGrade('final', grade);
             }
         };
         
@@ -116,7 +147,8 @@ export function setupGradeButtons() {
                 setCurrentFinalGrade(grade);
                 finalDisplay.textContent = grade;
                 updateGradeComparison();
-                saveGradeEdit('final', grade);
+                // Save to teacherFinal (post-reveal changes)
+                saveTeacherFinalGrade('final', grade);
             }
         };
         
@@ -124,7 +156,8 @@ export function setupGradeButtons() {
             setCurrentFinalGrade(newGrade);
             finalDisplay.textContent = newGrade;
             updateGradeComparison();
-            saveGradeEdit('final', newGrade);
+            // Save to teacherFinal (post-reveal changes)
+            saveTeacherFinalGrade('final', newGrade);
         });
     }
     
@@ -141,7 +174,8 @@ export function setupGradeButtons() {
                 setCurrentSacGrade(grade);
                 sacDisplay.textContent = grade;
                 updateGradeComparison();
-                saveGradeEdit('sac', grade);
+                // Save to teacherFinal (post-reveal changes)
+                saveTeacherFinalGrade('sac', grade);
             }
         };
         
@@ -152,7 +186,8 @@ export function setupGradeButtons() {
                 setCurrentSacGrade(grade);
                 sacDisplay.textContent = grade;
                 updateGradeComparison();
-                saveGradeEdit('sac', grade);
+                // Save to teacherFinal (post-reveal changes)
+                saveTeacherFinalGrade('sac', grade);
             }
         };
         
@@ -160,7 +195,8 @@ export function setupGradeButtons() {
             setCurrentSacGrade(newGrade);
             sacDisplay.textContent = newGrade;
             updateGradeComparison();
-            saveGradeEdit('sac', newGrade);
+            // Save to teacherFinal (post-reveal changes)
+            saveTeacherFinalGrade('sac', newGrade);
         });
     }
     
@@ -224,28 +260,21 @@ function makeGradeEditable(element, maxGrade, onUpdate) {
 
 /**
  * Update grade comparison UI on reveal
+ * Uses teacherFinal from localStorage (which was initialized from teacherInitial on reveal)
  */
 export function updateGradeComparisonOnReveal() {
+    // Get teacher final grades (set during reveal from teacherInitial)
+    const teacherFinalData = getTeacherFinal();
+    
+    let displayFinal = teacherFinalData?.finalGrade;
+    let displaySac = teacherFinalData?.sacGrade;
+    
     // Default if no grade selected
-    let teacherFinal = getTeacherFinalGrade();
-    let teacherSac = getTeacherSacGrade();
+    if (displayFinal === null || displayFinal === undefined) displayFinal = 5;
+    if (displaySac === null || displaySac === undefined) displaySac = 20;
     
-    if (teacherFinal === null) teacherFinal = 5;
-    if (teacherSac === null) teacherSac = 20;
-    
-    setCurrentFinalGrade(teacherFinal);
-    setCurrentSacGrade(teacherSac);
-    
-    // Apply any saved edits from localStorage
-    const savedFinal = getSavedGrade('final');
-    const savedSac = getSavedGrade('sac');
-    
-    if (savedFinal !== undefined) {
-        setCurrentFinalGrade(savedFinal);
-    }
-    if (savedSac !== undefined) {
-        setCurrentSacGrade(savedSac);
-    }
+    setCurrentFinalGrade(displayFinal);
+    setCurrentSacGrade(displaySac);
     
     const finalDisplay = document.getElementById('grade-final-display');
     const sacDisplay = document.getElementById('grade-sac-display');
@@ -262,11 +291,11 @@ export function updateGradeComparisonOnReveal() {
 export function updateGradeComparison() {
     const currentFinal = getCurrentFinalGrade();
     const currentSac = getCurrentSacGrade();
-    const edexiaFinal = getEdexiaFinalGrade();
-    const edexiaSac = getEdexiaSacGrade();
+    const aiSuggestedFinal = getAiSuggestedFinalGrade();
+    const aiSuggestedSac = getAiSuggestedSacGrade();
     
     // Update Final grade comparison
-    const finalDiff = Math.abs(currentFinal - edexiaFinal);
+    const finalDiff = Math.abs(currentFinal - aiSuggestedFinal);
     const finalSuggestion = document.getElementById('edexia-final-suggestion');
     
     if (finalSuggestion) {
@@ -277,7 +306,7 @@ export function updateGradeComparison() {
     }
     
     // Update SAC grade comparison
-    const sacDiff = Math.abs(currentSac - edexiaSac);
+    const sacDiff = Math.abs(currentSac - aiSuggestedSac);
     const sacSuggestion = document.getElementById('edexia-sac-suggestion');
     
     if (sacSuggestion) {

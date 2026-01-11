@@ -3,84 +3,82 @@
  * Handles editing feedback chips and content sections
  */
 
-import { saveFeedbackEdit, saveContentEdit } from '../state/editState.js';
+import { saveFeedbackEdit, saveContentEdit, saveCustomFeedbackEdit } from '../state/editState.js';
 
-// ============= CHIP EDITING =============
+// ============= INLINE CHIP EDITING =============
 
 /**
- * Enter edit mode for a feedback chip
- * @param {HTMLElement} chip - The chip element
+ * Setup inline editing for a feedback chip text element
+ * @param {HTMLElement} textSpan - The contenteditable text span
+ * @param {HTMLElement} chip - The parent chip element
  */
-export function enterEditMode(chip) {
-    const textSpan = chip.querySelector('.feedback-chip-text');
-    const editBtn = chip.querySelector('.feedback-chip-edit');
-    if (!textSpan) return;
+export function setupInlineChipEditing(textSpan, chip) {
+    if (!textSpan || textSpan.dataset.editingSetup) return;
+    textSpan.dataset.editingSetup = 'true';
     
     const citeId = chip.getAttribute('data-cite');
-    const currentText = textSpan.textContent;
-    chip.classList.add('editing');
+    const isCustom = chip.getAttribute('data-custom') === 'true';
+    const sectionIndex = chip.getAttribute('data-section');
+    let originalText = textSpan.textContent;
     
-    textSpan.style.display = 'none';
-    if (editBtn) editBtn.style.display = 'none';
-    
-    const input = document.createElement('input');
-    input.type = 'text';
-    input.className = 'feedback-chip-input';
-    input.value = currentText;
-    
-    const saveBtn = document.createElement('button');
-    saveBtn.className = 'feedback-chip-save';
-    saveBtn.innerHTML = '✓';
-    saveBtn.title = 'Save';
-    
-    textSpan.parentNode.insertBefore(input, textSpan);
-    textSpan.parentNode.insertBefore(saveBtn, textSpan);
-    input.focus();
-    input.setSelectionRange(input.value.length, input.value.length);
-    
-    const saveEdit = () => {
-        const newText = input.value.trim();
-        if (newText) {
-            textSpan.textContent = newText;
-            if (citeId) {
-                saveFeedbackEdit(citeId, 'text', newText);
-            }
-        }
-        exitEditMode(chip, input, saveBtn);
-    };
-    
-    saveBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        e.preventDefault();
-        saveEdit();
+    // Track when we're actively editing
+    textSpan.addEventListener('focus', () => {
+        chip.classList.add('editing');
+        originalText = textSpan.textContent;
     });
     
-    input.addEventListener('keydown', (e) => {
+    // Save on blur
+    textSpan.addEventListener('blur', () => {
+        chip.classList.remove('editing');
+        const newText = textSpan.textContent.trim();
+        if (newText && newText !== originalText) {
+            if (isCustom && citeId && sectionIndex) {
+                saveCustomFeedbackEdit(sectionIndex, citeId, newText);
+            } else if (citeId) {
+                saveFeedbackEdit(citeId, 'text', newText);
+            }
+            originalText = newText;
+        } else if (!newText) {
+            // Restore original if empty
+            textSpan.textContent = originalText;
+        }
+    });
+    
+    // Handle keyboard
+    textSpan.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
             e.preventDefault();
-            saveEdit();
+            textSpan.blur();
         } else if (e.key === 'Escape') {
             e.preventDefault();
-            exitEditMode(chip, input, saveBtn);
+            textSpan.textContent = originalText;
+            textSpan.blur();
         }
+    });
+    
+    // Prevent chip click from deselecting when editing
+    textSpan.addEventListener('click', (e) => {
+        e.stopPropagation();
     });
 }
 
 /**
- * Exit edit mode for a chip
+ * Legacy enter edit mode for a feedback chip (kept for backwards compatibility)
  * @param {HTMLElement} chip - The chip element
- * @param {HTMLElement} input - The input element
- * @param {HTMLElement} saveBtn - The save button
  */
-function exitEditMode(chip, input, saveBtn) {
+export function enterEditMode(chip) {
     const textSpan = chip.querySelector('.feedback-chip-text');
-    const editBtn = chip.querySelector('.feedback-chip-edit');
+    if (!textSpan) return;
     
-    chip.classList.remove('editing');
-    if (textSpan) textSpan.style.display = '';
-    if (editBtn) editBtn.style.display = '';
-    if (input && input.parentNode) input.remove();
-    if (saveBtn && saveBtn.parentNode) saveBtn.remove();
+    // Just focus the contenteditable element
+    textSpan.focus();
+    
+    // Select all text
+    const range = document.createRange();
+    range.selectNodeContents(textSpan);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
 }
 
 // ============= CONTENT EDITING =============

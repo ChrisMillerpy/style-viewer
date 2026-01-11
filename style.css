@@ -423,35 +423,40 @@ span.citation-text-amber,
     box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.3);
 }
 
-.feedback-chip-yellow {
-    background: linear-gradient(90deg, rgba(209, 250, 229, 0.6) 0%, rgba(209, 250, 229, 0.6) 35%, rgba(254, 243, 199, 0.6) 65%, rgba(254, 243, 199, 0.6) 100%);
-    color: #525252;
-}
-
-.feedback-chip-yellow:hover {
-    background: linear-gradient(90deg, rgba(209, 250, 229, 1) 0%, rgba(209, 250, 229, 1) 35%, rgba(254, 243, 199, 1) 65%, rgba(254, 243, 199, 1) 100%);
-}
-
-.feedback-chip-yellow.active {
-    background: linear-gradient(90deg, #d1fae5 0%, #d1fae5 35%, #fef3c7 65%, #fef3c7 100%);
-    box-shadow: 0 0 0 2px rgba(100, 100, 100, 0.4);
-}
-
+/* Solid yellow chip (for yellow-only highlights) */
+.feedback-chip-yellow,
 .feedback-chip-red,
 .feedback-chip-amber {
     background-color: rgba(254, 243, 199, 0.6);
     color: #b45309;
 }
 
+.feedback-chip-yellow:hover,
 .feedback-chip-red:hover,
 .feedback-chip-amber:hover {
     background-color: rgba(254, 243, 199, 1);
 }
 
+.feedback-chip-yellow.active,
 .feedback-chip-red.active,
 .feedback-chip-amber.active {
     background-color: #fef3c7;
     box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3);
+}
+
+/* Gradient chip (for mixed green+yellow highlights) */
+.feedback-chip-gradient {
+    background: linear-gradient(90deg, rgba(209, 250, 229, 0.6) 0%, rgba(209, 250, 229, 0.6) 35%, rgba(254, 243, 199, 0.6) 65%, rgba(254, 243, 199, 0.6) 100%);
+    color: #525252;
+}
+
+.feedback-chip-gradient:hover {
+    background: linear-gradient(90deg, rgba(209, 250, 229, 1) 0%, rgba(209, 250, 229, 1) 35%, rgba(254, 243, 199, 1) 65%, rgba(254, 243, 199, 1) 100%);
+}
+
+.feedback-chip-gradient.active {
+    background: linear-gradient(90deg, #d1fae5 0%, #d1fae5 35%, #fef3c7 65%, #fef3c7 100%);
+    box-shadow: 0 0 0 2px rgba(100, 100, 100, 0.4);
 }
 
 /* Citation mode - when chip is active, show visual cue */
@@ -571,31 +576,47 @@ body:has(.feedback-chip.active) #essay-content::selection {
     background: rgba(16, 185, 129, 0.25);
 }
 
-.feedback-chip-yellow .feedback-chip-edit {
-    background: rgba(100, 100, 100, 0.1);
-    color: #525252;
-}
-
-.feedback-chip-yellow .feedback-chip-edit:hover {
-    background: rgba(100, 100, 100, 0.2);
-}
-
+.feedback-chip-yellow .feedback-chip-edit,
 .feedback-chip-red .feedback-chip-edit,
 .feedback-chip-amber .feedback-chip-edit {
     background: rgba(245, 158, 11, 0.15);
     color: #b45309;
 }
 
+.feedback-chip-yellow .feedback-chip-edit:hover,
 .feedback-chip-red .feedback-chip-edit:hover,
 .feedback-chip-amber .feedback-chip-edit:hover {
     background: rgba(245, 158, 11, 0.25);
 }
 
-/* Edit mode input */
-.feedback-chip.editing {
-    padding-right: 10px;
+.feedback-chip-gradient .feedback-chip-edit {
+    background: rgba(100, 100, 100, 0.1);
+    color: #525252;
 }
 
+.feedback-chip-gradient .feedback-chip-edit:hover {
+    background: rgba(100, 100, 100, 0.2);
+}
+
+/* Chip text - inline editable */
+.feedback-chip-text {
+    flex: 1;
+    outline: none;
+    cursor: text;
+    min-width: 20px;
+}
+
+/* No visible change on focus - just cursor in text */
+.feedback-chip-text:focus {
+    outline: none;
+}
+
+/* Edit mode (when text is focused) */
+.feedback-chip.editing {
+    padding-right: 22px;
+}
+
+/* Legacy input styles (kept for backwards compat) */
 .feedback-chip-input {
     flex: 1;
     border: none;
@@ -713,6 +734,29 @@ body:has(.feedback-chip.active) #essay-content::selection {
     text-decoration: none;
 }
 
+/* ===== PRE-REVEAL STATE =====
+ * When .pre-reveal is on the scroll area, disable all highlight/annotation interactions
+ * This prevents ghost annotations and cursor glitches before feedback is revealed
+ */
+.pre-reveal .essay-highlight {
+    cursor: inherit !important;
+    pointer-events: none !important;
+    background-color: transparent !important;
+}
+
+.pre-reveal #essay-content {
+    /* Normal text cursor, no special selection behavior */
+    cursor: text;
+}
+
+/* Disable any accidental preview/active states in pre-reveal */
+.pre-reveal .essay-highlight.preview,
+.pre-reveal .essay-highlight.active,
+.pre-reveal .essay-highlight.selection-preview {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
 /* Preview state - light background when feedback revealed */
 .essay-highlight.preview[data-type="green"] {
     background-color: rgba(209, 250, 229, 0.4);
@@ -757,8 +801,7 @@ body:has(.feedback-chip.active) #essay-content::selection {
     100% { background-color: rgba(253, 230, 138, 0.6); color: inherit; }
 }
 
-/* Yellow highlights don't have their own preview - they use individual green/amber types */
-
+.essay-highlight.preview[data-type="yellow"],
 .essay-highlight.preview[data-type="amber"] {
     background-color: rgba(254, 243, 199, 0.4);
 }
@@ -781,8 +824,7 @@ body:has(.feedback-chip.active) #essay-content::selection {
     box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
 }
 
-/* Yellow highlights don't have their own active state - they use individual green/amber types */
-
+.essay-highlight.active.highlight-yellow,
 .essay-highlight.active.highlight-red,
 .essay-highlight.active.highlight-amber {
     background-color: #fef3c7;
@@ -1059,14 +1101,17 @@ body:has(.feedback-chip.active) #essay-content::selection {
     border-bottom: 8px solid #10b981;
 }
 
-/* Yellow bubbles removed - composite feedback uses individual green/amber bubble colors */
-
+.bubble-yellow,
 .bubble-red,
 .bubble-amber {
     background-color: #f59e0b;
 }
 
 /* Amber arrows for top positions */
+.bubble-yellow.bubble-pos-top-center::after,
+.bubble-yellow.bubble-pos-top-left::after,
+.bubble-yellow.bubble-pos-top-right::after,
+.bubble-yellow:not([class*="bubble-pos-"])::after,
 .bubble-red.bubble-pos-top-center::after,
 .bubble-red.bubble-pos-top-left::after,
 .bubble-red.bubble-pos-top-right::after,
@@ -1079,6 +1124,9 @@ body:has(.feedback-chip.active) #essay-content::selection {
 }
 
 /* Amber arrow for bottom positions */
+.bubble-yellow.bubble-pos-bottom-center::after,
+.bubble-yellow.bubble-pos-bottom-left::after,
+.bubble-yellow.bubble-pos-bottom-right::after,
 .bubble-red.bubble-pos-bottom-center::after,
 .bubble-red.bubble-pos-bottom-left::after,
 .bubble-red.bubble-pos-bottom-right::after,
@@ -1177,20 +1225,13 @@ body:has(.feedback-chip.active) #essay-content::selection {
 /* Content section wrapper (for Next Steps etc) */
 .feedback-content-wrapper {
     position: relative;
-    padding: 4px 6px;
-    margin: -4px -6px;
-    border-radius: 4px;
-    transition: background-color 0.15s ease;
-    cursor: pointer;
-}
-
-.feedback-content-wrapper:hover {
-    background-color: rgba(0, 0, 0, 0.03);
-}
-
-.feedback-content-wrapper.editing {
-    background-color: rgba(0, 0, 0, 0.03);
     cursor: text;
+}
+
+/* No background change on hover or editing - keep it clean */
+.feedback-content-wrapper:hover,
+.feedback-content-wrapper.editing {
+    background-color: transparent;
 }
 
 .feedback-content-text {
@@ -1315,7 +1356,7 @@ body:has(.feedback-chip.active) #essay-content::selection {
 
 .grade-bar-content {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 24px;
 }
 
@@ -1323,6 +1364,11 @@ body:has(.feedback-chip.active) #essay-content::selection {
     display: flex;
     align-items: center;
     gap: 10px;
+}
+
+.grade-input-group--with-rubric {
+    flex-direction: column;
+    gap: 4px;
 }
 
 .grade-input-label {
@@ -1459,6 +1505,46 @@ body:has(.feedback-chip.active) #essay-content::selection {
     min-width: 320px;
     opacity: 1;
     margin-left: 20px;
+}
+
+/* ===== SIDEBAR HEADER & EXPORT BUTTON ===== */
+.sidebar-header {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    flex-shrink: 0;
+}
+
+.export-sidebar-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(109, 40, 217, 0.2);
+}
+
+.export-sidebar-btn:hover {
+    background: linear-gradient(135deg, #6d28d9 0%, #5b21b6 100%);
+    box-shadow: 0 4px 8px rgba(109, 40, 217, 0.3);
+    transform: translateY(-1px);
+}
+
+.export-sidebar-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(109, 40, 217, 0.2);
+}
+
+.export-sidebar-btn svg {
+    flex-shrink: 0;
 }
 
 /* ===== GRADE ROW (POST-REVEAL) ===== */
@@ -2072,6 +2158,85 @@ body:has(.feedback-chip.active) #essay-content::selection {
     }
 }
 
+/* ===== HIGHLIGHT COLOR SELECTOR (Essay column header) ===== */
+.highlight-color-selector {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: white;
+    padding: 5px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.05);
+    animation: colorSelectorFadeIn 0.2s ease-out;
+}
+
+.highlight-color-selector.hidden {
+    display: none !important;
+}
+
+@keyframes colorSelectorFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.highlight-color-btn {
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+}
+
+.highlight-color-svg {
+    flex-shrink: 0;
+}
+
+.highlight-color-btn-green {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.highlight-color-btn-green:hover {
+    background: #d1fae5;
+}
+
+.highlight-color-btn-green.selected {
+    background: #d1fae5;
+    border-color: #10b981;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.15);
+}
+
+.highlight-color-btn-yellow {
+    background: #fffbeb;
+    color: #b45309;
+}
+
+.highlight-color-btn-yellow:hover {
+    background: #fef3c7;
+}
+
+.highlight-color-btn-yellow.selected {
+    background: #fef3c7;
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.15);
+}
+
 /* ===== ANNOTATION TOOLBAR (Sidebar-first mode) ===== */
 .annotation-toolbar {
     position: fixed;
@@ -2223,27 +2388,25 @@ body:has(.feedback-chip.active) #essay-content::selection {
     box-shadow: none;
 }
 
-/* Draft chip - inline editable feedback in sidebar */
+/* Draft chip - looks like regular chip but with dotted border */
 .draft-chip {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 12px 12px 10px !important;
-    border: 2px dashed currentColor !important;
-    background: rgba(255, 255, 255, 0.9) !important;
-    border-radius: 8px;
-    margin-bottom: 6px;
+    border: 1.5px dashed currentColor !important;
 }
 
-.draft-chip.feedback-chip-amber {
-    border-color: #f59e0b !important;
-    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important;
+.draft-chip.feedback-chip-amber,
+.draft-chip.feedback-chip-yellow {
+    border-color: #d97706 !important;
 }
 
 .draft-chip.feedback-chip-green {
-    border-color: #10b981 !important;
-    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%) !important;
+    border-color: #059669 !important;
+}
+
+/* Placeholder text for empty draft */
+.draft-chip .feedback-chip-text:empty::before {
+    content: attr(data-placeholder);
+    color: #9ca3af;
+    pointer-events: none;
 }
 
 /* Close button - top right */
@@ -2381,32 +2544,37 @@ body:has(.feedback-chip.active) #essay-content::selection {
 
 /* Highlighter pen cursor for annotation mode */
 /* Tip is at top-left (hotspot 1,1) so click position matches visual */
-/* Excludes highlights, bubbles so they keep pointer cursor for editing */
+/* Applies to EVERYTHING including non-active highlights - only active highlights get pointer */
 .annotation-mode-amber,
-.annotation-mode-amber *:not(.essay-highlight):not(.highlight-bubble):not(.bubble-text):not(.bubble-delete-btn) {
+.annotation-mode-amber * {
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg transform='rotate(135 12 12)'%3E%3Crect x='9' y='2' width='6' height='16' rx='1.5' fill='%23f59e0b' stroke='%23b45309' stroke-width='1'/%3E%3Crect x='10' y='3' width='4' height='3' fill='%23fcd34d' rx='0.5'/%3E%3Cpath d='M10 18 L14 18 L12 22 Z' fill='%23f59e0b' stroke='%23b45309' stroke-width='0.75'/%3E%3C/g%3E%3Ccircle cx='1' cy='1' r='1' fill='%23b45309'/%3E%3C/svg%3E") 1 1, text !important;
 }
 
 .annotation-mode-green,
-.annotation-mode-green *:not(.essay-highlight):not(.highlight-bubble):not(.bubble-text):not(.bubble-delete-btn) {
+.annotation-mode-green * {
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg transform='rotate(135 12 12)'%3E%3Crect x='9' y='2' width='6' height='16' rx='1.5' fill='%2310b981' stroke='%23047857' stroke-width='1'/%3E%3Crect x='10' y='3' width='4' height='3' fill='%2334d399' rx='0.5'/%3E%3Cpath d='M10 18 L14 18 L12 22 Z' fill='%2310b981' stroke='%23047857' stroke-width='0.75'/%3E%3C/g%3E%3Ccircle cx='1' cy='1' r='1' fill='%23047857'/%3E%3C/svg%3E") 1 1, text !important;
 }
 
-/* Only ACTIVE highlights show pointer cursor in annotation mode */
-/* Other highlights keep the highlighter cursor so you can select text over them */
+/* Only ACTIVE highlights (belonging to the current point) show pointer cursor */
+/* This lets you interact with bubbles on your active point */
 .annotation-mode-amber .essay-highlight.active,
-.annotation-mode-green .essay-highlight.active {
+.annotation-mode-green .essay-highlight.active,
+.annotation-mode-amber .highlight-bubble,
+.annotation-mode-green .highlight-bubble,
+.annotation-mode-amber .bubble-text,
+.annotation-mode-green .bubble-text,
+.annotation-mode-amber .bubble-delete-btn,
+.annotation-mode-green .bubble-delete-btn {
     cursor: pointer !important;
 }
 
-/* Hide other preview highlights when in annotation mode (adding new annotation) */
-/* Only pending/active highlights should be visible */
-.annotation-mode-amber .essay-highlight.preview:not(.toolbar-pending):not(.active),
-.annotation-mode-green .essay-highlight.preview:not(.toolbar-pending):not(.active),
-.annotation-mode-amber .essay-highlight.user-added.preview:not(.toolbar-pending):not(.active),
-.annotation-mode-green .essay-highlight.user-added.preview:not(.toolbar-pending):not(.active) {
+/* Non-active highlights should not intercept interactions */
+/* They become transparent and non-interactive so you can select text through them */
+.annotation-mode-amber .essay-highlight:not(.active):not(.toolbar-pending),
+.annotation-mode-green .essay-highlight:not(.active):not(.toolbar-pending) {
     background-color: transparent !important;
     box-shadow: none !important;
+    pointer-events: none !important;
 }
 
 /* ===== SELECTION POPOVER ===== */

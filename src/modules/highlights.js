@@ -5,12 +5,15 @@
 
 import { 
     getActiveHighlight, setActiveHighlight, 
-    isFeedbackRevealed 
+    isFeedbackRevealed,
+    isAnnotationModeActive, setAnnotationModeActive,
+    getCurrentHighlightColor
 } from '../state/appState.js';
 import { saveFeedbackEdit } from '../state/editState.js';
 import { applyPreviewHighlights } from './essayRenderer.js';
 import { positionBubble } from './bubbles.js';
 import { decodeBase64, encodeBase64 } from '../utils/helpers.js';
+import { showHighlightColorSelector, hideHighlightColorSelector, updateAnnotationCursor, removeAnnotationCursor } from './annotationToolbar.js';
 
 // ============= MODULE STATE =============
 
@@ -29,16 +32,23 @@ export function getSelectionModeChip() { return selectionModeChip; }
  * @param {string} citeId - Citation ID
  */
 export function enterSelectionMode(chip, citeId) {
+    // Don't enter selection mode before feedback is revealed
+    if (!isFeedbackRevealed()) return;
+    
     selectionModeChip = { chip, citeId };
     chip.classList.add('selection-mode', 'active');
     setActiveHighlight(citeId);
+    setAnnotationModeActive(true);
     
-    // Apply highlighter cursor based on chip type
-    // Apply to scroll area so cursor doesn't disappear at text edges
-    const chipType = chip.getAttribute('data-type') || 'amber';
+    // Show the highlight color selector
+    showHighlightColorSelector();
+    
+    // Apply highlighter cursor based on current highlight color
+    const currentColor = getCurrentHighlightColor();
     const essayScrollArea = document.getElementById('essay-scroll-area');
     const essayContent = document.getElementById('essay-content');
-    const cursorClass = `annotation-mode-${chipType === 'green' ? 'green' : 'amber'}`;
+    // Use 'amber' CSS class for yellow type (CSS still uses amber naming)
+    const cursorClass = `annotation-mode-${currentColor === 'green' ? 'green' : 'amber'}`;
     
     [essayScrollArea, essayContent].forEach(el => {
         if (el) {
@@ -56,6 +66,9 @@ export function exitSelectionMode() {
         selectionModeChip.chip.classList.remove('selection-mode');
         selectionModeChip = null;
     }
+    
+    setAnnotationModeActive(false);
+    hideHighlightColorSelector();
     
     // Remove highlighter cursor from both scroll area and content
     const essayScrollArea = document.getElementById('essay-scroll-area');
@@ -119,7 +132,7 @@ export function toggleHighlight(highlightId, clickedChip = null) {
             // Add correct highlight class based on type
             if (type === 'green') highlight.classList.add('highlight-green');
             else if (type === 'yellow') highlight.classList.add('highlight-yellow');
-            else highlight.classList.add('highlight-amber');
+            else highlight.classList.add('highlight-yellow');
             
             if (encodedComment) {
                 const bubble = createBubble(highlight, highlightId, type, encodedComment);
@@ -165,7 +178,7 @@ export function toggleHighlight(highlightId, clickedChip = null) {
 function createBubble(highlight, highlightId, type, encodedComment) {
     const bubble = document.createElement('div');
     
-    let bubbleClass = 'bubble-amber';
+    let bubbleClass = 'bubble-yellow';
     if (type === 'green') bubbleClass = 'bubble-green';
     else if (type === 'yellow') bubbleClass = 'bubble-yellow';
     
@@ -232,18 +245,19 @@ function createBubble(highlight, highlightId, type, encodedComment) {
 
 /**
  * Deactivate all highlights
+ * @param {boolean} skipPreview - If true, don't re-apply preview highlights (for clean slate when adding new points)
  */
-export function deactivateHighlight() {
+export function deactivateHighlight(skipPreview = false) {
     exitSelectionMode();
     
     document.querySelectorAll('.essay-highlight').forEach(h => {
-        h.classList.remove('active', 'highlight-green', 'highlight-yellow', 'highlight-amber');
+        h.classList.remove('active', 'highlight-green', 'highlight-yellow', 'highlight-amber', 'preview');
         const bubble = h.querySelector('.highlight-bubble');
         if (bubble) bubble.remove();
     });
     
-    // Re-apply preview highlights if feedback is visible
-    if (isFeedbackRevealed()) {
+    // Re-apply preview highlights if feedback is visible (unless skipPreview is true)
+    if (!skipPreview && isFeedbackRevealed()) {
         applyPreviewHighlights();
     }
     
@@ -257,4 +271,3 @@ export function deactivateHighlight() {
     
     setActiveHighlight(null);
 }
-

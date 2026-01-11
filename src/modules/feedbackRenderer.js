@@ -4,17 +4,103 @@
  */
 
 import { 
-    getCurrentExample, 
-    getTeacherFinalGrade, getTeacherSacGrade,
-    getEdexiaFinalGrade, getEdexiaSacGrade 
+    getCurrentExample, getCurrentData,
+    getAiSuggestedFinalGrade, getAiSuggestedSacGrade,
+    isFeedbackRevealed
 } from '../state/appState.js';
 import { 
     editState, 
     isFeedbackDeleted, 
     getEditedFeedbackText,
     getCustomFeedbackForSection,
-    getEditedContent 
+    getEditedContent,
+    getTeacherFinal,
+    getTeacherFeedback
 } from '../state/editState.js';
+
+// ============= HELPER FUNCTIONS =============
+
+/**
+ * Determine chip CSS class based on highlight types
+ * @param {Array} highlights - Array of highlight objects with type property
+ * @returns {string} - CSS class name
+ */
+export function getChipClassFromHighlights(highlights) {
+    if (!highlights || highlights.length === 0) {
+        return 'feedback-chip-yellow'; // Default for points with no highlights
+    }
+    
+    const types = new Set(highlights.map(h => {
+        const type = h.type || 'yellow';
+        // Normalize amber to yellow
+        return type === 'amber' ? 'yellow' : type;
+    }));
+    
+    const hasGreen = types.has('green');
+    const hasYellow = types.has('yellow');
+    
+    if (hasGreen && hasYellow) {
+        return 'feedback-chip-gradient'; // Mixed types
+    } else if (hasGreen) {
+        return 'feedback-chip-green'; // All green
+    } else {
+        return 'feedback-chip-yellow'; // All yellow (or unknown)
+    }
+}
+
+/**
+ * Update a chip's color class based on its highlights
+ * Called after adding/removing highlights to dynamically update the chip
+ * @param {string} citeId - Citation ID (e.g., "0-1")
+ */
+export function updateChipColorFromHighlights(citeId) {
+    const chip = document.querySelector(`.feedback-chip[data-cite="${citeId}"]`);
+    if (!chip) return;
+    
+    const [sectionIndex, pointIndex] = citeId.split('-').map(Number);
+    
+    // Get the correct feedback source (teacher feedback after reveal, or original)
+    const teacherFeedback = getTeacherFeedback();
+    const currentData = getCurrentData();
+    const feedback = (isFeedbackRevealed() && teacherFeedback) 
+        ? teacherFeedback 
+        : (currentData?.feedback || currentData?.aiFeedback);
+    
+    const point = feedback?.[sectionIndex]?.points?.[pointIndex];
+    
+    // Collect highlight types from DOM (most accurate during editing)
+    const domHighlights = document.querySelectorAll(`.essay-highlight[data-highlight="${citeId}"]`);
+    const highlightTypes = new Set();
+    
+    // From data model (for persisted highlights)
+    if (point?.highlights) {
+        point.highlights.forEach(h => {
+            const type = h.type || 'yellow';
+            highlightTypes.add(type === 'amber' ? 'yellow' : type);
+        });
+    }
+    
+    // From DOM (for live/unsaved highlights - this is most reliable during editing)
+    domHighlights.forEach(h => {
+        const type = h.getAttribute('data-type') || 'yellow';
+        highlightTypes.add(type === 'amber' ? 'yellow' : type);
+    });
+    
+    // Determine new class
+    const hasGreen = highlightTypes.has('green');
+    const hasYellow = highlightTypes.has('yellow');
+    
+    let newClass = 'feedback-chip-yellow';
+    if (hasGreen && hasYellow) {
+        newClass = 'feedback-chip-gradient';
+    } else if (hasGreen) {
+        newClass = 'feedback-chip-green';
+    }
+    
+    // Update chip class
+    chip.classList.remove('feedback-chip-yellow', 'feedback-chip-green', 'feedback-chip-gradient');
+    chip.classList.add(newClass);
+}
 
 // ============= FEEDBACK RENDERING =============
 
@@ -28,10 +114,15 @@ export function renderFeedback(feedbackSections, justification) {
     if (!feedbackContent) return;
     
     const currentExample = getCurrentExample();
-    const teacherFinal = getTeacherFinalGrade() || 5;
-    const teacherSac = getTeacherSacGrade() || 20;
-    const edexiaFinal = getEdexiaFinalGrade();
-    const edexiaSac = getEdexiaSacGrade();
+    
+    // Get teacher final grades (from localStorage after reveal)
+    const teacherFinalData = getTeacherFinal();
+    const teacherFinal = teacherFinalData?.finalGrade ?? 5;
+    const teacherSac = teacherFinalData?.sacGrade ?? 20;
+    
+    // Get AI suggested grades
+    const aiSuggestedFinal = getAiSuggestedFinalGrade();
+    const aiSuggestedSac = getAiSuggestedSacGrade();
     
     let html = '';
     
@@ -48,7 +139,7 @@ export function renderFeedback(feedbackSections, justification) {
     html += '</div>';
     html += '<button id="grade-final-up" class="grade-btn">+</button>';
     html += '</div>';
-    html += `<span class="edexia-suggestion diff-match has-tooltip" id="edexia-final-suggestion" data-tooltip="Predicted AI Grade">✨${edexiaFinal}</span>`;
+    html += `<span class="edexia-suggestion diff-match has-tooltip" id="edexia-final-suggestion" data-tooltip="Predicted AI Grade">✨${aiSuggestedFinal}</span>`;
     html += '</div>';
     
     // Grade /40 with rubric link
@@ -64,7 +155,7 @@ export function renderFeedback(feedbackSections, justification) {
     html += '</div>';
     html += '<button id="rubric-btn" class="rubric-link">View rubric →</button>';
     html += '</div>';
-    html += `<span class="edexia-suggestion diff-match has-tooltip" id="edexia-sac-suggestion" data-tooltip="Predicted AI Grade">✨${edexiaSac}</span>`;
+    html += `<span class="edexia-suggestion diff-match has-tooltip" id="edexia-sac-suggestion" data-tooltip="Predicted AI Grade">✨${aiSuggestedSac}</span>`;
     html += '</div>';
     
     html += '</div>'; // End grade-row
@@ -92,17 +183,17 @@ export function renderFeedback(feedbackSections, justification) {
                     return;
                 }
                 
-                let chipClass = 'feedback-chip-amber';
-                if (point.type === 'green') chipClass = 'feedback-chip-green';
-                else if (point.type === 'yellow') chipClass = 'feedback-chip-yellow';
-                else if (point.type === 'amber' || point.type === 'red') chipClass = 'feedback-chip-amber';
+                // Determine chip class from highlight types
+                const chipClass = getChipClassFromHighlights(point.highlights);
                 
                 // Check for edited text
                 let displayText = getEditedFeedbackText(citeId) || point.text;
                 
-                html += `<div class="feedback-chip ${chipClass}" data-cite="${citeId}" data-type="${point.type}" data-section="${index}" data-point="${pointIndex}">`;
-                html += `<span class="feedback-chip-text">${displayText}</span>`;
-                html += `<button class="feedback-chip-edit" title="Edit">✎</button>`;
+                // Get primary type for data attribute (first highlight's type, or yellow as fallback)
+                const primaryType = point.highlights?.[0]?.type || 'yellow';
+                
+                html += `<div class="feedback-chip ${chipClass}" data-cite="${citeId}" data-type="${primaryType}" data-section="${index}" data-point="${pointIndex}">`;
+                html += `<span class="feedback-chip-text" contenteditable="true" spellcheck="false">${displayText}</span>`;
                 html += `<button class="feedback-chip-delete" title="Remove">×</button>`;
                 html += '</div>';
             });
@@ -110,13 +201,11 @@ export function renderFeedback(feedbackSections, justification) {
             // Add custom feedback chips
             const customItems = getCustomFeedbackForSection(index);
             customItems.forEach((customItem) => {
-                let chipClass = 'feedback-chip-amber';
+                let chipClass = 'feedback-chip-yellow';
                 if (customItem.type === 'green') chipClass = 'feedback-chip-green';
-                else if (customItem.type === 'yellow') chipClass = 'feedback-chip-yellow';
                 
-                html += `<div class="feedback-chip ${chipClass}" data-cite="${customItem.id}" data-type="${customItem.type || 'amber'}" data-section="${index}" data-custom="true">`;
-                html += `<span class="feedback-chip-text">${customItem.text}</span>`;
-                html += `<button class="feedback-chip-edit" title="Edit">✎</button>`;
+                html += `<div class="feedback-chip ${chipClass}" data-cite="${customItem.id}" data-type="${customItem.type || 'yellow'}" data-section="${index}" data-custom="true">`;
+                html += `<span class="feedback-chip-text" contenteditable="true" spellcheck="false">${customItem.text}</span>`;
                 html += `<button class="feedback-chip-delete" title="Remove">×</button>`;
                 html += '</div>';
             });
@@ -155,7 +244,7 @@ export function processCiteTags(content) {
     }
     
     let processedContent = content.replace(
-        /<cite data-cite="(\d+)" data-type="(green|amber)">(.*?)<\/cite>/g,
+        /<cite data-cite="(\d+)" data-type="(green|amber|yellow)">(.*?)<\/cite>/g,
         (match, citeId, type, text) => {
             const color = type === 'green' ? 'bg-emerald-500' : 'bg-amber-500';
             if (text === '') {

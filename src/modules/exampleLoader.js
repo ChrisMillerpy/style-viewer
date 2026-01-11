@@ -4,14 +4,27 @@
  */
 
 import { 
-    getCurrentExample, setCurrentExample, setCurrentData,
+    getCurrentExample, setCurrentExample, setCurrentData, getCurrentData,
     setActiveHighlight, setFeedbackRevealed, IS_LOCALHOST,
-    resetGradeState, initGradesFromData, setCriteriaBands
+    resetGradeState, initGradesFromData, setCriteriaBands,
+    DEV_MODE,
+    getTeacherPreRevealFinalGrade, getTeacherPreRevealSacGrade,
+    getPreRevealRubricBands
 } from '../state/appState.js';
 import { extractHighlightsFromFeedback, renderEssayText, applyPreviewHighlights } from './essayRenderer.js';
 import { renderFeedback } from './feedbackRenderer.js';
 import { renderGradeBar, setupGradeButtons, updateGradeComparisonOnReveal } from './gradeControls.js';
 import { setupCitationHandlers } from './citationHandlers.js';
+import { 
+    saveTeacherInitial, initTeacherFinal, hasTeacherInitial,
+    getTeacherFinal, initTeacherFeedback, hasTeacherFeedback, getTeacherFeedback,
+    hasPreRevealData, getPreRevealGrades, getPreRevealRubricBands as getPreRevealRubricBandsFromStorage
+} from '../state/editState.js';
+
+// ============= MODULE STATE =============
+
+// Store essay text for re-rendering when switching between AI/teacher feedback
+let _currentEssayText = '';
 
 // ============= EXAMPLE SWITCHING =============
 
@@ -23,7 +36,8 @@ export function switchExample(exampleId) {
     if (getCurrentExample() === exampleId) return;
     
     setCurrentExample(exampleId);
-    setFeedbackRevealed(IS_LOCALHOST); // On localhost, always stay revealed
+    const autoReveal = IS_LOCALHOST && DEV_MODE;
+    setFeedbackRevealed(autoReveal); // In DEV_MODE on localhost, auto-reveal
     updateExampleButtons();
     loadExample(exampleId);
     hideFeedback();
@@ -123,6 +137,24 @@ export function parseEssayMarkdown(markdown) {
 // ============= CONTENT RENDERING =============
 
 /**
+ * Check if source JSON has teacherFeedback (i.e., it's a reviewed export)
+ */
+function hasSourceTeacherFeedback(data) {
+    return data.teacherFeedback && Array.isArray(data.teacherFeedback) && data.teacherFeedback.length > 0;
+}
+
+/**
+ * Get the feedback to display from source data
+ * Priority: teacherFeedback (if exists) > aiFeedback > feedback (legacy)
+ */
+function getSourceFeedback(data) {
+    if (hasSourceTeacherFeedback(data)) {
+        return data.teacherFeedback;
+    }
+    return data.aiFeedback || data.feedback || [];
+}
+
+/**
  * Render the current content
  * @param {string} essayText - Essay text
  * @param {Object} data - Annotation data
@@ -130,28 +162,93 @@ export function parseEssayMarkdown(markdown) {
 function renderContent(essayText, data) {
     setActiveHighlight(null);
     
-    // Extract grades from data
+    // Store essay text for later re-rendering
+    _currentEssayText = essayText;
+    
+    // Extract AI suggested grades from data
     initGradesFromData(data);
-    setCriteriaBands(data.criteriaBands || {});
     
     // Render grade bar
     renderGradeBar();
     
-    // Extract highlights
-    const highlights = extractHighlightsFromFeedback(data.feedback) || data.highlights || {};
+    // Determine which feedback to use for highlights
+    // If source has teacherFeedback (reviewed export), use that
+    const feedbackForHighlights = getSourceFeedback(data);
+    
+    // Extract highlights from the appropriate feedback
+    const highlights = extractHighlightsFromFeedback(feedbackForHighlights) || data.highlights || {};
     
     // Render essay
     renderEssayText(essayText, highlights);
     
-    // Render feedback
-    renderFeedback(data.feedback, data.justification);
+    // Render feedback (use source teacherFeedback if available)
+    renderFeedback(feedbackForHighlights, data.justification);
     
     // Setup handlers
     setupCitationHandlers();
     setupGradeButtons();
     
-    // Auto-reveal on localhost
-    if (IS_LOCALHOST) {
+    // If source has teacherFeedback, this is a reviewed export - skip reveal flow
+    if (hasSourceTeacherFeedback(data)) {
+        setFeedbackRevealed(true);
+        
+        // Load teacher grades from source JSON if available
+        // This populates editState so rubric/grades display correctly
+        if (data.grades?.teacherFinal) {
+            const tf = data.grades.teacherFinal;
+            initTeacherFinal(tf.finalGrade, tf.sacGrade, tf.rubricBands || {});
+        }
+        if (data.grades?.teacherInitial) {
+            saveTeacherInitial(
+                data.grades.teacherInitial.finalGrade,
+                data.grades.teacherInitial.sacGrade,
+                data.grades.teacherInitial.rubricBands || {}
+            );
+        }
+        // Load teacher feedback into editState
+        initTeacherFeedback(data.teacherFeedback);
+        
+        document.getElementById('grade-bar').classList.add('hidden');
+        document.getElementById('feedback-sidebar').classList.add('revealed');
+        const essayScrollArea = document.getElementById('essay-scroll-area');
+        if (essayScrollArea) essayScrollArea.classList.remove('pre-reveal');
+        applyPreviewHighlights();
+        return;
+    }
+    
+    // Set initial pre-reveal state on essay (disables text selection interactions)
+    const essayScrollArea = document.getElementById('essay-scroll-area');
+    if (essayScrollArea) essayScrollArea.classList.add('pre-reveal');
+    
+    // Auto-reveal in DEV_MODE on localhost
+    if (IS_LOCALHOST && DEV_MODE) {
+        setFeedbackRevealed(true);
+        revealFeedback();
+        return;
+    }
+    
+    // Auto-reveal if teacher has already:
+    // 1. Submitted grades (teacherInitial/teacherFeedback exist) - they already clicked Reveal
+    // 2. OR entered pre-reveal data (grades/rubric) - they started but haven't clicked Reveal yet
+    if (hasTeacherInitial() || hasTeacherFeedback() || hasPreRevealData()) {
+        console.log('Auto-revealing: Teacher has existing data in localStorage');
+        
+        // If only pre-reveal data exists (not yet clicked Reveal), convert it to teacherInitial
+        if (!hasTeacherInitial() && hasPreRevealData()) {
+            const preRevealGrades = getPreRevealGrades();
+            const preRevealBands = getPreRevealRubricBandsFromStorage();
+            saveTeacherInitial(
+                preRevealGrades.finalGrade || null,
+                preRevealGrades.sacGrade || null,
+                preRevealBands
+            );
+            initTeacherFinal(
+                preRevealGrades.finalGrade || null,
+                preRevealGrades.sacGrade || null,
+                preRevealBands
+            );
+        }
+        
         setFeedbackRevealed(true);
         revealFeedback();
     }
@@ -163,13 +260,17 @@ function renderContent(essayText, data) {
  * Hide feedback and show reveal button
  */
 export function hideFeedback() {
-    if (IS_LOCALHOST) {
+    if (IS_LOCALHOST && DEV_MODE) {
         revealFeedback();
         return;
     }
     
     document.getElementById('grade-bar').classList.remove('hidden');
     document.getElementById('feedback-sidebar').classList.remove('revealed');
+    
+    // Mark essay as pre-reveal (disables interactions via CSS)
+    const essayScrollArea = document.getElementById('essay-scroll-area');
+    if (essayScrollArea) essayScrollArea.classList.add('pre-reveal');
     
     resetGradeState();
     
@@ -185,12 +286,66 @@ export function hideFeedback() {
 
 /**
  * Show feedback and hide reveal button
+ * 
+ * In DEV_MODE: Edits modify AI feedback directly (for content curation)
+ * In production: Creates teacher copy of feedback (for teacher simulation)
  */
 export function revealFeedback() {
     setFeedbackRevealed(true);
     
+    const currentData = getCurrentData();
+    const isDevMode = IS_LOCALHOST && DEV_MODE;
+    
+    // Get the AI feedback source (new format: aiFeedback, legacy: feedback)
+    const aiFeedbackSource = currentData?.aiFeedback || currentData?.feedback;
+    
+    // In production mode, capture teacher's initial grades
+    if (!isDevMode && !hasTeacherInitial()) {
+        const initialFinal = getTeacherPreRevealFinalGrade();
+        const initialSac = getTeacherPreRevealSacGrade();
+        const initialRubric = getPreRevealRubricBands();
+        
+        // Save teacher initial snapshot
+        saveTeacherInitial(initialFinal, initialSac, initialRubric);
+        
+        // Initialize teacher final as a copy of initial
+        initTeacherFinal(initialFinal, initialSac, initialRubric);
+    }
+    
+    // In production mode, create teacher feedback copy from AI feedback
+    // In DEV_MODE, skip this - edits go directly to currentData.feedback/aiFeedback
+    if (!isDevMode && !hasTeacherFeedback() && aiFeedbackSource) {
+        initTeacherFeedback(aiFeedbackSource);
+    }
+    
     document.getElementById('grade-bar').classList.add('hidden');
     document.getElementById('feedback-sidebar').classList.add('revealed');
+    
+    // Mark essay as revealed (enables interactions via CSS)
+    const essayScrollArea = document.getElementById('essay-scroll-area');
+    if (essayScrollArea) essayScrollArea.classList.remove('pre-reveal');
+    
+    // Determine which feedback to display
+    // DEV_MODE: Use AI feedback directly (edits modify it)
+    // Production: Use teacher's localStorage copy
+    const feedbackToDisplay = isDevMode 
+        ? aiFeedbackSource 
+        : (getTeacherFeedback() || aiFeedbackSource);
+    
+    if (feedbackToDisplay) {
+        // In production mode, re-render essay with teacher's highlights
+        if (!isDevMode) {
+            const highlights = extractHighlightsFromFeedback(feedbackToDisplay);
+            const essayContainer = document.getElementById('essay-content');
+            if (essayContainer && _currentEssayText) {
+                renderEssayText(_currentEssayText, highlights);
+            }
+        }
+        
+        renderFeedback(feedbackToDisplay, currentData?.justification);
+        setupCitationHandlers();
+        setupGradeButtons();  // Re-setup grade button handlers after re-render
+    }
     
     updateGradeComparisonOnReveal();
     applyPreviewHighlights();
