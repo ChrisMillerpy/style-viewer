@@ -1,19 +1,18 @@
 /**
  * Highlights Module
  * Handles highlight activation, deactivation, and selection mode
+ * Colors are derived from criterion/section index
  */
 
 import { 
     getActiveHighlight, setActiveHighlight, 
     isFeedbackRevealed,
-    isAnnotationModeActive, setAnnotationModeActive,
-    getCurrentHighlightColor
+    isAnnotationModeActive, setAnnotationModeActive
 } from '../state/appState.js';
 import { saveFeedbackEdit } from '../state/editState.js';
 import { applyPreviewHighlights } from './essayRenderer.js';
 import { positionBubble } from './bubbles.js';
-import { decodeBase64, encodeBase64 } from '../utils/helpers.js';
-import { showHighlightColorSelector, hideHighlightColorSelector, updateAnnotationCursor, removeAnnotationCursor } from './annotationToolbar.js';
+import { decodeBase64, encodeBase64, getCriterionColorName, getCriterionColor } from '../utils/helpers.js';
 
 // ============= MODULE STATE =============
 
@@ -40,20 +39,19 @@ export function enterSelectionMode(chip, citeId) {
     setActiveHighlight(citeId);
     setAnnotationModeActive(true);
     
-    // Show the highlight color selector
-    showHighlightColorSelector();
+    // Get section index from citeId for cursor color
+    const sectionIndex = parseInt(citeId.split('-')[0], 10);
+    const colorName = getCriterionColorName(sectionIndex);
     
-    // Apply highlighter cursor based on current highlight color
-    const currentColor = getCurrentHighlightColor();
+    // Apply highlighter cursor based on criterion color
     const essayScrollArea = document.getElementById('essay-scroll-area');
     const essayContent = document.getElementById('essay-content');
-    // Use 'amber' CSS class for yellow type (CSS still uses amber naming)
-    const cursorClass = `annotation-mode-${currentColor === 'green' ? 'green' : 'amber'}`;
     
     [essayScrollArea, essayContent].forEach(el => {
         if (el) {
-            el.classList.remove('annotation-mode-amber', 'annotation-mode-green');
-            el.classList.add(cursorClass);
+            // Remove all annotation mode classes
+            el.className = el.className.replace(/annotation-mode-\w+/g, '').trim();
+            el.classList.add(`annotation-mode-${colorName}`);
         }
     });
 }
@@ -68,14 +66,13 @@ export function exitSelectionMode() {
     }
     
     setAnnotationModeActive(false);
-    hideHighlightColorSelector();
     
     // Remove highlighter cursor from both scroll area and content
     const essayScrollArea = document.getElementById('essay-scroll-area');
     const essayContent = document.getElementById('essay-content');
     [essayScrollArea, essayContent].forEach(el => {
         if (el) {
-            el.classList.remove('annotation-mode-amber', 'annotation-mode-green');
+            el.className = el.className.replace(/annotation-mode-\w+/g, '').trim();
         }
     });
 }
@@ -86,8 +83,9 @@ export function exitSelectionMode() {
  * Toggle highlight visibility
  * @param {string} highlightId - The highlight/citation ID
  * @param {HTMLElement} clickedChip - Optional clicked chip element
+ * @param {HTMLElement} clickedHighlight - Optional clicked highlight element (for Stage 1)
  */
-export function toggleHighlight(highlightId, clickedChip = null) {
+export function toggleHighlight(highlightId, clickedChip = null, clickedHighlight = null) {
     const activeHighlight = getActiveHighlight();
     
     if (activeHighlight === highlightId) {
@@ -97,6 +95,15 @@ export function toggleHighlight(highlightId, clickedChip = null) {
     
     deactivateHighlight();
     
+    // Stage 1 (Reading): Show only the clicked highlight's bubble, keep others visible
+    if (!isFeedbackRevealed()) {
+        highlightKeyItem(highlightId);
+        activateHighlightReadOnly(clickedHighlight, highlightId);
+        setActiveHighlight(highlightId);
+        return;
+    }
+    
+    // Stage 2+: Full interaction
     // Activate the clicked chip (or find it by citeId)
     const chip = clickedChip || document.querySelector(`.feedback-chip[data-cite="${highlightId}"]`);
     if (chip) {
@@ -124,18 +131,15 @@ export function toggleHighlight(highlightId, clickedChip = null) {
         const bubblesToPosition = [];
         
         highlights.forEach(highlight => {
-            const type = highlight.getAttribute('data-type');
+            // Get section from data attribute for color
+            const sectionIndex = parseInt(highlight.getAttribute('data-section') || '0', 10);
+            const colorName = getCriterionColorName(sectionIndex);
             const encodedComment = highlight.getAttribute('data-comment-encoded');
             
-            highlight.classList.add('active');
-            
-            // Add correct highlight class based on type
-            if (type === 'green') highlight.classList.add('highlight-green');
-            else if (type === 'yellow') highlight.classList.add('highlight-yellow');
-            else highlight.classList.add('highlight-yellow');
+            highlight.classList.add('active', `highlight-${colorName}`);
             
             if (encodedComment) {
-                const bubble = createBubble(highlight, highlightId, type, encodedComment);
+                const bubble = createBubble(highlight, highlightId, sectionIndex, encodedComment);
                 bubblesToPosition.push({ bubble, highlight });
             }
         });
@@ -168,20 +172,100 @@ export function toggleHighlight(highlightId, clickedChip = null) {
 }
 
 /**
- * Create a bubble element for a highlight
+ * Highlight the corresponding key item in Stage 1 sidebar
+ * @param {string} highlightId - The highlight/citation ID (e.g., "0-1")
+ */
+function highlightKeyItem(highlightId) {
+    // Clear all active key items
+    document.querySelectorAll('.reading-key-item').forEach(item => {
+        item.classList.remove('active');
+    });
+    
+    // Get section index from highlightId
+    const sectionIndex = parseInt(highlightId.split('-')[0], 10);
+    
+    // Find key item by data-section attribute
+    const keyItem = document.querySelector(`.reading-key-item[data-section="${sectionIndex}"]`);
+    if (keyItem) {
+        keyItem.classList.add('active');
+        keyItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+}
+
+/**
+ * Activate a single highlight in read-only mode (Stage 1)
+ * Shows ONLY the clicked highlight's bubble, other highlights remain in preview state
+ * @param {HTMLElement} clickedHighlight - The specific highlight element that was clicked
+ * @param {string} highlightId - The highlight/citation ID
+ */
+function activateHighlightReadOnly(clickedHighlight, highlightId) {
+    // Don't remove preview from other highlights - they should stay visible
+    // Only add active state to the clicked highlight
+    
+    if (!clickedHighlight) {
+        // Fallback: find first highlight with this ID
+        clickedHighlight = document.querySelector(`.essay-highlight[data-highlight="${highlightId}"]`);
+    }
+    
+    if (!clickedHighlight) return;
+    
+    const sectionIndex = parseInt(clickedHighlight.getAttribute('data-section') || '0', 10);
+    const colorName = getCriterionColorName(sectionIndex);
+    const encodedComment = clickedHighlight.getAttribute('data-comment-encoded');
+    
+    // Add active state to just this highlight
+    clickedHighlight.classList.add('active', `highlight-${colorName}`);
+    
+    // Show bubble with comment (read-only) for just this highlight
+    if (encodedComment) {
+        const bubble = createBubbleReadOnly(clickedHighlight, highlightId, sectionIndex, encodedComment);
+        positionBubble(bubble, clickedHighlight);
+    }
+    
+    clickedHighlight.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+/**
+ * Create a read-only bubble element for Stage 1 (no editing, no delete button)
  * @param {HTMLElement} highlight - The highlight element
  * @param {string} highlightId - Citation ID
- * @param {string} type - Highlight type
+ * @param {number} sectionIndex - Section index for color
  * @param {string} encodedComment - Base64 encoded comment
  * @returns {HTMLElement} - The bubble element
  */
-function createBubble(highlight, highlightId, type, encodedComment) {
+function createBubbleReadOnly(highlight, highlightId, sectionIndex, encodedComment) {
     const bubble = document.createElement('div');
+    const colorName = getCriterionColorName(sectionIndex);
     
-    let bubbleClass = 'bubble-yellow';
-    if (type === 'green') bubbleClass = 'bubble-green';
+    bubble.className = `highlight-bubble bubble-${colorName} bubble-readonly`;
+    bubble.dataset.citeId = highlightId;
     
-    bubble.className = `highlight-bubble ${bubbleClass}`;
+    const decodedString = decodeBase64(encodedComment);
+    
+    // Create non-editable bubble text
+    const bubbleText = document.createElement('span');
+    bubbleText.className = 'bubble-text';
+    bubbleText.textContent = decodedString;
+    
+    bubble.appendChild(bubbleText);
+    highlight.appendChild(bubble);
+    
+    return bubble;
+}
+
+/**
+ * Create a bubble element for a highlight
+ * @param {HTMLElement} highlight - The highlight element
+ * @param {string} highlightId - Citation ID
+ * @param {number} sectionIndex - Section index for color
+ * @param {string} encodedComment - Base64 encoded comment
+ * @returns {HTMLElement} - The bubble element
+ */
+function createBubble(highlight, highlightId, sectionIndex, encodedComment) {
+    const bubble = document.createElement('div');
+    const colorName = getCriterionColorName(sectionIndex);
+    
+    bubble.className = `highlight-bubble bubble-${colorName}`;
     bubble.dataset.citeId = highlightId;
     
     const decodedString = decodeBase64(encodedComment);
@@ -250,7 +334,9 @@ export function deactivateHighlight(skipPreview = false) {
     exitSelectionMode();
     
     document.querySelectorAll('.essay-highlight').forEach(h => {
-        h.classList.remove('active', 'highlight-green', 'highlight-yellow', 'highlight-amber', 'preview');
+        // Remove active and all highlight-color classes
+        h.classList.remove('active', 'preview');
+        h.className = h.className.replace(/highlight-\w+/g, '').trim();
         const bubble = h.querySelector('.highlight-bubble');
         if (bubble) bubble.remove();
     });
@@ -260,12 +346,22 @@ export function deactivateHighlight(skipPreview = false) {
         applyPreviewHighlights();
     }
     
+    // Clear preview highlights in Stage 1 too
+    if (!skipPreview && !isFeedbackRevealed()) {
+        applyPreviewHighlights();
+    }
+    
     document.querySelectorAll('.citation-circle').forEach(c => {
         c.classList.remove('active');
     });
     
     document.querySelectorAll('.feedback-chip').forEach(chip => {
         chip.classList.remove('active');
+    });
+    
+    // Clear active key items (Stage 1)
+    document.querySelectorAll('.reading-key-item').forEach(item => {
+        item.classList.remove('active');
     });
     
     setActiveHighlight(null);

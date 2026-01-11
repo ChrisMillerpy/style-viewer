@@ -1,9 +1,10 @@
 /**
  * Essay Renderer Module
  * Handles rendering the essay text with highlight markers
+ * Colors are derived from criterion/section index, not stored in JSON
  */
 
-import { escapeRegex } from '../utils/helpers.js';
+import { escapeRegex, getCriterionColorName } from '../utils/helpers.js';
 
 // ============= HIGHLIGHT EXTRACTION =============
 
@@ -25,12 +26,11 @@ export function extractHighlightsFromFeedback(feedbackSections) {
                     hasNestedHighlights = true;
                     const pointId = `${sectionIndex}-${pointIndex}`;
                     
-                    // Map highlights, normalizing amber to yellow
+                    // Map highlights - color is derived from sectionIndex, not stored
                     const mappedHighlights = point.highlights.map(h => ({
                         text: h.text,
-                        // Type is now required on each highlight; normalize amber to yellow
-                        type: h.type === 'amber' ? 'yellow' : (h.type || 'yellow'),
-                        comment: h.comment
+                        comment: h.comment,
+                        sectionIndex: sectionIndex // Store section for color derivation
                     }));
                     
                     if (mappedHighlights.length > 0) {
@@ -61,8 +61,14 @@ export function renderEssayText(text, highlights) {
     // Add feedback highlights
     if (highlights && typeof highlights === 'object') {
         Object.entries(highlights).forEach(([id, highlightArray]) => {
+            // Extract section index from citeId (e.g., "0-1" -> sectionIndex 0)
+            const sectionIndex = parseInt(id.split('-')[0], 10);
             highlightArray.forEach(highlight => {
-                flatHighlights.push({ id, ...highlight });
+                flatHighlights.push({ 
+                    id, 
+                    sectionIndex: highlight.sectionIndex ?? sectionIndex,
+                    ...highlight 
+                });
             });
         });
     }
@@ -82,10 +88,10 @@ export function renderEssayText(text, highlights) {
                 commentAttr = `data-comment-encoded="${encodedComment}"`;
             }
             const userAddedClass = highlight.isUserAdded ? ' user-added' : '';
-            // Default to 'green' type if not specified
-            const highlightType = highlight.type || 'green';
+            // Color is derived from section index
+            const colorName = getCriterionColorName(highlight.sectionIndex);
             processedText = processedText.replace(regex, 
-                `<span class="essay-highlight${userAddedClass}" data-highlight="${highlight.id}" data-type="${highlightType}" ${commentAttr}>$1</span>`
+                `<span class="essay-highlight${userAddedClass}" data-highlight="${highlight.id}" data-section="${highlight.sectionIndex}" data-color="${colorName}" ${commentAttr}>$1</span>`
             );
         }
     });
@@ -105,31 +111,8 @@ export function renderEssayText(text, highlights) {
 export function applyPreviewHighlights() {
     const allHighlights = document.querySelectorAll('.essay-highlight');
     
-    // Group highlights by text content to detect conflicts
-    const highlightsByText = new Map();
+    // Simply add preview class to all highlights
     allHighlights.forEach(highlight => {
-        const text = highlight.textContent;
-        if (!highlightsByText.has(text)) {
-            highlightsByText.set(text, []);
-        }
-        highlightsByText.get(text).push(highlight);
-    });
-    
-    // Apply preview class, handling green priority for overlapping highlights
-    highlightsByText.forEach((highlights, text) => {
-        const hasGreen = highlights.some(h => h.getAttribute('data-type') === 'green');
-        const hasYellow = highlights.some(h => h.getAttribute('data-type') === 'yellow');
-        
-        highlights.forEach(highlight => {
-            if (hasGreen && hasYellow) {
-                // When same text has both types, only show green preview
-                if (highlight.getAttribute('data-type') === 'green') {
-                    highlight.classList.add('preview');
-                }
-            } else {
-                highlight.classList.add('preview');
-            }
-        });
+        highlight.classList.add('preview');
     });
 }
-

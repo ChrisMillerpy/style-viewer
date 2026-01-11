@@ -12,22 +12,22 @@
         {
           "text": "Good identification of key concepts",
           "highlights": [
-            { "text": "power", "comment": "Key concept", "type": "green" },
-            { "text": "hubris", "comment": "Key concept", "type": "green" },
-            { "text": "fate", "comment": "Key concept", "type": "green" },
-            { "text": "Gods", "comment": "Key concept - good to include divine power", "type": "green" }
+            { "text": "power", "comment": "Key concept" },
+            { "text": "hubris", "comment": "Key concept" },
+            { "text": "fate", "comment": "Key concept" },
+            { "text": "Gods", "comment": "Key concept - good to include divine power" }
           ]
         },
         {
           "text": "Develop concepts into full paragraphs",
           "highlights": [
-            { "text": "Sophocles demonstrates through the use of the chorus, how boosting ones confidence usually fulfils ones ego leading to hubris.", "comment": "This starts a body paragraph but doesn't develop it - need evidence and explanation", "type": "yellow" }
+            { "text": "Sophocles demonstrates through the use of the chorus, how boosting ones confidence usually fulfils ones ego leading to hubris.", "comment": "This starts a body paragraph but doesn't develop it - need evidence and explanation" }
           ]
         },
         {
           "text": "Essay is incomplete - need 2-3 body paragraphs",
           "highlights": [
-            { "text": "Sophocles demonstrates through the use of the chorus, how boosting ones confidence usually fulfils ones ego leading to hubris. \"Oh Oedipus, king of the Land, our greatest power!\" As a king during ancient athenian times, Oedipus showed how the king had power over his people, but the Omnipower of the Gods was still at the highest regard. This was shown as irrelevant to Oedipus as he believed that he himself had power like the Gods due to his hubris.", "comment": "Only body paragraph - very underdeveloped. Where are the other paragraphs?", "type": "yellow" }
+            { "text": "Sophocles demonstrates through the use of the chorus, how boosting ones confidence usually fulfils ones ego leading to hubris. \"Oh Oedipus, king of the Land, our greatest power!\" As a king during ancient athenian times, Oedipus showed how the king had power over his people, but the Omnipower of the Gods was still at the highest regard. This was shown as irrelevant to Oedipus as he believed that he himself had power like the Gods due to his hubris.", "comment": "Only body paragraph - very underdeveloped. Where are the other paragraphs?" }
           ]
         }
       ]
@@ -38,19 +38,19 @@
         {
           "text": "Good to mention the chorus",
           "highlights": [
-            { "text": "through the use of the chorus", "comment": "Good to reference chorus", "type": "green" }
+            { "text": "through the use of the chorus", "comment": "Good to reference chorus" }
           ]
         },
         {
           "text": "Explain how quotes demonstrate limits of power",
           "highlights": [
-            { "text": "\"Oh Oedipus, king of the Land, our greatest power!\"", "comment": "This is said by the Priest, not the chorus - and you need to explain HOW this shows limits of power", "type": "yellow" }
+            { "text": "\"Oh Oedipus, king of the Land, our greatest power!\"", "comment": "This is said by the Priest, not the chorus - and you need to explain HOW this shows limits of power" }
           ]
         },
         {
           "text": "Bring in your own quotes from the text",
           "highlights": [
-            { "text": "\"Oh Oedipus, king of the Land, our greatest power!\"", "comment": "Quote from question - bring in your OWN quotes to show understanding", "type": "yellow" }
+            { "text": "\"Oh Oedipus, king of the Land, our greatest power!\"", "comment": "Quote from question - bring in your OWN quotes to show understanding" }
           ]
         }
       ]
@@ -61,16 +61,16 @@
         {
           "text": "Check cause-effect logic",
           "highlights": [
-            { "text": "Exceeding your limits of power leads to hubris", "comment": "Backwards - hubris leads to exceeding limits, not the other way around", "type": "yellow" },
-            { "text": "Not knowing who yeilds the true power leads to ones fate", "comment": "Confusing - what do you mean by this?", "type": "yellow" },
-            { "text": "Ones fate shows they have no power", "comment": "Too absolute - can be argued more precisely", "type": "yellow" },
-            { "text": "boosting ones confidence usually fulfils ones ego leading to hubris", "comment": "Clunky - try: \"Oedipus' excessive pride (hubris) blinds him to the limits of his power\"", "type": "yellow" }
+            { "text": "Exceeding your limits of power leads to hubris", "comment": "Backwards - hubris leads to exceeding limits, not the other way around" },
+            { "text": "Not knowing who yeilds the true power leads to ones fate", "comment": "Confusing - what do you mean by this?" },
+            { "text": "Ones fate shows they have no power", "comment": "Too absolute - can be argued more precisely" },
+            { "text": "boosting ones confidence usually fulfils ones ego leading to hubris", "comment": "Clunky - try: \"Oedipus' excessive pride (hubris) blinds him to the limits of his power\"" }
           ]
         },
         {
           "text": "Fix spelling errors",
           "highlights": [
-            { "text": "yeilds", "comment": "*yields", "type": "yellow" }
+            { "text": "yeilds", "comment": "*yields" }
           ]
         }
       ]

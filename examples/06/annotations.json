@@ -12,34 +12,34 @@
         {
           "text": "Good thematic flavour with leadership",
           "highlights": [
-            { "text": "leadership is consumed by excessive pride", "comment": "Good thematic flavour", "type": "green" },
-            { "text": "When Oedipus is challenged for his leadership, he acts aggressively", "comment": "Good thematic flavour", "type": "green" },
-            { "text": "his poor leadership and selfish desires", "comment": "Good thematic flavour", "type": "green" }
+            { "text": "leadership is consumed by excessive pride", "comment": "Good thematic flavour" },
+            { "text": "When Oedipus is challenged for his leadership, he acts aggressively", "comment": "Good thematic flavour" },
+            { "text": "his poor leadership and selfish desires", "comment": "Good thematic flavour" }
           ]
         },
         {
           "text": "Leadership focus overshadows the question keywords",
           "highlights": [
-            { "text": "when leadership is consumed by excessive pride and control leaders fail to see the actions they need to take", "comment": "Unclear link to \"calmly\" or \"rationally\" - makes the whole paragraph feel focused on leadership but not the question", "type": "yellow" },
-            { "text": "Sophocles expands upon that when leaders act to calmly they are unable to make correct decisions", "comment": "Topic sentence about leadership and decision-making - where's the clear link to \"calmly and rationally\"?", "type": "yellow" },
-            { "text": "Sophocles persues that self-desires demonstrate the inability to act calmly leads to destruction and death", "comment": "Topic sentence about self-desires and destruction - needs clearer link to \"calmly and rationally\"", "type": "yellow" }
+            { "text": "when leadership is consumed by excessive pride and control leaders fail to see the actions they need to take", "comment": "Unclear link to \"calmly\" or \"rationally\" - makes the whole paragraph feel focused on leadership but not the question" },
+            { "text": "Sophocles expands upon that when leaders act to calmly they are unable to make correct decisions", "comment": "Topic sentence about leadership and decision-making - where's the clear link to \"calmly and rationally\"?" },
+            { "text": "Sophocles persues that self-desires demonstrate the inability to act calmly leads to destruction and death", "comment": "Topic sentence about self-desires and destruction - needs clearer link to \"calmly and rationally\"" }
           ]
         },
         {
           "text": "State a clear stance for \"Do you agree?\" questions",
           "highlights": [
-            { "text": "Oedipus' downfall highlights his lack of rationality as he fails to see things calmly.", "comment": "Paragraph 1: unsuccessful", "type": "yellow" },
-            { "text": "Sophocles expands upon that when leaders act to calmly they are unable to make correct decisions.", "comment": "Paragraph 2: unsuccessful", "type": "yellow" },
-            { "text": "Sophocles persues that self-desires demonstrate the inability to act calmly leads to destruction and death.", "comment": "Paragraph 3: unsuccessful - no nuance shown", "type": "yellow" }
+            { "text": "Oedipus' downfall highlights his lack of rationality as he fails to see things calmly.", "comment": "Paragraph 1: unsuccessful" },
+            { "text": "Sophocles expands upon that when leaders act to calmly they are unable to make correct decisions.", "comment": "Paragraph 2: unsuccessful" },
+            { "text": "Sophocles persues that self-desires demonstrate the inability to act calmly leads to destruction and death.", "comment": "Paragraph 3: unsuccessful - no nuance shown" }
           ]
         },
         {
           "text": "Distinguish \"seeing calmly/rationally\" from \"seeing truth\"",
           "highlights": [
-            { "text": "seek the truth", "comment": "Not \"calmly and rationally\"", "type": "yellow" },
-            { "text": "see the truth", "comment": "The question is about HOW they see, not WHAT they see", "type": "yellow" },
-            { "text": "bringing everything to light", "comment": "Focus on the manner of seeing, not the content", "type": "yellow" },
-            { "text": "willingness to seek the truth", "comment": "Tie this to being calm/rational or not", "type": "yellow" }
+            { "text": "seek the truth", "comment": "Not \"calmly and rationally\"" },
+            { "text": "see the truth", "comment": "The question is about HOW they see, not WHAT they see" },
+            { "text": "bringing everything to light", "comment": "Focus on the manner of seeing, not the content" },
+            { "text": "willingness to seek the truth", "comment": "Tie this to being calm/rational or not" }
           ]
         }
       ]
@@ -50,25 +50,25 @@
         {
           "text": "Great evidence weaving with multiple quotes",
           "highlights": [
-            { "text": "\"I'm ready to help, I'll do anything,\"", "comment": "Good quote", "type": "green" },
-            { "text": "\"don't harvest it, don't nurse it in your soil, root it out!\"", "comment": "Good quote from Creon", "type": "green" },
-            { "text": "\"you bear your burdens, I'll burden mine,\"", "comment": "Tiresias - could use this for successful attempt!", "type": "green" },
-            { "text": "\"It's all chance, chance rules our lives,\"", "comment": "Jocasta - another character for counterargument", "type": "green" }
+            { "text": "\"I'm ready to help, I'll do anything,\"", "comment": "Good quote" },
+            { "text": "\"don't harvest it, don't nurse it in your soil, root it out!\"", "comment": "Good quote from Creon" },
+            { "text": "\"you bear your burdens, I'll burden mine,\"", "comment": "Tiresias - could use this for successful attempt!" },
+            { "text": "\"It's all chance, chance rules our lives,\"", "comment": "Jocasta - another character for counterargument" }
           ]
         },
         {
           "text": "Unpack quotes more explicitly for \"calmly\" and \"rationally\"",
           "highlights": [
-            { "text": "\"as the same violent hand may murder me,\"", "comment": "How does this relate to calmly/rationally?", "type": "yellow" },
-            { "text": "\"I must bring what is dark to light\"", "comment": "About truth, but how is this calm or irrational?", "type": "yellow" }
+            { "text": "\"as the same violent hand may murder me,\"", "comment": "How does this relate to calmly/rationally?" },
+            { "text": "\"I must bring what is dark to light\"", "comment": "About truth, but how is this calm or irrational?" }
           ]
         },
         {
           "text": "Good character interactions - develop Tiresias more",
           "highlights": [
-            { "text": "dismissing all warnings from Tiresias", "comment": "Good interaction", "type": "green" },
-            { "text": "Tiresias acts rationally stating to Oedipus", "comment": "Perfect - Tiresias as successful example! You could dive into this with a whole paragraph", "type": "green" },
-            { "text": "warned by Jocasta", "comment": "Could develop Jocasta as another example of calm/rational", "type": "green" }
+            { "text": "dismissing all warnings from Tiresias", "comment": "Good interaction" },
+            { "text": "Tiresias acts rationally stating to Oedipus", "comment": "Perfect - Tiresias as successful example! You could dive into this with a whole paragraph" },
+            { "text": "warned by Jocasta", "comment": "Could develop Jocasta as another example of calm/rational" }
           ]
         }
       ]
@@ -83,10 +83,10 @@
         {
           "text": "Fix spelling errors",
           "highlights": [
-            { "text": "seffish", "comment": "*selfish", "type": "yellow" },
-            { "text": "persisience", "comment": "*persistent", "type": "yellow" },
-            { "text": "unsucessful", "comment": "*unsuccessful", "type": "yellow" },
-            { "text": "laching", "comment": "*lacking", "type": "yellow" }
+            { "text": "seffish", "comment": "*selfish" },
+            { "text": "persisience", "comment": "*persistent" },
+            { "text": "unsucessful", "comment": "*unsuccessful" },
+            { "text": "laching", "comment": "*lacking" }
           ]
         }
       ]

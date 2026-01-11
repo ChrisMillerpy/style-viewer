@@ -1,46 +1,43 @@
 /**
  * Example Loader Module
- * Handles loading examples and parsing markdown
+ * Handles loading examples and managing the 3-stage reveal workflow
+ * 
+ * Stage 1 (READING): Essay with highlights visible, sidebar placeholder
+ * Stage 2 (FEEDBACK): Feedback chips visible, can enter grades
+ * Stage 3 (COMPLETE): AI grades revealed
  */
 
 import { 
     getCurrentExample, setCurrentExample, setCurrentData, getCurrentData,
-    setActiveHighlight, setFeedbackRevealed, IS_LOCALHOST,
-    resetGradeState, initGradesFromData, setCriteriaBands,
-    DEV_MODE,
-    getTeacherPreRevealFinalGrade, getTeacherPreRevealSacGrade,
-    getPreRevealRubricBands, setCurrentSectionType
+    setActiveHighlight, IS_LOCALHOST, DEV_MODE, REVEAL_STAGE,
+    initGradesFromData, setCurrentSectionType, resetForNewExample,
+    getRevealStage, setRevealStage, getAiSuggestedFinalGrade, getAiSuggestedSacGrade
 } from '../state/appState.js';
 import { extractHighlightsFromFeedback, renderEssayText, applyPreviewHighlights } from './essayRenderer.js';
-import { renderFeedback } from './feedbackRenderer.js';
-import { renderGradeBar, setupGradeButtons, updateGradeComparisonOnReveal } from './gradeControls.js';
-import { setupCitationHandlers } from './citationHandlers.js';
+import { renderFeedback, renderFeedbackKey } from './feedbackRenderer.js';
+import { setupGradeButtons, updateGradeComparison } from './gradeControls.js';
+import { setupCitationHandlers, setupHighlightHandlersOnly } from './citationHandlers.js';
 import { 
-    saveTeacherInitial, initTeacherFinal, hasTeacherInitial,
-    getTeacherFinal, initTeacherFeedback, hasTeacherFeedback, getTeacherFeedback,
-    hasPreRevealData, getPreRevealGrades, getPreRevealRubricBands as getPreRevealRubricBandsFromStorage
+    saveRevealStage, getSavedRevealStage, hasRevealedFeedback,
+    initTeacherFeedback, getTeacherFeedback, hasTeacherFeedback, getTeacherGrades
 } from '../state/editState.js';
 
 // ============= MODULE STATE =============
 
-// Store essay text for re-rendering when switching between AI/teacher feedback
 let _currentEssayText = '';
 
 // ============= EXAMPLE SWITCHING =============
 
 /**
  * Switch to a different example
- * @param {string} exampleId - The example ID to switch to
  */
 export function switchExample(exampleId) {
     if (getCurrentExample() === exampleId) return;
     
     setCurrentExample(exampleId);
-    const autoReveal = IS_LOCALHOST && DEV_MODE;
-    setFeedbackRevealed(autoReveal); // In DEV_MODE on localhost, auto-reveal
+    resetForNewExample();
     updateExampleButtons();
     loadExample(exampleId);
-    hideFeedback();
 }
 
 /**
@@ -60,17 +57,14 @@ export function updateExampleButtons() {
 
 /**
  * Load an example's data
- * @param {string} exampleId - The example ID to load
  */
 export function loadExample(exampleId) {
     setCurrentData(null);
     
-    // Try loading new essay.json format first, fallback to essay.md
     Promise.all([
         fetch(`examples/${exampleId}/essay.json`)
             .then(r => {
                 if (r.ok) return r.json();
-                // Fallback to essay.md if essay.json doesn't exist
                 return fetch(`examples/${exampleId}/essay.md`).then(r => r.text());
             }),
         fetch(`examples/${exampleId}/annotations.json`).then(r => r.json())
@@ -78,12 +72,9 @@ export function loadExample(exampleId) {
     .then(([essayData, annotations]) => {
         setCurrentData(annotations);
         
-        // Check if we got JSON (new format) or text (old format)
         if (typeof essayData === 'object' && essayData !== null) {
-            // New JSON format
             renderEssayFromJson(exampleId, annotations, essayData);
         } else {
-            // Legacy markdown format
             fetchEssayAndRender(exampleId, annotations, essayData);
         }
     })
@@ -93,16 +84,10 @@ export function loadExample(exampleId) {
 }
 
 /**
- * Render with essay and annotations data (legacy markdown format)
- * @param {string} exampleId - Example ID
- * @param {Object} annotations - Annotation data
- * @param {string} markdown - Essay markdown
+ * Render with legacy markdown format
  */
 function fetchEssayAndRender(exampleId, annotations, markdown) {
-    // Legacy markdown format is always Section A
     setCurrentSectionType('A');
-    
-    // Hide stimulus panel for Section A
     hideStimulusPanel();
     
     if (!markdown) {
@@ -121,30 +106,20 @@ function fetchEssayAndRender(exampleId, annotations, markdown) {
 }
 
 /**
- * Render essay from new JSON format
- * @param {string} exampleId - Example ID
- * @param {Object} annotations - Annotation data
- * @param {Object} essayData - Essay JSON data { section, question?, stimulus?, essay }
+ * Render essay from JSON format
  */
 function renderEssayFromJson(exampleId, annotations, essayData) {
     const questionEl = document.getElementById('essay-question');
     const questionLabel = document.querySelector('#essay-scroll-area h3:first-child');
     
-    // Set section type in app state for rubric selection
     setCurrentSectionType(essayData.section || 'A');
     
     if (essayData.section === 'B') {
-        // Section B - Stimulus-based essay
         showStimulusPanel(essayData.stimulus);
-        
-        // Hide the question section for Section B
         if (questionLabel) questionLabel.style.display = 'none';
         if (questionEl) questionEl.style.display = 'none';
     } else {
-        // Section A - Question-based essay
         hideStimulusPanel();
-        
-        // Show the question section
         if (questionLabel) questionLabel.style.display = '';
         if (questionEl) {
             questionEl.style.display = '';
@@ -156,8 +131,7 @@ function renderEssayFromJson(exampleId, annotations, essayData) {
 }
 
 /**
- * Show the stimulus panel with the given image
- * @param {string} stimulusPath - Path to the stimulus image
+ * Show stimulus panel
  */
 function showStimulusPanel(stimulusPath) {
     const panel = document.getElementById('stimulus-panel');
@@ -169,16 +143,13 @@ function showStimulusPanel(stimulusPath) {
         panel.classList.remove('hidden');
         panel.classList.add('visible');
         
-        // Also update the main content layout
         const mainContent = document.getElementById('main-content');
-        if (mainContent) {
-            mainContent.classList.add('has-stimulus');
-        }
+        if (mainContent) mainContent.classList.add('has-stimulus');
     }
 }
 
 /**
- * Hide the stimulus panel
+ * Hide stimulus panel
  */
 function hideStimulusPanel() {
     const panel = document.getElementById('stimulus-panel');
@@ -187,13 +158,9 @@ function hideStimulusPanel() {
         panel.classList.remove('visible');
     }
     
-    // Reset main content layout
     const mainContent = document.getElementById('main-content');
-    if (mainContent) {
-        mainContent.classList.remove('has-stimulus');
-    }
+    if (mainContent) mainContent.classList.remove('has-stimulus');
     
-    // Show question section again
     const questionEl = document.getElementById('essay-question');
     const questionLabel = document.querySelector('#essay-scroll-area h3:first-child');
     if (questionLabel) questionLabel.style.display = '';
@@ -201,19 +168,15 @@ function hideStimulusPanel() {
 }
 
 /**
- * Toggle the stimulus panel expanded/collapsed state
+ * Toggle stimulus panel
  */
 export function toggleStimulusPanel() {
     const panel = document.getElementById('stimulus-panel');
-    if (panel) {
-        panel.classList.toggle('collapsed');
-    }
+    if (panel) panel.classList.toggle('collapsed');
 }
 
 /**
- * Parse essay markdown file
- * @param {string} markdown - Raw markdown content
- * @returns {Object} - { question, essay }
+ * Parse essay markdown
  */
 export function parseEssayMarkdown(markdown) {
     const lines = markdown.split('\n');
@@ -247,217 +210,231 @@ export function parseEssayMarkdown(markdown) {
 // ============= CONTENT RENDERING =============
 
 /**
- * Check if source JSON has teacherFeedback (i.e., it's a reviewed export)
- */
-function hasSourceTeacherFeedback(data) {
-    return data.teacherFeedback && Array.isArray(data.teacherFeedback) && data.teacherFeedback.length > 0;
-}
-
-/**
- * Get the feedback to display from source data
- * Priority: teacherFeedback (if exists) > aiFeedback > feedback (legacy)
+ * Get the feedback source from data
  */
 function getSourceFeedback(data) {
-    if (hasSourceTeacherFeedback(data)) {
+    if (data.teacherFeedback && Array.isArray(data.teacherFeedback) && data.teacherFeedback.length > 0) {
         return data.teacherFeedback;
     }
     return data.aiFeedback || data.feedback || [];
 }
 
 /**
- * Render the current content
- * @param {string} essayText - Essay text
- * @param {Object} data - Annotation data
+ * Check if source has teacher feedback (reviewed export)
+ */
+function hasSourceTeacherFeedback(data) {
+    return data.teacherFeedback && Array.isArray(data.teacherFeedback) && data.teacherFeedback.length > 0;
+}
+
+/**
+ * Main content rendering
  */
 function renderContent(essayText, data) {
     setActiveHighlight(null);
-    
-    // Store essay text for later re-rendering
     _currentEssayText = essayText;
     
-    // Extract AI suggested grades from data
+    // Initialize AI grades from data
     initGradesFromData(data);
     
-    // Render grade bar
-    renderGradeBar();
-    
-    // Determine which feedback to use for highlights
-    // If source has teacherFeedback (reviewed export), use that
+    // Get feedback source
     const feedbackForHighlights = getSourceFeedback(data);
-    
-    // Extract highlights from the appropriate feedback
     const highlights = extractHighlightsFromFeedback(feedbackForHighlights) || data.highlights || {};
     
-    // Render essay
+    // Render essay with highlights
     renderEssayText(essayText, highlights);
     
-    // Render feedback (use source teacherFeedback if available)
-    renderFeedback(feedbackForHighlights, data.justification);
+    // Check for saved reveal stage or if this is a reviewed export
+    const savedStage = getSavedRevealStage();
+    const isReviewedExport = hasSourceTeacherFeedback(data);
+    
+    // DEV_MODE: Skip to Stage 3 immediately
+    if (IS_LOCALHOST && DEV_MODE) {
+        setRevealStage(REVEAL_STAGE.COMPLETE);
+        if (!hasTeacherFeedback()) {
+            initTeacherFeedback(feedbackForHighlights);
+        }
+        showFeedbackStage(feedbackForHighlights, data.justification);
+        showGradesStage();
+        return;
+    }
+    
+    // Reviewed export: Skip to Stage 3
+    if (isReviewedExport) {
+        setRevealStage(REVEAL_STAGE.COMPLETE);
+        if (!hasTeacherFeedback()) {
+            initTeacherFeedback(data.teacherFeedback);
+        }
+        showFeedbackStage(data.teacherFeedback, data.justification);
+        showGradesStage();
+        return;
+    }
+    
+    // Restore saved stage
+    if (savedStage >= REVEAL_STAGE.FEEDBACK) {
+        setRevealStage(savedStage);
+        if (!hasTeacherFeedback()) {
+            initTeacherFeedback(feedbackForHighlights);
+        }
+        const feedbackToShow = getTeacherFeedback() || feedbackForHighlights;
+        showFeedbackStage(feedbackToShow, data.justification);
+        
+        if (savedStage >= REVEAL_STAGE.COMPLETE) {
+            showGradesStage();
+        }
+        return;
+    }
+    
+    // Stage 1: Reading - show key with criterion colors
+    setRevealStage(REVEAL_STAGE.READING);
+    showReadingStage(feedbackForHighlights);
+    applyPreviewHighlights();
+}
+
+// ============= STAGE UI FUNCTIONS =============
+
+/**
+ * Show Stage 1: Reading UI
+ * Shows criterion key (colors + titles) but hides points
+ */
+function showReadingStage(feedbackSections) {
+    const essayScrollArea = document.getElementById('essay-scroll-area');
+    const feedbackPlaceholder = document.getElementById('feedback-placeholder');
+    const feedbackShown = document.getElementById('feedback-shown-state');
+    const sidebarHeader = document.getElementById('sidebar-header');
+    const revealSection = document.getElementById('reveal-feedback-section');
+    
+    // Mark as reading stage (non-interactive highlights)
+    if (essayScrollArea) {
+        essayScrollArea.classList.add('stage-reading');
+        essayScrollArea.classList.remove('stage-feedback');
+    }
+    
+    // Show the feedback shown state (with key), hide placeholder
+    if (feedbackPlaceholder) feedbackPlaceholder.classList.add('hidden');
+    if (feedbackShown) feedbackShown.classList.remove('hidden');
+    
+    // Hide export button in Stage 1
+    if (sidebarHeader) sidebarHeader.classList.add('hidden');
+    
+    // Render the criterion key with reveal button in sidebar
+    if (feedbackSections) {
+        renderFeedbackKey(feedbackSections);
+    }
+    
+    // Hide old reveal button at bottom of essay (now in sidebar)
+    if (revealSection) revealSection.classList.add('hidden');
+    
+    // Setup highlight click handlers for Stage 1
+    setupHighlightHandlersOnly();
+}
+
+/**
+ * Show Stage 2: Feedback UI
+ */
+function showFeedbackStage(feedbackSections, justification) {
+    const essayScrollArea = document.getElementById('essay-scroll-area');
+    const feedbackPlaceholder = document.getElementById('feedback-placeholder');
+    const feedbackShown = document.getElementById('feedback-shown-state');
+    const sidebarHeader = document.getElementById('sidebar-header');
+    const revealSection = document.getElementById('reveal-feedback-section');
+    
+    // Mark as feedback stage (interactive highlights)
+    if (essayScrollArea) {
+        essayScrollArea.classList.remove('stage-reading');
+        essayScrollArea.classList.add('stage-feedback');
+    }
+    
+    // Hide placeholder, show feedback
+    if (feedbackPlaceholder) feedbackPlaceholder.classList.add('hidden');
+    if (feedbackShown) feedbackShown.classList.remove('hidden');
+    
+    // Show export button header in Stage 2+
+    if (sidebarHeader) sidebarHeader.classList.remove('hidden');
+    
+    // Hide reveal button
+    if (revealSection) revealSection.classList.add('hidden');
+    
+    // Check if we're at Stage 2 (not yet Stage 3) - hide AI grades
+    const hideAiGrades = getRevealStage() < REVEAL_STAGE.COMPLETE;
+    
+    // Render feedback chips (now with section color indicators)
+    renderFeedback(feedbackSections, justification, { hideAiGrades });
     
     // Setup handlers
     setupCitationHandlers();
     setupGradeButtons();
     
-    // If source has teacherFeedback, this is a reviewed export - skip reveal flow
-    if (hasSourceTeacherFeedback(data)) {
-        setFeedbackRevealed(true);
-        
-        // Load teacher grades from source JSON if available
-        // This populates editState so rubric/grades display correctly
-        if (data.grades?.teacherFinal) {
-            const tf = data.grades.teacherFinal;
-            initTeacherFinal(tf.finalGrade, tf.sacGrade, tf.rubricBands || {});
-        }
-        if (data.grades?.teacherInitial) {
-            saveTeacherInitial(
-                data.grades.teacherInitial.finalGrade,
-                data.grades.teacherInitial.sacGrade,
-                data.grades.teacherInitial.rubricBands || {}
-            );
-        }
-        // Load teacher feedback into editState
-        initTeacherFeedback(data.teacherFeedback);
-        
-        document.getElementById('grade-bar').classList.add('hidden');
-        document.getElementById('feedback-sidebar').classList.add('revealed');
-        const essayScrollArea = document.getElementById('essay-scroll-area');
-        if (essayScrollArea) essayScrollArea.classList.remove('pre-reveal');
-        applyPreviewHighlights();
-        return;
-    }
-    
-    // Set initial pre-reveal state on essay (disables text selection interactions)
-    const essayScrollArea = document.getElementById('essay-scroll-area');
-    if (essayScrollArea) essayScrollArea.classList.add('pre-reveal');
-    
-    // Auto-reveal in DEV_MODE on localhost
-    if (IS_LOCALHOST && DEV_MODE) {
-        setFeedbackRevealed(true);
-        revealFeedback();
-        return;
-    }
-    
-    // Auto-reveal if teacher has already:
-    // 1. Submitted grades (teacherInitial/teacherFeedback exist) - they already clicked Reveal
-    // 2. OR entered pre-reveal data (grades/rubric) - they started but haven't clicked Reveal yet
-    if (hasTeacherInitial() || hasTeacherFeedback() || hasPreRevealData()) {
-        console.log('Auto-revealing: Teacher has existing data in localStorage');
-        
-        // If only pre-reveal data exists (not yet clicked Reveal), convert it to teacherInitial
-        if (!hasTeacherInitial() && hasPreRevealData()) {
-            const preRevealGrades = getPreRevealGrades();
-            const preRevealBands = getPreRevealRubricBandsFromStorage();
-            saveTeacherInitial(
-                preRevealGrades.finalGrade || null,
-                preRevealGrades.sacGrade || null,
-                preRevealBands
-            );
-            initTeacherFinal(
-                preRevealGrades.finalGrade || null,
-                preRevealGrades.sacGrade || null,
-                preRevealBands
-            );
-        }
-        
-        setFeedbackRevealed(true);
-        revealFeedback();
-    }
-}
-
-// ============= FEEDBACK VISIBILITY =============
-
-/**
- * Hide feedback and show reveal button
- */
-export function hideFeedback() {
-    if (IS_LOCALHOST && DEV_MODE) {
-        revealFeedback();
-        return;
-    }
-    
-    document.getElementById('grade-bar').classList.remove('hidden');
-    document.getElementById('feedback-sidebar').classList.remove('revealed');
-    
-    // Mark essay as pre-reveal (disables interactions via CSS)
-    const essayScrollArea = document.getElementById('essay-scroll-area');
-    if (essayScrollArea) essayScrollArea.classList.add('pre-reveal');
-    
-    resetGradeState();
-    
-    const finalInput = document.getElementById('grade-final-input');
-    const sacInput = document.getElementById('grade-sac-input');
-    if (finalInput) finalInput.value = '';
-    if (sacInput) sacInput.value = '';
-    
-    document.querySelectorAll('.essay-highlight').forEach(h => {
-        h.classList.remove('preview', 'active', 'highlight-green', 'highlight-yellow', 'highlight-amber');
-    });
-}
-
-/**
- * Show feedback and hide reveal button
- * 
- * In DEV_MODE: Edits modify AI feedback directly (for content curation)
- * In production: Creates teacher copy of feedback (for teacher simulation)
- */
-export function revealFeedback() {
-    setFeedbackRevealed(true);
-    
-    const currentData = getCurrentData();
-    const isDevMode = IS_LOCALHOST && DEV_MODE;
-    
-    // Get the AI feedback source (new format: aiFeedback, legacy: feedback)
-    const aiFeedbackSource = currentData?.aiFeedback || currentData?.feedback;
-    
-    // In production mode, capture teacher's initial grades
-    if (!isDevMode && !hasTeacherInitial()) {
-        const initialFinal = getTeacherPreRevealFinalGrade();
-        const initialSac = getTeacherPreRevealSacGrade();
-        const initialRubric = getPreRevealRubricBands();
-        
-        // Save teacher initial snapshot
-        saveTeacherInitial(initialFinal, initialSac, initialRubric);
-        
-        // Initialize teacher final as a copy of initial
-        initTeacherFinal(initialFinal, initialSac, initialRubric);
-    }
-    
-    // In production mode, create teacher feedback copy from AI feedback
-    // In DEV_MODE, skip this - edits go directly to currentData.feedback/aiFeedback
-    if (!isDevMode && !hasTeacherFeedback() && aiFeedbackSource) {
-        initTeacherFeedback(aiFeedbackSource);
-    }
-    
-    document.getElementById('grade-bar').classList.add('hidden');
-    document.getElementById('feedback-sidebar').classList.add('revealed');
-    
-    // Mark essay as revealed (enables interactions via CSS)
-    const essayScrollArea = document.getElementById('essay-scroll-area');
-    if (essayScrollArea) essayScrollArea.classList.remove('pre-reveal');
-    
-    // Determine which feedback to display
-    // DEV_MODE: Use AI feedback directly (edits modify it)
-    // Production: Use teacher's localStorage copy
-    const feedbackToDisplay = isDevMode 
-        ? aiFeedbackSource 
-        : (getTeacherFeedback() || aiFeedbackSource);
-    
-    if (feedbackToDisplay) {
-        // In production mode, re-render essay with teacher's highlights
-        if (!isDevMode) {
-            const highlights = extractHighlightsFromFeedback(feedbackToDisplay);
-            const essayContainer = document.getElementById('essay-content');
-            if (essayContainer && _currentEssayText) {
-                renderEssayText(_currentEssayText, highlights);
-            }
-        }
-        
-        renderFeedback(feedbackToDisplay, currentData?.justification);
-        setupCitationHandlers();
-        setupGradeButtons();  // Re-setup grade button handlers after re-render
-    }
-    
-    updateGradeComparisonOnReveal();
+    // Apply preview highlights
     applyPreviewHighlights();
 }
 
+/**
+ * Show Stage 3: AI Grades revealed
+ */
+function showGradesStage() {
+    // Show AI grade suggestions by adding 'revealed' class
+    const finalSuggestion = document.getElementById('edexia-final-suggestion');
+    const sacSuggestion = document.getElementById('edexia-sac-suggestion');
+    
+    if (finalSuggestion) finalSuggestion.classList.add('revealed');
+    if (sacSuggestion) sacSuggestion.classList.add('revealed');
+    
+    // Hide reveal AI buttons
+    const revealFinalBtn = document.getElementById('reveal-final-grade-btn');
+    const revealSacBtn = document.getElementById('reveal-sac-grade-btn');
+    
+    if (revealFinalBtn) revealFinalBtn.style.display = 'none';
+    if (revealSacBtn) revealSacBtn.style.display = 'none';
+    
+    // Update grade comparison colors
+    updateGradeComparison();
+}
+
+// ============= REVEAL ACTIONS =============
+
+/**
+ * Reveal feedback (Stage 1 → Stage 2)
+ */
+export function revealFeedback() {
+    if (getRevealStage() >= REVEAL_STAGE.FEEDBACK) return;
+    
+    setRevealStage(REVEAL_STAGE.FEEDBACK);
+    saveRevealStage(REVEAL_STAGE.FEEDBACK);
+    
+    const currentData = getCurrentData();
+    const aiFeedback = currentData?.aiFeedback || currentData?.feedback;
+    
+    // Initialize teacher feedback copy
+    if (!hasTeacherFeedback() && aiFeedback) {
+        initTeacherFeedback(aiFeedback);
+    }
+    
+    // Re-render essay with teacher's highlights
+    const feedbackToDisplay = getTeacherFeedback() || aiFeedback;
+    const highlights = extractHighlightsFromFeedback(feedbackToDisplay);
+    if (_currentEssayText) {
+        renderEssayText(_currentEssayText, highlights);
+    }
+    
+    // Show feedback UI
+    showFeedbackStage(feedbackToDisplay, currentData?.justification);
+}
+
+/**
+ * Reveal AI grades (Stage 2 → Stage 3)
+ */
+export function revealAiGrades() {
+    if (getRevealStage() >= REVEAL_STAGE.COMPLETE) return;
+    
+    setRevealStage(REVEAL_STAGE.COMPLETE);
+    saveRevealStage(REVEAL_STAGE.COMPLETE);
+    
+    showGradesStage();
+}
+
+/**
+ * Get current essay text (for re-rendering)
+ */
+export function getCurrentEssayText() {
+    return _currentEssayText;
+}

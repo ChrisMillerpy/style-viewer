@@ -1,12 +1,14 @@
 /**
  * Essay Feedback Viewer - Main Entry Point
  * 
- * This is the main application entry point that initializes all modules
- * and sets up the application.
+ * 3-Stage Reveal Workflow:
+ * - Stage 1 (READING): Essay with highlights visible, sidebar placeholder
+ * - Stage 2 (FEEDBACK): Feedback chips visible, can enter grades  
+ * - Stage 3 (COMPLETE): AI grades revealed
  */
 
-import { STORAGE_KEY, getCurrentExample, isFeedbackRevealed, IS_LOCALHOST } from './state/appState.js';
-import { loadStateFromStorage, saveStateToStorage } from './state/editState.js';
+import { STORAGE_KEY, getCurrentExample, isReadingStage, isFeedbackRevealed } from './state/appState.js';
+import { loadStateFromStorage } from './state/editState.js';
 import { loadExample, switchExample, updateExampleButtons, revealFeedback, toggleStimulusPanel } from './modules/exampleLoader.js';
 import { setupRubricModal } from './modules/rubricModal.js';
 import { attachScrollListener } from './modules/bubbles.js';
@@ -14,16 +16,13 @@ import { exportAnnotations } from './modules/export.js';
 
 // ============= INITIALIZATION =============
 
-/**
- * Initialize the application
- */
 function init() {
     // Load saved state from localStorage
     loadStateFromStorage();
     
     // Setup UI handlers
     setupExampleButtons();
-    setupExportImportButtons();
+    setupExportButton();
     setupResetButton();
     setupRubricModal();
     setupRevealHandler();
@@ -38,9 +37,6 @@ function init() {
 
 // ============= SETUP FUNCTIONS =============
 
-/**
- * Setup example button handlers
- */
 function setupExampleButtons() {
     document.querySelectorAll('.example-sidebar-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -50,19 +46,13 @@ function setupExampleButtons() {
     });
 }
 
-/**
- * Setup export button handler
- */
-function setupExportImportButtons() {
+function setupExportButton() {
     const exportBtn = document.getElementById('export-btn');
     if (exportBtn) {
         exportBtn.addEventListener('click', exportAnnotations);
     }
 }
 
-/**
- * Setup reset button
- */
 function setupResetButton() {
     const resetBtn = document.getElementById('reset-btn');
     const resetModal = document.getElementById('reset-modal');
@@ -95,7 +85,7 @@ function setupResetButton() {
  * Setup reveal feedback handler
  */
 function setupRevealHandler() {
-    // Reveal feedback button
+    // Reveal feedback button (at bottom of essay - legacy, now hidden)
     const revealBtn = document.getElementById('reveal-feedback-btn');
     if (revealBtn) {
         revealBtn.addEventListener('click', () => {
@@ -103,9 +93,16 @@ function setupRevealHandler() {
         });
     }
     
-    // Enter key to reveal feedback
+    // Listen for clicks on dynamically created sidebar reveal button
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('#reveal-feedback-btn-sidebar')) {
+            revealFeedback();
+        }
+    });
+    
+    // Enter key to reveal feedback (only in Stage 1)
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && !isFeedbackRevealed()) {
+        if (e.key === 'Enter' && isReadingStage()) {
             const isInputActive = document.activeElement.tagName === 'INPUT' || 
                                  document.activeElement.tagName === 'TEXTAREA' ||
                                  document.activeElement.isContentEditable;
@@ -119,16 +116,12 @@ function setupRevealHandler() {
     });
 }
 
-/**
- * Setup stimulus panel toggle
- */
 function setupStimulusToggle() {
     const toggleBtn = document.getElementById('stimulus-toggle');
     if (toggleBtn) {
         toggleBtn.addEventListener('click', toggleStimulusPanel);
     }
     
-    // Expand button - makes panel wider
     const expandBtn = document.getElementById('stimulus-expand');
     if (expandBtn) {
         expandBtn.addEventListener('click', () => {
@@ -140,7 +133,6 @@ function setupStimulusToggle() {
         });
     }
     
-    // Open in new tab button
     const openTabBtn = document.getElementById('stimulus-open-tab');
     if (openTabBtn) {
         openTabBtn.addEventListener('click', () => {
@@ -151,16 +143,13 @@ function setupStimulusToggle() {
         });
     }
     
-    // Also allow clicking on the stimulus image to open in new tab
     const stimulusImage = document.getElementById('stimulus-image');
     if (stimulusImage) {
         stimulusImage.addEventListener('click', (e) => {
             const panel = document.getElementById('stimulus-panel');
             if (panel && panel.classList.contains('collapsed')) {
-                // If collapsed, expand the panel
                 toggleStimulusPanel();
             } else {
-                // If expanded, open in new tab
                 if (stimulusImage.src) {
                     window.open(stimulusImage.src, '_blank');
                 }
@@ -168,7 +157,6 @@ function setupStimulusToggle() {
         });
     }
     
-    // Allow clicking on collapsed content area to open the panel
     const collapsedContent = document.querySelector('.stimulus-collapsed-content');
     if (collapsedContent) {
         collapsedContent.addEventListener('click', (e) => {
@@ -182,7 +170,6 @@ function setupStimulusToggle() {
 
 // ============= APP STARTUP =============
 
-// Initialize when DOM is ready
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
         init();
@@ -192,4 +179,3 @@ if (document.readyState === 'loading') {
     init();
     attachScrollListener();
 }
-

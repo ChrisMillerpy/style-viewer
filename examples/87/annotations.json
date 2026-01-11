@@ -12,31 +12,31 @@
         {
           "text": "Strong keyword use",
           "highlights": [
-            { "text": "rationality", "comment": "Good - using keyword from the question", "type": "green" },
-            { "text": "irrational thinking", "comment": "Good keyword variant", "type": "green" },
-            { "text": "act calmly and rationally", "comment": "Both keywords together - excellent", "type": "green" },
-            { "text": "acts irrationally", "comment": "Good keyword use", "type": "green" },
-            { "text": "see things rationally", "comment": "Using question language", "type": "green" }
+            { "text": "rationality", "comment": "Good - using keyword from the question" },
+            { "text": "irrational thinking", "comment": "Good keyword variant" },
+            { "text": "act calmly and rationally", "comment": "Both keywords together - excellent" },
+            { "text": "acts irrationally", "comment": "Good keyword use" },
+            { "text": "see things rationally", "comment": "Using question language" }
           ]
         },
         {
           "text": "Good success/failure coverage",
           "highlights": [
-            { "text": "Oedipus acts irrationally when acting out of emotion placing a curse on whoever killed the king", "comment": "Good - showing an UNSUCCESSFUL attempt to be calm/rational", "type": "green" },
-            { "text": "Sophocles idolises the ability to act calmly and rationally in the peak of crisis", "comment": "Good - showing what SUCCESS looks like", "type": "green" }
+            { "text": "Oedipus acts irrationally when acting out of emotion placing a curse on whoever killed the king", "comment": "Good - showing an UNSUCCESSFUL attempt to be calm/rational" },
+            { "text": "Sophocles idolises the ability to act calmly and rationally in the peak of crisis", "comment": "Good - showing what SUCCESS looks like" }
           ]
         },
         {
           "text": "Balance \"rationally\" with \"calmly\"",
           "highlights": [
-            { "text": "imbalance of ones rational", "comment": "You use \"rational\" here but no \"calmly\" in this whole paragraph. Balance both keywords!", "type": "yellow" },
-            { "text": "rational thinker when refusing to tell Oedipus", "comment": "Another use of \"rational\" - but where is \"calmly\"? The question asks about BOTH.", "type": "yellow" }
+            { "text": "imbalance of ones rational", "comment": "You use \"rational\" here but no \"calmly\" in this whole paragraph. Balance both keywords!" },
+            { "text": "rational thinker when refusing to tell Oedipus", "comment": "Another use of \"rational\" - but where is \"calmly\"? The question asks about BOTH." }
           ]
         },
         {
           "text": "State your stance in the intro",
           "highlights": [
-            { "text": "Explores various concepts of balance in forms or rationality", "comment": "State your stance! Try: \"I mostly agree - Oedipus fails to see things calmly, but Tiresias succeeds, so attempts are not always unsuccessful.\"", "type": "yellow" }
+            { "text": "Explores various concepts of balance in forms or rationality", "comment": "State your stance! Try: \"I mostly agree - Oedipus fails to see things calmly, but Tiresias succeeds, so attempts are not always unsuccessful.\"" }
           ]
         }
       ]
@@ -47,27 +47,27 @@
         {
           "text": "Good quote choice",
           "highlights": [
-            { "text": "\"I solved the riddle no-one else could\"", "comment": "Strong quote - directly shows Oedipus's hubris", "type": "green" }
+            { "text": "\"I solved the riddle no-one else could\"", "comment": "Strong quote - directly shows Oedipus's hubris" }
           ]
         },
         {
           "text": "Attempts analysis but needs depth",
           "highlights": [
-            { "text": "example of hubris", "comment": "Good - you correctly identify hubris as a key concept", "type": "green" },
-            { "text": "because he places himself on a pettelstool", "comment": "But explain WHY this connects to \"calmly and rationally\" from the question", "type": "yellow" }
+            { "text": "example of hubris", "comment": "Good - you correctly identify hubris as a key concept" },
+            { "text": "because he places himself on a pettelstool", "comment": "But explain WHY this connects to \"calmly and rationally\" from the question" }
           ]
         },
         {
           "text": "Name characters",
           "highlights": [
-            { "text": "the blind prophet is seen as a rational thinker", "comment": "Name the character! Write: \"Tiresias, the blind prophet...\"", "type": "yellow" }
+            { "text": "the blind prophet is seen as a rational thinker", "comment": "Name the character! Write: \"Tiresias, the blind prophet...\"" }
           ]
         },
         {
           "text": "Unpack quotes to show relevance",
           "highlights": [
-            { "text": "example of hubris because he places himself on a pettelstool", "comment": "Unpack more! WHY does hubris stop him seeing things \"calmly\" or \"rationally\"? Connect to the question.", "type": "yellow" },
-            { "text": "in hopes he will make an impact on Oedipuses inability to see things rationally", "comment": "Good insight - but explain HOW Tiresias tries to help. What does this show about seeing things \"calmly\"?", "type": "yellow" }
+            { "text": "example of hubris because he places himself on a pettelstool", "comment": "Unpack more! WHY does hubris stop him seeing things \"calmly\" or \"rationally\"? Connect to the question." },
+            { "text": "in hopes he will make an impact on Oedipuses inability to see things rationally", "comment": "Good insight - but explain HOW Tiresias tries to help. What does this show about seeing things \"calmly\"?" }
           ]
         }
       ]
@@ -78,28 +78,28 @@
         {
           "text": "Use clearer S-V-O structure",
           "highlights": [
-            { "text": "Oedipus the king a playwrite by Sophocles based in ancient greece", "comment": "Missing verb! Try: \"Oedipus the King is a play written by Sophocles, set in ancient Greece.\"", "type": "yellow" },
-            { "text": "Oedipus a leader a man of hubris", "comment": "Missing verb! Try: \"Oedipus is a leader and a man of hubris.\"", "type": "yellow" },
-            { "text": "In an attempt to free the people of Thebes from the curse.", "comment": "Sentence fragment - this needs to connect to the previous sentence or have its own verb.", "type": "yellow" },
-            { "text": "Further amplifying his hubris.", "comment": "Fragment! Connect to previous: \"...as king of Thebes, further amplifying his hubris.\"", "type": "yellow" }
+            { "text": "Oedipus the king a playwrite by Sophocles based in ancient greece", "comment": "Missing verb! Try: \"Oedipus the King is a play written by Sophocles, set in ancient Greece.\"" },
+            { "text": "Oedipus a leader a man of hubris", "comment": "Missing verb! Try: \"Oedipus is a leader and a man of hubris.\"" },
+            { "text": "In an attempt to free the people of Thebes from the curse.", "comment": "Sentence fragment - this needs to connect to the previous sentence or have its own verb." },
+            { "text": "Further amplifying his hubris.", "comment": "Fragment! Connect to previous: \"...as king of Thebes, further amplifying his hubris.\"" }
           ]
         },
         {
           "text": "Break up run-on sentences",
           "highlights": [
-            { "text": "It is seen as irrational because he desnt seek to find information about the killer before letting his hubris take over and wanting to be he hero once again and ironically his irrational thinking leads to the curse being placed on himself", "comment": "Too long! Break up: \"This is irrational because he doesn't seek information. His hubris takes over. Ironically, this leads to the curse falling on himself.\"", "type": "yellow" },
-            { "text": "the blind prophet is seen as a rational thinker when refusing to tell Oedipus about who the killer is in hopes he will make an impact on Oedipuses inability to see things rationally and acting out of support for the people not just himself", "comment": "Run-on! Try: \"The blind prophet refuses to reveal the killer. He hopes to help Oedipus see things rationally, acting for the people, not just himself.\"", "type": "yellow" }
+            { "text": "It is seen as irrational because he desnt seek to find information about the killer before letting his hubris take over and wanting to be he hero once again and ironically his irrational thinking leads to the curse being placed on himself", "comment": "Too long! Break up: \"This is irrational because he doesn't seek information. His hubris takes over. Ironically, this leads to the curse falling on himself.\"" },
+            { "text": "the blind prophet is seen as a rational thinker when refusing to tell Oedipus about who the killer is in hopes he will make an impact on Oedipuses inability to see things rationally and acting out of support for the people not just himself", "comment": "Run-on! Try: \"The blind prophet refuses to reveal the killer. He hopes to help Oedipus see things rationally, acting for the people, not just himself.\"" }
           ]
         },
         {
           "text": "Fix spelling errors",
           "highlights": [
-            { "text": "playwrite", "comment": "Spelling: playwright*", "type": "yellow" },
-            { "text": "pettelstool", "comment": "Spelling: pedestal*", "type": "yellow" },
-            { "text": "deministes", "comment": "Spelling: demonstrates*", "type": "yellow" },
-            { "text": "desnt", "comment": "Spelling: doesn't*", "type": "yellow" },
-            { "text": "ancient greece", "comment": "Capitalize: ancient Greece*", "type": "yellow" },
-            { "text": "Oedipuses", "comment": "Possessive: Oedipus's* or Oedipus'*", "type": "yellow" }
+            { "text": "playwrite", "comment": "Spelling: playwright*" },
+            { "text": "pettelstool", "comment": "Spelling: pedestal*" },
+            { "text": "deministes", "comment": "Spelling: demonstrates*" },
+            { "text": "desnt", "comment": "Spelling: doesn't*" },
+            { "text": "ancient greece", "comment": "Capitalize: ancient Greece*" },
+            { "text": "Oedipuses", "comment": "Possessive: Oedipus's* or Oedipus'*" }
           ]
         }
       ]

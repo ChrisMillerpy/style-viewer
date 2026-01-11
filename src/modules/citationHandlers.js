@@ -4,8 +4,7 @@
  */
 
 import { 
-    isFeedbackRevealed, areGlobalListenersAdded, setGlobalListenersAdded,
-    getCurrentHighlightColor
+    isFeedbackRevealed, areGlobalListenersAdded, setGlobalListenersAdded
 } from '../state/appState.js';
 import { markFeedbackDeleted, deleteCustomFeedback } from '../state/editState.js';
 import { toggleHighlight, deactivateHighlight, getSelectionModeChip } from './highlights.js';
@@ -16,8 +15,7 @@ import {
     addNewFeedbackChip,
     addToolbarHighlight,
     saveAnnotationToolbar,
-    getPendingHighlights,
-    setupHighlightColorSelector
+    getPendingHighlights
 } from './annotationToolbar.js';
 import { 
     setupSelectionPopover, 
@@ -30,7 +28,33 @@ import { addInlineAnnotation } from './citations.js';
 // ============= SETUP HANDLERS =============
 
 /**
- * Setup citation click handlers
+ * Setup highlight click handlers only (for Stage 1)
+ * This allows highlights to be clickable and show linked annotation before full reveal
+ */
+export function setupHighlightHandlersOnly() {
+    const highlights = document.querySelectorAll('.essay-highlight');
+    
+    highlights.forEach(highlight => {
+        // Remove any existing handler first
+        highlight.removeEventListener('click', highlight._clickHandler);
+        
+        // Create and store handler
+        highlight._clickHandler = (e) => {
+            const selectionModeChip = getSelectionModeChip();
+            if (isFeedbackRevealed() && (isToolbarActive() || selectionModeChip)) return;
+            e.stopPropagation();
+            e.preventDefault();
+            const highlightId = highlight.getAttribute('data-highlight');
+            // Pass the specific highlight element for Stage 1 (show only this one's bubble)
+            toggleHighlight(highlightId, null, highlight);
+        };
+        
+        highlight.addEventListener('click', highlight._clickHandler);
+    });
+}
+
+/**
+ * Setup citation click handlers (for Stage 2+)
  */
 export function setupCitationHandlers() {
     const citations = document.querySelectorAll('.citation-circle');
@@ -48,12 +72,13 @@ export function setupCitationHandlers() {
         });
     });
     
-    // Highlights in essay
+    // Highlights in essay - clickable in both Stage 1 and Stage 2+
     highlights.forEach(highlight => {
         highlight.addEventListener('click', (e) => {
-            if (!isFeedbackRevealed()) return; // Block interactions pre-reveal
+            // In Stage 1, allow clicking to show linked annotation
+            // In Stage 2+, also allow if not in selection mode
             const selectionModeChip = getSelectionModeChip();
-            if (isToolbarActive() || selectionModeChip) return;
+            if (isFeedbackRevealed() && (isToolbarActive() || selectionModeChip)) return;
             e.stopPropagation();
             e.preventDefault();
             const highlightId = highlight.getAttribute('data-highlight');
@@ -134,7 +159,6 @@ export function setupCitationHandlers() {
     // Setup global listeners once
     if (!areGlobalListenersAdded()) {
         setupGlobalListeners();
-        setupHighlightColorSelector();
         setGlobalListenersAdded(true);
     }
 }
@@ -338,18 +362,21 @@ function setupGlobalListeners() {
         
         // Toolbar mode
         if (isToolbarActive()) {
-            addToolbarHighlight(range.cloneRange(), selectedText);
+            // Get section from active chip for color
+            const activeChip = document.querySelector('.feedback-chip.active');
+            const sectionIndex = activeChip ? parseInt(activeChip.getAttribute('data-section') || '0', 10) : 0;
+            addToolbarHighlight(range.cloneRange(), selectedText, '', sectionIndex);
             return;
         }
         
         // Active chip mode - directly add inline annotation with editable bubble
-        // Uses the global highlight color (from the color selector)
+        // Color is based on the chip's criterion (section index)
         // Must have an active chip - no standalone annotations allowed
         const activeChip = document.querySelector('.feedback-chip.active');
         if (activeChip) {
             const citeId = activeChip.getAttribute('data-cite');
-            // Use global highlight color, not the chip's original type
-            addInlineAnnotation(range.cloneRange(), selectedText, citeId);
+            const sectionIndex = parseInt(activeChip.getAttribute('data-section') || '0', 10);
+            addInlineAnnotation(range.cloneRange(), selectedText, citeId, sectionIndex);
         }
         // If no active chip, do nothing - user must click a point first
     });

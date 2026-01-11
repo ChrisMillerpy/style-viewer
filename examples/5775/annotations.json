@@ -12,14 +12,14 @@
         {
           "text": "Consistent authorial intent",
           "highlights": [
-            { "text": "Sophocles prompts the readers and viewers", "comment": "Good - focusing on what Sophocles wants the audience to do", "type": "green" },
-            { "text": "This play serves as a didactic teaching", "comment": "Strong authorial purpose framing", "type": "green" }
+            { "text": "Sophocles prompts the readers and viewers", "comment": "Good - focusing on what Sophocles wants the audience to do" },
+            { "text": "This play serves as a didactic teaching", "comment": "Strong authorial purpose framing" }
           ]
         },
         {
           "text": "Strong intro with context",
           "highlights": [
-            { "text": "Amidst the Pelopponesian war that saw a sophist movement away from the ancient gods", "comment": "Excellent historical context relevant to themes", "type": "green" }
+            { "text": "Amidst the Pelopponesian war that saw a sophist movement away from the ancient gods", "comment": "Excellent historical context relevant to themes" }
           ]
         }
       ]
@@ -30,15 +30,15 @@
         {
           "text": "Good literary devices",
           "highlights": [
-            { "text": "the employment of a FOIL character Creon", "comment": "Good identification of foil", "type": "green" },
-            { "text": "The motif of blindness", "comment": "Appropriate motif identification", "type": "green" },
-            { "text": "adds dramatic irony, as the readers have context that the characters don't possess", "comment": "Good understanding of dramatic irony", "type": "green" }
+            { "text": "the employment of a FOIL character Creon", "comment": "Good identification of foil" },
+            { "text": "The motif of blindness", "comment": "Appropriate motif identification" },
+            { "text": "adds dramatic irony, as the readers have context that the characters don't possess", "comment": "Good understanding of dramatic irony" }
           ]
         },
         {
           "text": "Evidence feels distracted",
           "highlights": [
-            { "text": "\"O triple roads, it all comes back\". The employment of the blind prophet and motif of crossroads, serve to diminish the leaders power", "comment": "Lists techniques rather than building toward your argument", "type": "yellow" }
+            { "text": "\"O triple roads, it all comes back\". The employment of the blind prophet and motif of crossroads, serve to diminish the leaders power", "comment": "Lists techniques rather than building toward your argument" }
           ]
         }
       ]
@@ -49,15 +49,15 @@
         {
           "text": "Vocabulary errors",
           "highlights": [
-            { "text": "epanatheology", "comment": "Did you mean 'epanalepsis'? This word doesn't exist", "type": "yellow" },
-            { "text": "Apon increasing attempts", "comment": "Spelling: Upon*", "type": "yellow" }
+            { "text": "epanatheology", "comment": "Did you mean 'epanalepsis'? This word doesn't exist" },
+            { "text": "Apon increasing attempts", "comment": "Spelling: Upon*" }
           ]
         },
         {
           "text": "Clunky syntax",
           "highlights": [
-            { "text": "Sophocles implementation of a paradox within the characters, aids the readership", "comment": "Try: 'Sophocles's use of paradox helps readers...'", "type": "yellow" },
-            { "text": "The exhibition of a leaders pride is established early", "comment": "Try: 'Oedipus's pride is established early when he...'", "type": "yellow" }
+            { "text": "Sophocles implementation of a paradox within the characters, aids the readership", "comment": "Try: 'Sophocles's use of paradox helps readers...'" },
+            { "text": "The exhibition of a leaders pride is established early", "comment": "Try: 'Oedipus's pride is established early when he...'" }
           ]
         }
       ]

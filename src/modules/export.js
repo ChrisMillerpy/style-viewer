@@ -1,8 +1,6 @@
 /**
  * Export Module
- * 
- * DEV_MODE: Exports just the feedback (to update source JSON)
- * Production: Exports both aiFeedback and teacherFeedback (for analysis)
+ * Exports feedback data as JSON
  */
 
 import { 
@@ -14,8 +12,7 @@ import {
     IS_LOCALHOST
 } from '../state/appState.js';
 import { 
-    getTeacherInitial, 
-    getTeacherFinal,
+    getTeacherGrades,
     getTeacherFeedback
 } from '../state/editState.js';
 
@@ -39,29 +36,25 @@ export function exportAnnotations() {
     let filename;
     
     if (isDevMode()) {
-        // DEV_MODE: Export in new format (to update source annotations.json)
-        // Uses currentData.feedback which is the live-edited version in DEV_MODE
+        // DEV_MODE: Export for updating source JSON
         exportData = {
             id: currentData.id || currentExample,
             grades: {
                 aiSuggested: {
                     finalGrade: getAiSuggestedFinalGrade(),
                     sacGrade: getAiSuggestedSacGrade()
-                },
-                teacherInitial: null,
-                teacherFinal: null
+                }
             },
             aiFeedback: currentData.feedback || currentData.aiFeedback || [],
-            teacherFeedback: null,
             _exportedAt: new Date().toISOString(),
             _devModeExport: true
         };
         filename = `${currentExample}-annotations.json`;
         console.log('DEV_MODE: Copy to examples/' + currentExample + '/annotations.json');
     } else {
-        // Production: Export both versions for analysis
-        // Support both new format (aiFeedback) and legacy format (feedback)
+        // Production: Export both AI and teacher versions
         const originalAiFeedback = currentData.aiFeedback || currentData.feedback || [];
+        const teacherGrades = getTeacherGrades();
         
         exportData = {
             id: currentData.id || currentExample,
@@ -70,11 +63,10 @@ export function exportAnnotations() {
                     finalGrade: getAiSuggestedFinalGrade(),
                     sacGrade: getAiSuggestedSacGrade()
                 },
-                teacherInitial: getTeacherInitial() || {
-                    finalGrade: null, sacGrade: null, rubricBands: {}, timestamp: null
-                },
-                teacherFinal: getTeacherFinal() || {
-                    finalGrade: null, sacGrade: null, rubricBands: {}, timestamp: null
+                teacher: teacherGrades || {
+                    finalGrade: null,
+                    sacGrade: null,
+                    rubricBands: {}
                 }
             },
             aiFeedback: originalAiFeedback,

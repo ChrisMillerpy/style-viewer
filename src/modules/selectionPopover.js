@@ -1,23 +1,24 @@
 /**
  * Selection Popover Module
  * Handles the popover for adding annotations via text selection
+ * Colors are derived from criterion/section index - no manual color selection
  */
 
-import { getCurrentData, isFeedbackRevealed, getCurrentHighlightColor, setCurrentHighlightColor } from '../state/appState.js';
-import { saveCitationAdd, saveCustomFeedback, editState } from '../state/editState.js';
+import { getCurrentData, isFeedbackRevealed } from '../state/appState.js';
+import { saveCitationAdd, saveCustomFeedback } from '../state/editState.js';
 import { toggleHighlight, deactivateHighlight } from './highlights.js';
 import { renderFeedback } from './feedbackRenderer.js';
 import { setupCitationHandlers } from './citationHandlers.js';
 import { setupGradeButtons } from './gradeControls.js';
 import { applyPreviewHighlights } from './essayRenderer.js';
 import { addCitationHighlight } from './citations.js';
+import { getCriterionColorName } from '../utils/helpers.js';
 
 // ============= MODULE STATE =============
 
 let pendingSelectionRange = null;
 let pendingSelectionText = null;
 let selectedCriterionIndex = null;
-let selectedAnnotationType = 'yellow';
 let selectionPopoverOpen = false;
 let pendingSelectionHighlight = null;
 let selectionPopoverSetup = false;
@@ -50,27 +51,6 @@ export function setupSelectionPopover() {
     if (addBtn) {
         addBtn.addEventListener('click', confirmSelectionPopover);
     }
-    
-    // Type buttons - sync with global highlight color
-    const typeButtons = popover.querySelectorAll('.type-btn');
-    typeButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            typeButtons.forEach(b => b.classList.remove('selected'));
-            btn.classList.add('selected');
-            const newType = btn.getAttribute('data-type');
-            selectedAnnotationType = newType;
-            // Also update global highlight color
-            setCurrentHighlightColor(newType);
-            
-            // Sync the header color selector buttons
-            const headerSelector = document.getElementById('highlight-color-selector');
-            if (headerSelector) {
-                headerSelector.querySelectorAll('.highlight-color-btn').forEach(hBtn => {
-                    hBtn.classList.toggle('selected', hBtn.getAttribute('data-color') === newType);
-                });
-            }
-        });
-    });
 }
 
 // ============= SHOW POPOVER =============
@@ -101,13 +81,12 @@ export function showSelectionPopover(range, selectedText) {
     pendingSelectionRange = range.cloneRange();
     pendingSelectionText = selectedText;
     
-    // Create preview highlight
+    // Create preview highlight (neutral color until criterion is selected)
     try {
         removePendingSelectionHighlight();
         
         const previewSpan = document.createElement('span');
-        const previewColor = getCurrentHighlightColor();
-        previewSpan.className = `essay-highlight selection-preview active highlight-${previewColor}`;
+        previewSpan.className = 'essay-highlight selection-preview active';
         
         try {
             range.surroundContents(previewSpan);
@@ -128,13 +107,6 @@ export function showSelectionPopover(range, selectedText) {
     
     // Populate criterion buttons
     populateCriterionButtons();
-    
-    // Sync type selection with global highlight color
-    selectedAnnotationType = getCurrentHighlightColor();
-    const typeButtons = popover.querySelectorAll('.type-btn');
-    typeButtons.forEach(btn => {
-        btn.classList.toggle('selected', btn.getAttribute('data-type') === selectedAnnotationType);
-    });
     
     // Position popover
     let lastRect;
@@ -180,24 +152,27 @@ export function showSelectionPopover(range, selectedText) {
  * @param {Range} range - Selection range
  * @param {string} selectedText - Selected text
  * @param {string} citeId - Citation ID
- * @param {string} citeType - Citation type
  */
-export function showSelectionPopoverForExisting(range, selectedText, citeId, citeType) {
+export function showSelectionPopoverForExisting(range, selectedText, citeId) {
     if (!isFeedbackRevealed() || selectionPopoverOpen) return;
     
     const popover = document.getElementById('selection-popover');
     if (!popover) return;
     
+    // Get section index from citeId for color
+    const sectionIndex = parseInt(citeId.split('-')[0], 10);
+    const colorName = getCriterionColorName(sectionIndex);
+    
     pendingSelectionRange = range.cloneRange();
     pendingSelectionText = selectedText;
-    addingToExistingChip = { citeId, type: citeType };
+    addingToExistingChip = { citeId, sectionIndex };
     
-    // Create preview highlight
+    // Create preview highlight with criterion color
     try {
         removePendingSelectionHighlight();
         
         const previewSpan = document.createElement('span');
-        previewSpan.className = 'essay-highlight selection-preview';
+        previewSpan.className = `essay-highlight selection-preview highlight-${colorName}`;
         
         try {
             range.surroundContents(previewSpan);
@@ -217,16 +192,9 @@ export function showSelectionPopoverForExisting(range, selectedText, citeId, cit
     const title = popover.querySelector('.selection-popover-title');
     if (title) title.textContent = 'Link highlight';
     
-    // Hide criterion section
+    // Hide criterion section (already adding to existing chip)
     const criterionSection = document.getElementById('criterion-section');
     if (criterionSection) criterionSection.style.display = 'none';
-    
-    // Set type to match chip
-    selectedAnnotationType = citeType;
-    const typeButtons = popover.querySelectorAll('.type-btn');
-    typeButtons.forEach(btn => {
-        btn.classList.toggle('selected', btn.getAttribute('data-type') === citeType);
-    });
     
     // Position popover
     let lastRect;
@@ -259,7 +227,7 @@ export function showSelectionPopoverForExisting(range, selectedText, citeId, cit
     popover.style.left = `${left}px`;
     popover.style.top = `${top}px`;
     
-    // Enable add button
+    // Enable add button (we already know which chip)
     const addBtn = document.getElementById('selection-popover-add');
     if (addBtn) {
         addBtn.disabled = false;
@@ -331,8 +299,10 @@ function populateCriterionButtons() {
     currentData.feedback.forEach((section, index) => {
         if (!section.points) return;
         
+        const colorName = getCriterionColorName(index);
+        
         const btn = document.createElement('button');
-        btn.className = 'criterion-btn';
+        btn.className = `criterion-btn criterion-btn-${colorName}`;
         btn.textContent = section.title || `Section ${index + 1}`;
         btn.setAttribute('data-section', index);
         
@@ -340,6 +310,14 @@ function populateCriterionButtons() {
             container.querySelectorAll('.criterion-btn').forEach(b => b.classList.remove('selected'));
             btn.classList.add('selected');
             selectedCriterionIndex = index;
+            
+            // Update preview highlight color
+            if (pendingSelectionHighlight) {
+                // Remove old color classes
+                pendingSelectionHighlight.className = pendingSelectionHighlight.className.replace(/highlight-\w+/g, '').trim();
+                pendingSelectionHighlight.classList.add(`highlight-${colorName}`);
+            }
+            
             updateAddButtonState();
         });
         
@@ -373,7 +351,8 @@ export function confirmSelectionPopover() {
     
     // Mode 1: Adding to existing chip
     if (addingToExistingChip) {
-        const { citeId, type } = addingToExistingChip;
+        const { citeId, sectionIndex } = addingToExistingChip;
+        const colorName = getCriterionColorName(sectionIndex);
         
         // Remove preview highlight
         if (pendingSelectionHighlight && pendingSelectionHighlight.parentNode) {
@@ -399,7 +378,7 @@ export function confirmSelectionPopover() {
                         const newRange = document.createRange();
                         newRange.setStart(node, idx);
                         newRange.setEnd(node, idx + pendingSelectionText.length);
-                        addCitationHighlight(newRange, citeId, selectedAnnotationType, comment);
+                        addCitationHighlight(newRange, citeId, comment);
                         found = true;
                     }
                 }
@@ -407,7 +386,7 @@ export function confirmSelectionPopover() {
         }
         
         if (pendingSelectionText) {
-            saveCitationAdd(citeId, pendingSelectionText, selectedAnnotationType, comment);
+            saveCitationAdd(citeId, pendingSelectionText, comment);
         }
         
         hideSelectionPopover();
@@ -426,16 +405,18 @@ export function confirmSelectionPopover() {
     
     const newPointIndex = section.points.length;
     const citeId = `${selectedCriterionIndex}-${newPointIndex}`;
+    const colorName = getCriterionColorName(selectedCriterionIndex);
     
     const displayText = comment || 
         (pendingSelectionText ? `"${pendingSelectionText.substring(0, 40)}${pendingSelectionText.length > 40 ? '...' : ''}"` : 'New feedback');
     
     // Convert preview to permanent highlight
     if (pendingSelectionHighlight && pendingSelectionHighlight.parentNode) {
-        pendingSelectionHighlight.className = 'essay-highlight user-added';
+        pendingSelectionHighlight.className = `essay-highlight user-added highlight-${colorName}`;
         pendingSelectionHighlight.classList.remove('selection-preview');
         pendingSelectionHighlight.setAttribute('data-highlight', citeId);
-        pendingSelectionHighlight.setAttribute('data-type', selectedAnnotationType);
+        pendingSelectionHighlight.setAttribute('data-section', selectedCriterionIndex);
+        pendingSelectionHighlight.setAttribute('data-color', colorName);
         
         const highlightSpan = pendingSelectionHighlight;
         highlightSpan.addEventListener('click', (e) => {
@@ -454,10 +435,10 @@ export function confirmSelectionPopover() {
     }
     
     // Track in edit state
-    saveCustomFeedback(selectedCriterionIndex, citeId, displayText, selectedAnnotationType);
+    saveCustomFeedback(selectedCriterionIndex, citeId, displayText);
     
     if (pendingSelectionText) {
-        saveCitationAdd(citeId, pendingSelectionText, selectedAnnotationType, comment);
+        saveCitationAdd(citeId, pendingSelectionText, comment);
     }
     
     // Re-render
@@ -468,4 +449,3 @@ export function confirmSelectionPopover() {
     hideSelectionPopover();
     setTimeout(() => toggleHighlight(citeId), 100);
 }
-
