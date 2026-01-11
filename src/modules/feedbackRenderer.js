@@ -126,35 +126,30 @@ export function renderFeedback(feedbackSections, justification) {
     
     let html = '';
     
-    // Render dual grade comparison UI at the top
+    // Render dual grade comparison UI at the top (matching pre-reveal purple box style)
     html += '<div class="grade-row dual">';
     
-    // Grade /10
-    html += '<div class="grade-block">';
-    html += '<div class="grade-controls">';
-    html += '<button id="grade-final-down" class="grade-btn">−</button>';
-    html += '<div class="grade-value-wrapper">';
-    html += `<span id="grade-final-display" class="grade-value">${teacherFinal}</span>`;
-    html += '<span class="grade-max">/10</span>';
+    // Grade /10 with rubric link - uses same purple box design as pre-reveal
+    html += '<div class="grade-block-unified">';
+    html += '<button id="grade-final-down" class="grade-btn-unified">−</button>';
+    html += '<div class="grade-center-wrapper">';
+    html += `<span id="grade-final-display" class="grade-display">${teacherFinal}</span>`;
+    html += '<span class="grade-input-max">/10</span>';
+    html += '<button id="rubric-btn-final" class="rubric-link-overlay">View rubric →</button>';
     html += '</div>';
-    html += '<button id="grade-final-up" class="grade-btn">+</button>';
-    html += '</div>';
+    html += '<button id="grade-final-up" class="grade-btn-unified">+</button>';
     html += `<span class="edexia-suggestion diff-match has-tooltip" id="edexia-final-suggestion" data-tooltip="Predicted AI Grade">✨${aiSuggestedFinal}</span>`;
     html += '</div>';
     
-    // Grade /40 with rubric link
-    html += '<div class="grade-block">';
-    html += '<div class="grade-controls-wrapper">';
-    html += '<div class="grade-controls">';
-    html += '<button id="grade-sac-down" class="grade-btn">−</button>';
-    html += '<div class="grade-value-wrapper">';
-    html += `<span id="grade-sac-display" class="grade-value">${teacherSac}</span>`;
-    html += '<span class="grade-max">/40</span>';
+    // Grade /40 with rubric link - uses same purple box design
+    html += '<div class="grade-block-unified">';
+    html += '<button id="grade-sac-down" class="grade-btn-unified">−</button>';
+    html += '<div class="grade-center-wrapper">';
+    html += `<span id="grade-sac-display" class="grade-display">${teacherSac}</span>`;
+    html += '<span class="grade-input-max">/40</span>';
+    html += '<button id="rubric-btn" class="rubric-link-overlay">View rubric →</button>';
     html += '</div>';
-    html += '<button id="grade-sac-up" class="grade-btn">+</button>';
-    html += '</div>';
-    html += '<button id="rubric-btn" class="rubric-link">View rubric →</button>';
-    html += '</div>';
+    html += '<button id="grade-sac-up" class="grade-btn-unified">+</button>';
     html += `<span class="edexia-suggestion diff-match has-tooltip" id="edexia-sac-suggestion" data-tooltip="Predicted AI Grade">✨${aiSuggestedSac}</span>`;
     html += '</div>';
     

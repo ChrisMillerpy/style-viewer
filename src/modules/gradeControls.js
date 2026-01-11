@@ -17,7 +17,7 @@ import {
 import { 
     saveTeacherFinalGrade, getTeacherFinalGrade, getTeacherFinal
 } from '../state/editState.js';
-import { openRubricModal } from './rubricModal.js';
+import { openRubricModal, openSacRubricModal, openFinalRubricModal } from './rubricModal.js';
 
 // ============= GRADE BAR (PRE-REVEAL) =============
 
@@ -37,21 +37,26 @@ export function renderGradeBar() {
     
     let html = '';
     
-    // Grade input (/10)
+    // Grade input (/10) with rubric link
     html += '<div class="grade-input-group">';
-    html += '<div class="grade-input-wrapper">';
+    html += '<div class="grade-input-wrapper grade-input-wrapper--with-rubric">';
+    html += '<div class="grade-input-row">';
     html += `<input type="text" class="grade-input" id="grade-final-input" placeholder="—" maxlength="2" value="${finalValue}">`;
     html += '<span class="grade-input-max">/10</span>';
     html += '</div>';
+    html += '<button id="rubric-btn-final-prereview" class="rubric-link">View rubric →</button>';
+    html += '</div>';
     html += '</div>';
     
-    // Grade input (/40) with rubric link below
-    html += '<div class="grade-input-group grade-input-group--with-rubric">';
-    html += '<div class="grade-input-wrapper">';
+    // Grade input (/40) with rubric link inside
+    html += '<div class="grade-input-group">';
+    html += '<div class="grade-input-wrapper grade-input-wrapper--with-rubric">';
+    html += '<div class="grade-input-row">';
     html += `<input type="text" class="grade-input" id="grade-sac-input" placeholder="—" maxlength="2" value="${sacValue}">`;
     html += '<span class="grade-input-max">/40</span>';
     html += '</div>';
     html += '<button id="rubric-btn-prereview" class="rubric-link">View rubric →</button>';
+    html += '</div>';
     html += '</div>';
     
     gradeBarContent.innerHTML = html;
@@ -61,12 +66,19 @@ export function renderGradeBar() {
 }
 
 /**
- * Setup rubric button handler for pre-reveal state
+ * Setup rubric button handlers for pre-reveal state
  */
 function setupPreRevealRubricButton() {
-    const rubricBtn = document.getElementById('rubric-btn-prereview');
-    if (rubricBtn) {
-        rubricBtn.addEventListener('click', openRubricModal);
+    // SAC rubric button (/40)
+    const sacRubricBtn = document.getElementById('rubric-btn-prereview');
+    if (sacRubricBtn) {
+        sacRubricBtn.addEventListener('click', openSacRubricModal);
+    }
+    
+    // Final rubric button (/10)
+    const finalRubricBtn = document.getElementById('rubric-btn-final-prereview');
+    if (finalRubricBtn) {
+        finalRubricBtn.addEventListener('click', openFinalRubricModal);
     }
 }
 
@@ -200,10 +212,15 @@ export function setupGradeButtons() {
         });
     }
     
-    // Setup rubric button handler
-    const rubricBtn = document.getElementById('rubric-btn');
-    if (rubricBtn) {
-        rubricBtn.addEventListener('click', openRubricModal);
+    // Setup rubric button handlers
+    const sacRubricBtn = document.getElementById('rubric-btn');
+    if (sacRubricBtn) {
+        sacRubricBtn.addEventListener('click', openSacRubricModal);
+    }
+    
+    const finalRubricBtn = document.getElementById('rubric-btn-final');
+    if (finalRubricBtn) {
+        finalRubricBtn.addEventListener('click', openFinalRubricModal);
     }
 }
 

@@ -99,8 +99,9 @@ import { saveFeedbackEdit } from '../state/editState.js';
 | `src/modules/chipEditing.js` | Edit mode for chips and content |
 | `src/modules/citations.js` | Add/delete citation highlights |
 | `src/modules/export.js` | Export annotations with edits merged |
-| `src/data/vcaaRubric.js` | Static VCAA rubric data |
+| `src/data/rubrics.js` | All rubrics (Section A/B SAC & Final) |
 | `src/utils/helpers.js` | escapeRegex, isLocalhost, base64 helpers |
+| `stimuli/` | Folder for stimulus images (Section B essays) |
 
 ## Common Tasks
 
@@ -131,8 +132,37 @@ import { saveFeedbackEdit } from '../state/editState.js';
 
 ## Example Data Format
 Examples are stored in `examples/{id}/`:
-- `essay.md` - Question and essay text
+- `essay.json` - Essay data (section type, question/stimulus, essay text)
 - `annotations.json` - Feedback data structure
+
+Stimulus images are stored in `stimuli/` folder at the root level.
+
+### essay.json structure:
+```json
+// Section A (question-based)
+{
+  "section": "A",
+  "question": "Essay question text here...",
+  "essay": "The full essay text..."
+}
+
+// Section B (stimulus-based)
+{
+  "section": "B",
+  "stimulus": "stimuli/stim_1.png",
+  "essay": "The full essay text..."
+}
+```
+
+For **Section A** essays:
+- Shows the Question heading with the question text
+- Shows the Essay heading with the essay content
+
+For **Section B** essays:
+- Hides the Question section
+- Shows a collapsible stimulus panel on the left with the stimulus image
+- Shows only the Essay heading with the essay content
+- Panel can be collapsed/expanded by clicking the toggle button
 
 ### annotations.json structure:
 ```json
@@ -169,6 +199,19 @@ These are stored separately in the JSON and in app state:
 - `suggestedFinalGrade` / `suggestedSacGrade` → AI grades (read-only in UI)
 - `teacherFinalGrade` / `teacherSacGrade` → Teacher grades (adjustable)
 - Legacy `finalGrade` / `sacGrade` kept for backwards compatibility
+
+### Rubric System
+The app supports 4 different rubrics based on section type and grade type:
+- **Section A SAC Rubric** (`sectionASacRubric`): Analytical writing assessment /40
+- **Section A Final Rubric** (`sectionAFinalRubric`): Mark out of 10, read-only reference
+- **Section B SAC Rubric** (`sectionBSacRubric`): Creative writing key skills /40
+- **Section B Final Rubric** (`sectionBFinalRubric`): Mark out of 10, read-only reference
+
+Both grade blocks (/10 and /40) have "View rubric →" buttons that open the appropriate rubric:
+- /10 button → Final rubric (read-only)
+- /40 button → SAC rubric (editable, teacher can select bands and enter grade)
+
+The rubric modal automatically loads the correct rubric based on `getCurrentSectionType()`.
 
 ## Testing
 Open `viewer.html` directly in a browser (ES modules require a server for some browsers).

@@ -9,7 +9,7 @@ import {
     resetGradeState, initGradesFromData, setCriteriaBands,
     DEV_MODE,
     getTeacherPreRevealFinalGrade, getTeacherPreRevealSacGrade,
-    getPreRevealRubricBands
+    getPreRevealRubricBands, setCurrentSectionType
 } from '../state/appState.js';
 import { extractHighlightsFromFeedback, renderEssayText, applyPreviewHighlights } from './essayRenderer.js';
 import { renderFeedback } from './feedbackRenderer.js';
@@ -65,13 +65,27 @@ export function updateExampleButtons() {
 export function loadExample(exampleId) {
     setCurrentData(null);
     
+    // Try loading new essay.json format first, fallback to essay.md
     Promise.all([
-        fetch(`examples/${exampleId}/essay.md`).then(r => r.text()),
+        fetch(`examples/${exampleId}/essay.json`)
+            .then(r => {
+                if (r.ok) return r.json();
+                // Fallback to essay.md if essay.json doesn't exist
+                return fetch(`examples/${exampleId}/essay.md`).then(r => r.text());
+            }),
         fetch(`examples/${exampleId}/annotations.json`).then(r => r.json())
     ])
-    .then(([markdown, annotations]) => {
+    .then(([essayData, annotations]) => {
         setCurrentData(annotations);
-        fetchEssayAndRender(exampleId, annotations, markdown);
+        
+        // Check if we got JSON (new format) or text (old format)
+        if (typeof essayData === 'object' && essayData !== null) {
+            // New JSON format
+            renderEssayFromJson(exampleId, annotations, essayData);
+        } else {
+            // Legacy markdown format
+            fetchEssayAndRender(exampleId, annotations, essayData);
+        }
     })
     .catch(err => {
         console.error('Failed to load example:', err);
@@ -79,12 +93,18 @@ export function loadExample(exampleId) {
 }
 
 /**
- * Render with essay and annotations data
+ * Render with essay and annotations data (legacy markdown format)
  * @param {string} exampleId - Example ID
  * @param {Object} annotations - Annotation data
  * @param {string} markdown - Essay markdown
  */
 function fetchEssayAndRender(exampleId, annotations, markdown) {
+    // Legacy markdown format is always Section A
+    setCurrentSectionType('A');
+    
+    // Hide stimulus panel for Section A
+    hideStimulusPanel();
+    
     if (!markdown) {
         fetch(`examples/${exampleId}/essay.md`)
             .then(r => r.text())
@@ -97,6 +117,96 @@ function fetchEssayAndRender(exampleId, annotations, markdown) {
         const parsed = parseEssayMarkdown(markdown);
         document.getElementById('essay-question').textContent = parsed.question;
         renderContent(parsed.essay, annotations);
+    }
+}
+
+/**
+ * Render essay from new JSON format
+ * @param {string} exampleId - Example ID
+ * @param {Object} annotations - Annotation data
+ * @param {Object} essayData - Essay JSON data { section, question?, stimulus?, essay }
+ */
+function renderEssayFromJson(exampleId, annotations, essayData) {
+    const questionEl = document.getElementById('essay-question');
+    const questionLabel = document.querySelector('#essay-scroll-area h3:first-child');
+    
+    // Set section type in app state for rubric selection
+    setCurrentSectionType(essayData.section || 'A');
+    
+    if (essayData.section === 'B') {
+        // Section B - Stimulus-based essay
+        showStimulusPanel(essayData.stimulus);
+        
+        // Hide the question section for Section B
+        if (questionLabel) questionLabel.style.display = 'none';
+        if (questionEl) questionEl.style.display = 'none';
+    } else {
+        // Section A - Question-based essay
+        hideStimulusPanel();
+        
+        // Show the question section
+        if (questionLabel) questionLabel.style.display = '';
+        if (questionEl) {
+            questionEl.style.display = '';
+            questionEl.textContent = essayData.question || '';
+        }
+    }
+    
+    renderContent(essayData.essay, annotations);
+}
+
+/**
+ * Show the stimulus panel with the given image
+ * @param {string} stimulusPath - Path to the stimulus image
+ */
+function showStimulusPanel(stimulusPath) {
+    const panel = document.getElementById('stimulus-panel');
+    const img = document.getElementById('stimulus-image');
+    
+    if (panel && img) {
+        img.src = stimulusPath;
+        img.alt = 'Stimulus image';
+        panel.classList.remove('hidden');
+        panel.classList.add('visible');
+        
+        // Also update the main content layout
+        const mainContent = document.getElementById('main-content');
+        if (mainContent) {
+            mainContent.classList.add('has-stimulus');
+        }
+    }
+}
+
+/**
+ * Hide the stimulus panel
+ */
+function hideStimulusPanel() {
+    const panel = document.getElementById('stimulus-panel');
+    if (panel) {
+        panel.classList.add('hidden');
+        panel.classList.remove('visible');
+    }
+    
+    // Reset main content layout
+    const mainContent = document.getElementById('main-content');
+    if (mainContent) {
+        mainContent.classList.remove('has-stimulus');
+    }
+    
+    // Show question section again
+    const questionEl = document.getElementById('essay-question');
+    const questionLabel = document.querySelector('#essay-scroll-area h3:first-child');
+    if (questionLabel) questionLabel.style.display = '';
+    if (questionEl) questionEl.style.display = '';
+}
+
+/**
+ * Toggle the stimulus panel expanded/collapsed state
+ */
+export function toggleStimulusPanel() {
+    const panel = document.getElementById('stimulus-panel');
+    if (panel) {
+        panel.classList.toggle('collapsed');
     }
 }
 

@@ -7,7 +7,7 @@
 
 import { STORAGE_KEY, getCurrentExample, isFeedbackRevealed, IS_LOCALHOST } from './state/appState.js';
 import { loadStateFromStorage, saveStateToStorage } from './state/editState.js';
-import { loadExample, switchExample, updateExampleButtons, revealFeedback } from './modules/exampleLoader.js';
+import { loadExample, switchExample, updateExampleButtons, revealFeedback, toggleStimulusPanel } from './modules/exampleLoader.js';
 import { setupRubricModal } from './modules/rubricModal.js';
 import { attachScrollListener } from './modules/bubbles.js';
 import { exportAnnotations } from './modules/export.js';
@@ -27,6 +27,7 @@ function init() {
     setupResetButton();
     setupRubricModal();
     setupRevealHandler();
+    setupStimulusToggle();
     
     // Load current example
     loadExample(getCurrentExample());
@@ -116,6 +117,56 @@ function setupRevealHandler() {
             }
         }
     });
+}
+
+/**
+ * Setup stimulus panel toggle
+ */
+function setupStimulusToggle() {
+    const toggleBtn = document.getElementById('stimulus-toggle');
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', toggleStimulusPanel);
+    }
+    
+    // Expand button - makes panel wider
+    const expandBtn = document.getElementById('stimulus-expand');
+    if (expandBtn) {
+        expandBtn.addEventListener('click', () => {
+            const panel = document.getElementById('stimulus-panel');
+            if (panel) {
+                panel.classList.toggle('expanded');
+                expandBtn.classList.toggle('active');
+            }
+        });
+    }
+    
+    // Open in new tab button
+    const openTabBtn = document.getElementById('stimulus-open-tab');
+    if (openTabBtn) {
+        openTabBtn.addEventListener('click', () => {
+            const img = document.getElementById('stimulus-image');
+            if (img && img.src) {
+                window.open(img.src, '_blank');
+            }
+        });
+    }
+    
+    // Also allow clicking on the stimulus image to open in new tab
+    const stimulusImage = document.getElementById('stimulus-image');
+    if (stimulusImage) {
+        stimulusImage.addEventListener('click', (e) => {
+            const panel = document.getElementById('stimulus-panel');
+            if (panel && panel.classList.contains('collapsed')) {
+                // If collapsed, expand the panel
+                toggleStimulusPanel();
+            } else {
+                // If expanded, open in new tab
+                if (stimulusImage.src) {
+                    window.open(stimulusImage.src, '_blank');
+                }
+            }
+        });
+    }
 }
 
 // ============= APP STARTUP =============

@@ -5,55 +5,89 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Essay Feedback Viewer</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style.css?v=38">
+    <link rel="stylesheet" href="style.css?v=58">
 </head>
 <body class="bg-gray-50 min-h-screen">
     <main class="w-full flex h-screen">
         <!-- Left Sidebar for Examples -->
-        <aside class="w-28 bg-white border-r border-gray-200 flex flex-col items-center py-2 px-1 gap-2 overflow-y-auto">
-            <button class="example-sidebar-btn" data-example="06">
-                <div class="text-xs font-semibold">Example</div>
-                <div class="text-2xl font-bold">6</div>
-            </button>
-            <button class="example-sidebar-btn" data-example="22">
-                <div class="text-xs font-semibold">Example</div>
-                <div class="text-2xl font-bold">22</div>
-            </button>
-            <button class="example-sidebar-btn" data-example="66">
-                <div class="text-xs font-semibold">Example</div>
-                <div class="text-2xl font-bold">66</div>
-            </button>
-            <button class="example-sidebar-btn" data-example="67">
-                <div class="text-xs font-semibold">Example</div>
-                <div class="text-2xl font-bold">67</div>
-            </button>
-            <button class="example-sidebar-btn" data-example="87">
-                <div class="text-xs font-semibold">Example</div>
-                <div class="text-2xl font-bold">87</div>
-            </button>
-            <button class="example-sidebar-btn" data-example="95">
-                <div class="text-xs font-semibold">Example</div>
-                <div class="text-2xl font-bold">95</div>
-            </button>
-            <button class="example-sidebar-btn active" data-example="8529">
-                <div class="text-xs font-semibold">Example</div>
-                <div class="text-lg font-bold">8529</div>
-            </button>
-            <button class="example-sidebar-btn" data-example="38795">
-                <div class="text-xs font-semibold">Example</div>
-                <div class="text-lg font-bold">38795</div>
-            </button>
-            <button class="example-sidebar-btn" data-example="5775">
-                <div class="text-xs font-semibold">Example</div>
-                <div class="text-lg font-bold">5775</div>
-            </button>
-            <button class="example-sidebar-btn" data-example="5792">
-                <div class="text-xs font-semibold">Example</div>
-                <div class="text-lg font-bold">5792</div>
-            </button>
+        <aside class="example-sidebar">
+            <!-- Section A -->
+            <div class="example-section-group">
+                <div class="example-section-label">Section A</div>
+                <button class="example-sidebar-btn" data-example="06">
+                    <div class="example-id">6</div>
+                </button>
+                <button class="example-sidebar-btn" data-example="22">
+                    <div class="example-id">22</div>
+                </button>
+                <button class="example-sidebar-btn" data-example="66">
+                    <div class="example-id">66</div>
+                </button>
+                <button class="example-sidebar-btn" data-example="67">
+                    <div class="example-id">67</div>
+                </button>
+                <button class="example-sidebar-btn" data-example="87">
+                    <div class="example-id">87</div>
+                </button>
+                <button class="example-sidebar-btn" data-example="95">
+                    <div class="example-id">95</div>
+                </button>
+                <button class="example-sidebar-btn active" data-example="8529">
+                    <div class="example-id">8529</div>
+                </button>
+                <button class="example-sidebar-btn" data-example="38795">
+                    <div class="example-id">38795</div>
+                </button>
+                <button class="example-sidebar-btn" data-example="5775">
+                    <div class="example-id">5775</div>
+                </button>
+                <button class="example-sidebar-btn" data-example="5792">
+                    <div class="example-id">5792</div>
+                </button>
+            </div>
+            
+            <!-- Section B -->
+            <div class="example-section-group">
+                <div class="example-section-label">Section B</div>
+                <button class="example-sidebar-btn" data-example="22b">
+                    <div class="example-id">22b</div>
+                </button>
+            </div>
         </aside>
 
         <div class="flex-1 flex gap-0 px-6 py-8 max-w-[1800px] mx-auto" id="main-content">
+            <!-- Stimulus Panel - Hidden by default, shown for Section B essays -->
+            <div class="stimulus-panel hidden" id="stimulus-panel">
+                <div class="stimulus-panel-header">
+                    <span class="stimulus-panel-title">Stimulus</span>
+                    <div class="stimulus-panel-actions">
+                        <button class="stimulus-action-btn" id="stimulus-expand" title="Expand panel">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="15 3 21 3 21 9"></polyline>
+                                <polyline points="9 21 3 21 3 15"></polyline>
+                                <line x1="21" y1="3" x2="14" y2="10"></line>
+                                <line x1="3" y1="21" x2="10" y2="14"></line>
+                            </svg>
+                        </button>
+                        <button class="stimulus-action-btn" id="stimulus-open-tab" title="Open in new tab">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                <polyline points="15 3 21 3 21 9"></polyline>
+                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                            </svg>
+                        </button>
+                        <button class="stimulus-action-btn" id="stimulus-toggle" title="Collapse panel">
+                            <svg class="stimulus-toggle-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="stimulus-panel-content">
+                    <img id="stimulus-image" src="" alt="Stimulus image" class="stimulus-image" />
+                </div>
+            </div>
+
             <!-- Essay Column - Full width initially -->
             <div class="essay-column flex-1 bg-white rounded-lg shadow-lg overflow-clip transition-all duration-300 relative" id="essay-column">
                 <!-- Highlight Color Selector (only visible in annotation mode) -->
@@ -180,11 +214,11 @@
         <div class="rubric-modal-backdrop"></div>
         <div class="rubric-modal-container">
             <div class="rubric-modal-header">
-                <h3 class="rubric-modal-title">SAC Rubric</h3>
+                <h3 id="rubric-modal-title" class="rubric-modal-title">SAC Rubric</h3>
                 <button id="rubric-modal-close" class="rubric-modal-close">×</button>
             </div>
             <div id="rubric-modal-content" class="rubric-modal-body">
-                <!-- Dynamically populated by app.js -->
+                <!-- Dynamically populated by rubricModal.js -->
             </div>
         </div>
     </div>

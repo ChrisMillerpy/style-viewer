@@ -1,0 +1,118 @@
+{
+  "id": "22b",
+  "grades": {
+    "aiSuggested": { "finalGrade": 8, "sacGrade": 32 },
+    "teacherInitial": null,
+    "teacherFinal": null
+  },
+  "aiFeedback": [
+    {
+      "title": "Coherent response to the topic",
+      "points": [
+        {
+          "text": "Good introduction mentioning key terms",
+          "highlights": [
+            { "text": "Mandel argues that true meaning in life comes not from survival alone, but art, memory, and human connection", "comment": "Good - mentions key terms", "type": "green" }
+          ]
+        },
+        {
+          "text": "\"To what extent\" requires counterargument",
+          "highlights": [
+            { "text": "art serves as a lifeline", "comment": "Only arguing YES", "type": "yellow" },
+            { "text": "Mandel positions his audience to view art not merely as aesthetic indulgence but moral infrastructure", "comment": "Paragraph 1: arguing YES - where's the counterargument?", "type": "yellow" },
+            { "text": "Mandel shuns memory as both salvific and corrosive", "comment": "Paragraph 2: arguing YES - where's your counterargument paragraph?", "type": "yellow" }
+          ]
+        },
+        {
+          "text": "Keep question keywords at centre of every paragraph",
+          "highlights": [
+            { "text": "Through this, Mandel positions his audience to view art", "comment": "Good focus on art in paragraph 1", "type": "green" },
+            { "text": "Mandel shuns memory as both salvific and corrosive", "comment": "Good focus on memory in paragraph 2", "type": "green" },
+            { "text": "Mandel develops the moral necessity of authentic connection by contrasting performative pre-collapse intimacy with post-collapse practices of care", "comment": "Paragraph 3: where are \"art\", \"memory\" or \"survival\"?", "type": "yellow" },
+            { "text": "By alligning diction - spectacle verbs versus cure verbs - with Mendl consequence, Mendl positions her audience to value empathy and communal obligation compared to fame and technology void comforts.", "comment": "Interesting analysis, but how does this answer the question?", "type": "yellow" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Understanding of the text",
+      "points": [
+        {
+          "text": "Excellent grasp of sophisticated literary concepts",
+          "highlights": [
+            { "text": "functions as paradox", "comment": "Sophisticated concept", "type": "green" },
+            { "text": "creates antithesis", "comment": "Good technique identification", "type": "green" },
+            { "text": "juxtaposition", "comment": null, "type": "green" },
+            { "text": "semantic shift", "comment": null, "type": "green" }
+          ]
+        },
+        {
+          "text": "Balance microanalysis with macroanalysis",
+          "highlights": [
+            { "text": "It's blunt, declarative form, with stark, sharp words in sequence", "comment": "Microanalysis - good, but where's the macro?", "type": "yellow" },
+            { "text": "The phrases staccato rhythm denotes regret", "comment": "More microanalysis - balance with theme/structure analysis", "type": "yellow" }
+          ]
+        },
+        {
+          "text": "Strong authorial intent framing",
+          "highlights": [
+            { "text": "Mandel positions his audience to view art", "comment": "Good authorial intent framing", "type": "green" },
+            { "text": "pushing readers to accept art as Normative", "comment": null, "type": "green" }
+          ]
+        },
+        {
+          "text": "Connect analysis to question throughout paragraphs",
+          "highlights": [
+            { "text": "Ultimately, Mandel examines the pulse of art, illuminating the detrimental effect it has on individuals lives, ensuring the critical importance of showing it through our lives.", "comment": "Unclear and contradictory - \"detrimental\" doesn't match your argument", "type": "yellow" },
+            { "text": "By this light, Mendel expertly demonstrates the overarching purpose of connection not conquer within Survival.", "comment": "Forced link at paragraph end - tie to question throughout", "type": "yellow" }
+          ]
+        },
+        {
+          "text": "Great use of quotes including single-word quotes",
+          "highlights": [
+            { "text": "\"Survival is insufficient\"", "comment": "Key quote from title", "type": "green" },
+            { "text": "\"ignite\"", "comment": "Good single-word quote", "type": "green" },
+            { "text": "\"clings\"", "comment": null, "type": "green" },
+            { "text": "\"a bouquet of corporate clichés\"", "comment": null, "type": "green" },
+            { "text": "\"The more you remember, the more you've lost\"", "comment": null, "type": "green" },
+            { "text": "\"smiled at the camera\"", "comment": "Good quote, but how does this relate to art/memory/survival?", "type": "yellow" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Fluent expression",
+      "points": [
+        {
+          "text": "Highly advanced vocabulary",
+          "highlights": [
+            { "text": "aesthetic indulgence", "comment": "Sophisticated vocabulary", "type": "green" },
+            { "text": "salvific and corrosive", "comment": null, "type": "green" },
+            { "text": "cognitive dissonance", "comment": null, "type": "green" }
+          ]
+        },
+        {
+          "text": "Simplify over-packed sentences",
+          "highlights": [
+            { "text": "The Travelling Symphony's Creed- \"Survival is insufficient\" operates as a syncretic and rhetorical hinge. It's blunt, declarative form, with stark, sharp words in sequence, makes it feel like a law rather than a Sentiment, pushing readers to accept art as Normative as opposed to Optimal.", "comment": "Over-packed - try: \"The Symphony's creed uses stark, declarative language to elevate art from optional to essential\"", "type": "yellow" },
+            { "text": "Nondels Catalogue tapestry in the Museum of Civilization - listing 'red stiletto heels' & an 'iphone' & a 'Sam globe' in clipped, paratactic sequence - strips these objects of their former glamour and reassigns insignia to the mundane.", "comment": "Too complex - simplify for clarity", "type": "yellow" }
+          ]
+        },
+        {
+          "text": "Some sentences are unclear",
+          "highlights": [
+            { "text": "Ultimately, Mandel examines the pulse of art, illuminating the detrimental effect it has on individuals lives, ensuring the critical importance of showing it through our lives.", "comment": "What does \"detrimental effect\" mean here? This contradicts your argument", "type": "yellow" },
+            { "text": "Ultimately Mandel explores the concepts of art and go and merry while attributing them towards The Backbone of establishing human connection.", "comment": "Garbled - what are you trying to say?", "type": "yellow" },
+            { "text": "syncretic and rhetorical hinge", "comment": "Does this enhance meaning or just sound impressive?", "type": "yellow" },
+            { "text": "Normative as opposed to Optimal", "comment": "Unclear distinction - simplify", "type": "yellow" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Next Steps",
+      "content": "Your vocabulary and microanalysis skills are impressive - now focus on clarity and structure. For your next essay, try: (1) Write an essay plan FIRST that addresses both sides of \"to what extent\", (2) Start each paragraph with a clear topic sentence tied to the question, (3) Use simpler sentences and only deploy advanced vocabulary where it genuinely enhances meaning. What would a counterargument look like for this question - can art and memory sometimes HINDER survival?"
+    }
+  ],
+  "teacherFeedback": null
+}

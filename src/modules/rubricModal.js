@@ -1,12 +1,19 @@
 /**
  * Rubric Modal Module
- * Handles the VCAA SAC rubric assessment modal
+ * Handles rubric assessment modals for both SAC and Final grades
+ * Supports Section A and Section B rubrics
  */
 
-import { vcaaRubric, criterionTitles, bandNames, bandRanges } from '../data/vcaaRubric.js';
+import { 
+    sectionASacRubric, sectionASacCriterionTitles,
+    sectionBSacRubric, sectionBSacCriterionTitles,
+    sectionAFinalRubric, sectionBFinalRubric,
+    bandNames, bandRanges
+} from '../data/rubrics.js';
 import { 
     getCurrentExample, getCurrentSacGrade, setCurrentSacGrade, 
-    getAiSuggestedSacGrade, isFeedbackRevealed, setTeacherPreRevealSacGrade
+    getAiSuggestedSacGrade, isFeedbackRevealed, setTeacherPreRevealSacGrade,
+    getCurrentSectionType
 } from '../state/appState.js';
 import { 
     saveTeacherFinalGrade, saveTeacherFinalRubric, 
@@ -27,6 +34,9 @@ let originalRowBandSelections = [];
 
 // Track if bands have been modified in current session
 let rubricBandsModified = false;
+
+// Track current rubric type being shown
+let currentRubricType = 'sac'; // 'sac' or 'final'
 
 // ============= SETUP =============
 
@@ -86,6 +96,27 @@ function bandToValue(bandName) {
 }
 
 /**
+ * Get the correct rubric and criterion titles for current section type
+ * @param {string} rubricType - 'sac' or 'final'
+ * @returns {Object} - { rubric, criterionTitles }
+ */
+function getRubricForSection(rubricType) {
+    const sectionType = getCurrentSectionType();
+    
+    if (rubricType === 'final') {
+        return {
+            rubric: sectionType === 'B' ? sectionBFinalRubric : sectionAFinalRubric,
+            criterionTitles: null // Final rubrics don't use criterion titles
+        };
+    } else {
+        return {
+            rubric: sectionType === 'B' ? sectionBSacRubric : sectionASacRubric,
+            criterionTitles: sectionType === 'B' ? sectionBSacCriterionTitles : sectionASacCriterionTitles
+        };
+    }
+}
+
+/**
  * Initialize rowBandSelections based on reveal state
  * - Pre-reveal: Load from temporary pre-reveal state, or empty
  * - Post-reveal: Load from teacherFinal in localStorage
@@ -95,6 +126,7 @@ function bandToValue(bandName) {
  */
 function initializeRowBandSelectionsFromCriteria() {
     const isRevealed = isFeedbackRevealed();
+    const { criterionTitles } = getRubricForSection('sac');
     
     // Reset to empty (no selection) - teacher must make selections
     rowBandSelections = [null, null, null, null, null];
@@ -146,25 +178,97 @@ export function getBandClass(band) {
 
 /**
  * Open the rubric modal
+ * @param {string} rubricType - 'sac' or 'final' (default: 'sac')
  */
-export function openRubricModal() {
+export function openRubricModal(rubricType = 'sac') {
     const modal = document.getElementById('rubric-modal');
     const content = document.getElementById('rubric-modal-content');
+    const title = document.getElementById('rubric-modal-title');
     
     if (!modal || !content) return;
     
+    currentRubricType = rubricType;
+    const sectionType = getCurrentSectionType();
+    
+    // Update modal title
+    if (title) {
+        if (rubricType === 'final') {
+            title.textContent = `Section ${sectionType} Final Rubric`;
+        } else {
+            title.textContent = `Section ${sectionType} SAC Rubric`;
+        }
+    }
+    
+    if (rubricType === 'final') {
+        renderFinalRubric(content);
+    } else {
+        renderSacRubric(content);
+    }
+    
+    modal.classList.remove('hidden');
+}
+
+/**
+ * Render the Final rubric (read-only, mark-based)
+ * @param {HTMLElement} content - Modal content element
+ */
+function renderFinalRubric(content) {
+    const { rubric } = getRubricForSection('final');
+    
+    let html = '<div class="final-rubric-container">';
+    html += '<table class="final-rubric-table">';
+    
+    // Header row
+    html += '<thead><tr>';
+    html += '<th class="final-th-mark">Mark(s)</th>';
+    html += '<th class="final-th-qualities">Expected Qualities</th>';
+    html += '</tr></thead>';
+    
+    // Body rows
+    html += '<tbody>';
+    rubric.forEach((row) => {
+        html += '<tr>';
+        html += `<td class="final-td-mark">${row.mark}</td>`;
+        html += '<td class="final-td-qualities"><ul>';
+        row.qualities.forEach(q => {
+            html += `<li>${q}</li>`;
+        });
+        html += '</ul></td>';
+        html += '</tr>';
+    });
+    html += '</tbody></table>';
+    html += '</div>';
+    
+    // Simple footer with close button
+    html += '<div class="rubric-footer rubric-footer-readonly">';
+    html += '<div class="rubric-footer-info">This rubric is for reference only.</div>';
+    html += '<button id="rubric-close-btn" class="rubric-close-btn">Close</button>';
+    html += '</div>';
+    
+    content.innerHTML = html;
+    
+    // Setup close button
+    const closeBtn = document.getElementById('rubric-close-btn');
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeRubricModal);
+    }
+}
+
+/**
+ * Render the SAC rubric (editable, band-based)
+ * @param {HTMLElement} content - Modal content element
+ */
+function renderSacRubric(content) {
     const isRevealed = isFeedbackRevealed();
     const aiSuggestedSacGrade = getAiSuggestedSacGrade();
+    const { rubric, criterionTitles } = getRubricForSection('sac');
     
     // Get teacher's SAC grade (if they've entered one)
-    // Pre-reveal: from input field or null
-    // Post-reveal: from teacherFinal or null
     let teacherSacGrade = null;
     if (isRevealed) {
         const teacherFinal = getTeacherFinal();
         teacherSacGrade = teacherFinal?.sacGrade ?? null;
     } else {
-        // Pre-reveal: check the input field value
         const preRevealInput = document.getElementById('grade-sac-input');
         if (preRevealInput && preRevealInput.value && preRevealInput.value !== '—') {
             teacherSacGrade = parseInt(preRevealInput.value);
@@ -172,10 +276,8 @@ export function openRubricModal() {
         }
     }
     
-    // Initialize row selections from stored data (returns true if found saved selections)
+    // Initialize row selections from stored data
     const hasSavedSelections = initializeRowBandSelectionsFromCriteria();
-    
-    // NO FALLBACK from grades - rubric starts empty/default until teacher selects
     
     // Store original selections for cancel
     originalRowBandSelections = [...rowBandSelections];
@@ -196,7 +298,7 @@ export function openRubricModal() {
     
     // Body rows
     html += '<tbody>';
-    vcaaRubric.forEach((row, rowIndex) => {
+    rubric.forEach((row, rowIndex) => {
         html += `<tr data-row="${rowIndex}">`;
         html += `<td class="vcaa-td-skills">${row.keySkills}</td>`;
         bandNames.forEach((band, bandIndex) => {
@@ -211,7 +313,7 @@ export function openRubricModal() {
     });
     html += '</tbody></table>';
     
-    // Footer - show teacher's grade if entered, otherwise empty placeholder
+    // Footer with grade input and save/cancel
     html += '<div class="rubric-footer">';
     html += '<div class="rubric-footer-left">';
     html += '<label class="rubric-grade-label">SAC Grade</label>';
@@ -230,7 +332,6 @@ export function openRubricModal() {
     html += '</div></div></div>';
     
     content.innerHTML = html;
-    modal.classList.remove('hidden');
     
     // Setup click handlers for cells
     content.querySelectorAll('.vcaa-td-band').forEach(td => {
@@ -240,8 +341,6 @@ export function openRubricModal() {
             selectRowBand(rowIndex, value);
         });
     });
-    
-    // Border zones ("on the line") are disabled - no click handlers
     
     // Setup SAC grade input
     const sacInput = document.getElementById('rubric-sac-input');
@@ -341,6 +440,7 @@ function updateRubricSaveButton() {
 function saveRubricChanges() {
     const sacInput = document.getElementById('rubric-sac-input');
     const isRevealed = isFeedbackRevealed();
+    const { criterionTitles } = getRubricForSection('sac');
     
     // Build rubric bands object - only include selections that have been made
     const bandNamesList = ['Very Low', 'Very Low', 'Low', 'Low', 'Medium', 'Medium', 'High', 'High', 'Very High'];
@@ -396,3 +496,16 @@ function saveRubricChanges() {
     closeRubricModal();
 }
 
+/**
+ * Open SAC rubric modal (convenience function)
+ */
+export function openSacRubricModal() {
+    openRubricModal('sac');
+}
+
+/**
+ * Open Final rubric modal (convenience function)
+ */
+export function openFinalRubricModal() {
+    openRubricModal('final');
+}

@@ -25,7 +25,10 @@ export const DEV_MODE = false;
 
 // ============= CONSTANTS =============
 
-export const EXAMPLES = ['06', '22', '66', '67', '87', '95', '8529', '38795', '5775', '5792'];
+// Examples organized by section
+export const SECTION_A_EXAMPLES = ['06', '22', '66', '67', '87', '95', '8529', '38795', '5775', '5792'];
+export const SECTION_B_EXAMPLES = ['22b'];
+export const EXAMPLES = [...SECTION_A_EXAMPLES, ...SECTION_B_EXAMPLES];
 export const STORAGE_KEY = 'essayFeedbackViewerState';
 
 // ============= APPLICATION STATE =============
@@ -44,6 +47,9 @@ let _globalListenersAdded = false;
 
 // Current loaded data (mutable for edits)
 let _currentData = null;
+
+// Current section type ('A' or 'B')
+let _currentSectionType = 'A';
 
 // ============= ANNOTATION MODE STATE =============
 
@@ -80,6 +86,7 @@ export function getActiveHighlight() { return _activeHighlight; }
 export function isFeedbackRevealed() { return _feedbackRevealed; }
 export function areGlobalListenersAdded() { return _globalListenersAdded; }
 export function getCurrentData() { return _currentData; }
+export function getCurrentSectionType() { return _currentSectionType; }
 
 // Annotation mode
 export function isAnnotationModeActive() { return _annotationModeActive; }
@@ -120,6 +127,7 @@ export function setActiveHighlight(value) { _activeHighlight = value; }
 export function setFeedbackRevealed(value) { _feedbackRevealed = value; }
 export function setGlobalListenersAdded(value) { _globalListenersAdded = value; }
 export function setCurrentData(value) { _currentData = value; }
+export function setCurrentSectionType(value) { _currentSectionType = value; }
 
 // Annotation mode
 export function setAnnotationModeActive(value) { _annotationModeActive = value; }
