@@ -148,6 +148,9 @@ export function handleChipDelete(chip) {
     const sectionIndex = chip.getAttribute('data-section');
     const isCustom = chip.getAttribute('data-custom') === 'true';
     
+    // Parse the citeId to get section and point indices
+    const [sectionIdx, pointIdx] = citeId ? citeId.split('-').map(Number) : [null, null];
+    
     // Remove associated highlights
     if (citeId) {
         const highlights = document.querySelectorAll(`.essay-highlight[data-highlight="${citeId}"]`);
@@ -178,6 +181,62 @@ export function handleChipDelete(chip) {
     } else if (citeId) {
         markFeedbackDeleted(citeId);
     }
+    
+    // After deletion, update citeIds for all subsequent points in this section
+    // This fixes the index shift bug where deleting point 0-1 causes 0-2 to become 0-1
+    if (sectionIdx !== null && pointIdx !== null) {
+        setTimeout(() => {
+            updateCiteIdsAfterDeletion(sectionIdx, pointIdx);
+        }, 250); // After animation completes
+    }
+}
+
+/**
+ * Update citeIds for all chips and highlights after a point deletion
+ * When point X is deleted, all points with index > X need their citeIds decremented
+ * @param {number} sectionIndex - Section where deletion occurred
+ * @param {number} deletedPointIndex - Index of the deleted point
+ */
+function updateCiteIdsAfterDeletion(sectionIndex, deletedPointIndex) {
+    // Update chips in the sidebar
+    const chipsInSection = document.querySelectorAll(`.feedback-chip[data-section="${sectionIndex}"]`);
+    chipsInSection.forEach(chip => {
+        const citeId = chip.getAttribute('data-cite');
+        if (!citeId) return;
+        
+        const [secIdx, pointIdx] = citeId.split('-').map(Number);
+        if (secIdx === sectionIndex && pointIdx > deletedPointIndex) {
+            const newCiteId = `${sectionIndex}-${pointIdx - 1}`;
+            chip.setAttribute('data-cite', newCiteId);
+            chip.setAttribute('data-point', pointIdx - 1);
+        }
+    });
+    
+    // Update highlights in the essay
+    const highlightsInSection = document.querySelectorAll('.essay-highlight');
+    highlightsInSection.forEach(highlight => {
+        const citeId = highlight.getAttribute('data-highlight');
+        if (!citeId) return;
+        
+        const [secIdx, pointIdx] = citeId.split('-').map(Number);
+        if (secIdx === sectionIndex && pointIdx > deletedPointIndex) {
+            const newCiteId = `${sectionIndex}-${pointIdx - 1}`;
+            highlight.setAttribute('data-highlight', newCiteId);
+        }
+    });
+    
+    // Update any floating bubbles
+    const bubblesInSection = document.querySelectorAll('.highlight-bubble');
+    bubblesInSection.forEach(bubble => {
+        const citeId = bubble.dataset.citeId;
+        if (!citeId) return;
+        
+        const [secIdx, pointIdx] = citeId.split('-').map(Number);
+        if (secIdx === sectionIndex && pointIdx > deletedPointIndex) {
+            const newCiteId = `${sectionIndex}-${pointIdx - 1}`;
+            bubble.dataset.citeId = newCiteId;
+        }
+    });
 }
 
 // ============= GLOBAL LISTENERS =============

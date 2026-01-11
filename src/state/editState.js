@@ -482,8 +482,15 @@ export function markFeedbackDeleted(citeId) {
     deleteFeedbackPoint(sectionIndex, pointIndex);
 }
 
+/**
+ * Check if feedback is deleted - DEPRECATED
+ * With the new system, deleted items are actually removed from the array,
+ * not flagged. This always returns false.
+ * @deprecated Remove calls to this function - it's no longer meaningful
+ */
 export function isFeedbackDeleted(citeId) {
-    // With new system, deleted items are removed, not flagged
+    // With new system, deleted items are removed via splice, not flagged
+    // This function exists only for backwards compatibility
     return false;
 }
 
@@ -504,11 +511,25 @@ export function saveCitationDelete(citeId, text) {
     }
 }
 
+/**
+ * Get deleted citations - DEPRECATED
+ * With the new system, deletions are handled by removing highlights from
+ * the teacherFeedback array directly. This always returns an empty object.
+ * @deprecated The caller in essayRenderer.js should be updated to not rely on this
+ */
 export function getDeletedCitations() {
+    // Legacy function - deletions now happen via removeHighlightFromPoint()
     return {};
 }
 
+/**
+ * Get added citations - DEPRECATED  
+ * With the new system, additions are handled by adding highlights to
+ * the teacherFeedback array directly. This always returns an empty object.
+ * @deprecated The caller in essayRenderer.js should be updated to not rely on this
+ */
 export function getAddedCitations() {
+    // Legacy function - additions now happen via addHighlightToPoint()
     return {};
 }
 
@@ -541,6 +562,12 @@ export function deleteCustomFeedback(sectionIndex, customId) {
     }
 }
 
+/**
+ * Get custom feedback for section - DEPRECATED
+ * With the new system, custom feedback is added directly to the teacherFeedback array.
+ * This always returns an empty array.
+ * @deprecated No longer used - custom chips are part of regular feedback points
+ */
 export function getCustomFeedbackForSection(sectionIndex) {
     return [];
 }

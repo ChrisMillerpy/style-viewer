@@ -3,8 +3,6 @@
  * Handles rendering the essay text with highlight markers
  */
 
-import { getCurrentExample } from '../state/appState.js';
-import { editState, getDeletedCitations, getAddedCitations } from '../state/editState.js';
 import { escapeRegex } from '../utils/helpers.js';
 
 // ============= HIGHLIGHT EXTRACTION =============
@@ -19,10 +17,6 @@ export function extractHighlightsFromFeedback(feedbackSections) {
     
     const highlightsMap = {};
     let hasNestedHighlights = false;
-    const currentExample = getCurrentExample();
-    
-    // Get deleted citations for current example
-    const deletedCitations = getDeletedCitations();
     
     feedbackSections.forEach((section, sectionIndex) => {
         if (section.points) {
@@ -31,49 +25,21 @@ export function extractHighlightsFromFeedback(feedbackSections) {
                     hasNestedHighlights = true;
                     const pointId = `${sectionIndex}-${pointIndex}`;
                     
-                    // Filter out deleted citations
-                    const deletedTexts = deletedCitations[pointId] || [];
-                    const filteredHighlights = point.highlights
-                        .filter(h => !deletedTexts.includes(h.text))
-                        .map(h => ({
-                            text: h.text,
-                            // Type is now required on each highlight; normalize amber to yellow
-                            type: h.type === 'amber' ? 'yellow' : (h.type || 'yellow'),
-                            comment: h.comment
-                        }));
+                    // Map highlights, normalizing amber to yellow
+                    const mappedHighlights = point.highlights.map(h => ({
+                        text: h.text,
+                        // Type is now required on each highlight; normalize amber to yellow
+                        type: h.type === 'amber' ? 'yellow' : (h.type || 'yellow'),
+                        comment: h.comment
+                    }));
                     
-                    if (filteredHighlights.length > 0) {
-                        highlightsMap[pointId] = filteredHighlights;
+                    if (mappedHighlights.length > 0) {
+                        highlightsMap[pointId] = mappedHighlights;
                     }
                 }
             });
         }
     });
-    
-    // Include user-added highlights from editState
-    const addedCitations = getAddedCitations();
-    if (Object.keys(addedCitations).length > 0) {
-        hasNestedHighlights = true;
-        Object.entries(addedCitations).forEach(([citeId, citations]) => {
-            if (!highlightsMap[citeId]) {
-                highlightsMap[citeId] = [];
-            }
-            citations.forEach(c => {
-                // Avoid duplicates
-                const alreadyExists = highlightsMap[citeId].some(h => h.text === c.text);
-                if (!alreadyExists) {
-                    // Normalize amber to yellow
-                    const type = c.type === 'amber' ? 'yellow' : (c.type || 'yellow');
-                    highlightsMap[citeId].push({
-                        text: c.text,
-                        type,
-                        comment: c.comment || '',
-                        isUserAdded: true
-                    });
-                }
-            });
-        });
-    }
     
     return hasNestedHighlights ? highlightsMap : null;
 }

@@ -322,7 +322,10 @@ function renderSacRubric(content) {
     html += `<input type="number" id="rubric-sac-input" class="rubric-sac-input" value="${sacInputValue}" min="1" max="40" placeholder="—">`;
     html += '<span class="rubric-grade-max">/40</span>';
     html += '</div>';
-    html += `<span class="edexia-suggestion" id="rubric-edexia-suggestion">✨${aiSuggestedSacGrade}</span>`;
+    // Only show AI suggestion after reveal
+    if (isRevealed) {
+        html += `<span class="edexia-suggestion" id="rubric-edexia-suggestion">✨${aiSuggestedSacGrade}</span>`;
+    }
     html += '</div>';
     html += '<div class="rubric-footer-right">';
     html += '<button id="rubric-cancel-btn" class="rubric-cancel-btn">Cancel</button>';
@@ -410,12 +413,7 @@ function selectRowBand(rowIndex, value) {
         if (cell) cell.classList.add('vcaa-selected');
     }
     
-    // Clear SAC grade input when bands change
-    const sacInput = document.getElementById('rubric-sac-input');
-    if (sacInput) {
-        sacInput.value = '';
-        sacInput.placeholder = '—';
-    }
+    // Don't clear SAC grade - teacher may want to keep their entered grade
     
     updateRubricSaveButton();
 }

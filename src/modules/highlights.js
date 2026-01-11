@@ -180,7 +180,6 @@ function createBubble(highlight, highlightId, type, encodedComment) {
     
     let bubbleClass = 'bubble-yellow';
     if (type === 'green') bubbleClass = 'bubble-green';
-    else if (type === 'yellow') bubbleClass = 'bubble-yellow';
     
     bubble.className = `highlight-bubble ${bubbleClass}`;
     bubble.dataset.citeId = highlightId;

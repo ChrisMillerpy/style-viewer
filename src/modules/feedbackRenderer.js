@@ -9,10 +9,7 @@ import {
     isFeedbackRevealed
 } from '../state/appState.js';
 import { 
-    editState, 
-    isFeedbackDeleted, 
     getEditedFeedbackText,
-    getCustomFeedbackForSection,
     getEditedContent,
     getTeacherFinal,
     getTeacherFeedback
@@ -173,15 +170,10 @@ export function renderFeedback(feedbackSections, justification) {
             section.points.forEach((point, pointIndex) => {
                 const citeId = point.citeId !== undefined ? point.citeId : `${index}-${pointIndex}`;
                 
-                // Skip if deleted
-                if (isFeedbackDeleted(citeId)) {
-                    return;
-                }
-                
                 // Determine chip class from highlight types
                 const chipClass = getChipClassFromHighlights(point.highlights);
                 
-                // Check for edited text
+                // Check for edited text (from teacher's copy in localStorage)
                 let displayText = getEditedFeedbackText(citeId) || point.text;
                 
                 // Get primary type for data attribute (first highlight's type, or yellow as fallback)
@@ -189,18 +181,6 @@ export function renderFeedback(feedbackSections, justification) {
                 
                 html += `<div class="feedback-chip ${chipClass}" data-cite="${citeId}" data-type="${primaryType}" data-section="${index}" data-point="${pointIndex}">`;
                 html += `<span class="feedback-chip-text" contenteditable="true" spellcheck="false">${displayText}</span>`;
-                html += `<button class="feedback-chip-delete" title="Remove">×</button>`;
-                html += '</div>';
-            });
-            
-            // Add custom feedback chips
-            const customItems = getCustomFeedbackForSection(index);
-            customItems.forEach((customItem) => {
-                let chipClass = 'feedback-chip-yellow';
-                if (customItem.type === 'green') chipClass = 'feedback-chip-green';
-                
-                html += `<div class="feedback-chip ${chipClass}" data-cite="${customItem.id}" data-type="${customItem.type || 'yellow'}" data-section="${index}" data-custom="true">`;
-                html += `<span class="feedback-chip-text" contenteditable="true" spellcheck="false">${customItem.text}</span>`;
                 html += `<button class="feedback-chip-delete" title="Remove">×</button>`;
                 html += '</div>';
             });

@@ -167,6 +167,17 @@ function setupStimulusToggle() {
             }
         });
     }
+    
+    // Allow clicking on collapsed content area to open the panel
+    const collapsedContent = document.querySelector('.stimulus-collapsed-content');
+    if (collapsedContent) {
+        collapsedContent.addEventListener('click', (e) => {
+            const panel = document.getElementById('stimulus-panel');
+            if (panel && panel.classList.contains('collapsed')) {
+                toggleStimulusPanel();
+            }
+        });
+    }
 }
 
 // ============= APP STARTUP =============

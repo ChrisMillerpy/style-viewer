@@ -9,7 +9,6 @@ import { applyPreviewHighlights } from './essayRenderer.js';
 import { toggleHighlight, deactivateHighlight, getSelectionModeChip } from './highlights.js';
 import { positionBubble } from './bubbles.js';
 import { encodeBase64 } from '../utils/helpers.js';
-import { updateChipColorFromHighlights } from './feedbackRenderer.js';
 
 // ============= INLINE ANNOTATION (Direct bubble on selection) =============
 
@@ -93,7 +92,6 @@ function createEditableBubble(highlight, citeId, type, initialComment = '', isNe
     
     let bubbleClass = 'bubble-yellow';
     if (type === 'green') bubbleClass = 'bubble-green';
-    else if (type === 'yellow') bubbleClass = 'bubble-yellow';
     
     bubble.className = `highlight-bubble ${bubbleClass} editing`;
     bubble.dataset.citeId = citeId;
@@ -136,9 +134,6 @@ function createEditableBubble(highlight, citeId, type, initialComment = '', isNe
             saveCitationAdd(citeId, highlightText, type, comment);
             
             applyPreviewHighlights();
-            
-            // Update chip color based on new highlight (reads from DOM)
-            updateChipColorFromHighlights(citeId);
         }
     });
     
@@ -247,11 +242,6 @@ export function deleteCitation(highlightElement) {
     
     // Replace highlight with contents
     highlightElement.parentNode.replaceChild(fragment, highlightElement);
-    
-    // Update chip color after deletion
-    if (citeId) {
-        updateChipColorFromHighlights(citeId);
-    }
     
     deactivateHighlight();
 }

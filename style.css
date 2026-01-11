@@ -224,33 +224,32 @@ html {
 }
 
 /* ===== STIMULUS PANEL (Section B Essays) ===== */
+/* Panel is inside essay-column, uses fixed positioning when visible */
 .stimulus-panel {
-    width: 600px;
-    min-width: 600px;
-    max-width: 600px;
+    position: fixed;
+    top: 40px;
+    left: 116px;
+    width: 500px;
+    max-width: calc(50vw - 80px);
+    max-height: calc(100vh - 80px);
     background: white;
     border-radius: 12px;
-    margin-right: 20px;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08);
     border: 1px solid #e5e7eb;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     overflow: hidden;
-    align-self: flex-start;
+    z-index: 100;
 }
 
 .stimulus-panel.expanded {
-    position: fixed;
-    top: 16px;
-    left: 116px;
-    bottom: 16px;
     width: calc(50vw - 80px);
     max-width: 800px;
     min-width: 500px;
-    z-index: 100;
-    margin-right: 0;
-    border-radius: 12px;
+    top: 16px;
+    bottom: 16px;
+    max-height: none;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
 }
 
@@ -272,18 +271,28 @@ html {
     display: flex;
 }
 
+/* Collapsed state - floats inside essay column top-left */
 .stimulus-panel.collapsed {
-    width: 48px;
-    min-width: 48px;
-    max-width: 48px;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: auto !important;
+    min-width: auto !important;
+    max-width: none !important;
+    max-height: none !important;
     cursor: pointer;
+    z-index: 50;
+    margin-right: 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
 .stimulus-panel.collapsed .stimulus-panel-content {
-    opacity: 0;
-    height: 0;
-    padding: 0;
-    overflow: hidden;
+    display: none;
+}
+
+.stimulus-panel.collapsed .stimulus-panel-header {
+    display: none;
 }
 
 .stimulus-panel.collapsed .stimulus-toggle-icon {
@@ -294,6 +303,60 @@ html {
     opacity: 0;
     width: 0;
     margin: 0;
+}
+
+/* Collapsed state content - compact button style */
+.stimulus-collapsed-content {
+    display: none;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    text-align: center;
+    gap: 8px;
+    background: white;
+    border-radius: 10px;
+}
+
+.stimulus-panel.collapsed .stimulus-collapsed-content {
+    display: flex;
+}
+
+.stimulus-collapsed-icon {
+    color: #6b7280;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+.stimulus-collapsed-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.stimulus-collapsed-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #374151;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+
+.stimulus-collapsed-hint {
+    display: none;
+}
+
+.stimulus-panel.collapsed:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 2px 4px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+}
+
+.stimulus-panel.collapsed:hover .stimulus-collapsed-icon {
+    color: #4b5563;
+}
+
+.stimulus-panel.collapsed:hover .stimulus-collapsed-label {
+    color: #111827;
 }
 
 .stimulus-panel-header {
@@ -307,8 +370,7 @@ html {
 }
 
 .stimulus-panel.collapsed .stimulus-panel-header {
-    justify-content: center;
-    padding: 14px 10px;
+    display: none;
 }
 
 .stimulus-panel-title {
@@ -431,6 +493,7 @@ html {
 /* Ensure the essay column doesn't clip text selection */
 #essay-column {
     overflow: clip;
+    position: relative; /* For collapsed stimulus button positioning */
 }
 
 /* ===== ESSAY READABILITY OPTIMIZATIONS ===== */
@@ -640,54 +703,31 @@ span.citation-text-amber,
     opacity: 0.7;
 }
 
-.feedback-chip-green {
-    background-color: rgba(209, 250, 229, 0.6);
-    color: #047857;
-}
-
-.feedback-chip-green:hover {
-    background-color: rgba(209, 250, 229, 1);
-}
-
-.feedback-chip-green.active {
-    background-color: #d1fae5;
-    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.3);
-}
-
-/* Solid yellow chip (for yellow-only highlights) */
+/* All chips now have white/transparent styling */
+.feedback-chip-green,
 .feedback-chip-yellow,
 .feedback-chip-red,
-.feedback-chip-amber {
-    background-color: rgba(254, 243, 199, 0.6);
-    color: #b45309;
+.feedback-chip-amber,
+.feedback-chip-gradient {
+    background-color: transparent;
+    color: #374151;
 }
 
+.feedback-chip-green:hover,
 .feedback-chip-yellow:hover,
 .feedback-chip-red:hover,
-.feedback-chip-amber:hover {
-    background-color: rgba(254, 243, 199, 1);
+.feedback-chip-amber:hover,
+.feedback-chip-gradient:hover {
+    background-color: rgba(0, 0, 0, 0.04);
 }
 
+.feedback-chip-green.active,
 .feedback-chip-yellow.active,
 .feedback-chip-red.active,
-.feedback-chip-amber.active {
-    background-color: #fef3c7;
-    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3);
-}
-
-/* Gradient chip (for mixed green+yellow highlights) */
-.feedback-chip-gradient {
-    background: linear-gradient(90deg, rgba(209, 250, 229, 0.6) 0%, rgba(209, 250, 229, 0.6) 35%, rgba(254, 243, 199, 0.6) 65%, rgba(254, 243, 199, 0.6) 100%);
-    color: #525252;
-}
-
-.feedback-chip-gradient:hover {
-    background: linear-gradient(90deg, rgba(209, 250, 229, 1) 0%, rgba(209, 250, 229, 1) 35%, rgba(254, 243, 199, 1) 65%, rgba(254, 243, 199, 1) 100%);
-}
-
+.feedback-chip-amber.active,
 .feedback-chip-gradient.active {
-    background: linear-gradient(90deg, #d1fae5 0%, #d1fae5 35%, #fef3c7 65%, #fef3c7 100%);
-    box-shadow: 0 0 0 2px rgba(100, 100, 100, 0.4);
+    background-color: rgba(0, 0, 0, 0.06);
+    box-shadow: 0 0 0 2px rgba(107, 114, 128, 0.2);
 }
 
 /* Citation mode - when chip is active, show visual cue */
@@ -798,35 +838,22 @@ body:has(.feedback-chip.active) #essay-content::selection {
     color: #374151;
 }
 
-.feedback-chip-green .feedback-chip-edit {
-    background: rgba(16, 185, 129, 0.15);
-    color: #047857;
-}
-
-.feedback-chip-green .feedback-chip-edit:hover {
-    background: rgba(16, 185, 129, 0.25);
-}
-
+/* Neutral edit button for all chips */
+.feedback-chip-green .feedback-chip-edit,
 .feedback-chip-yellow .feedback-chip-edit,
 .feedback-chip-red .feedback-chip-edit,
-.feedback-chip-amber .feedback-chip-edit {
-    background: rgba(245, 158, 11, 0.15);
-    color: #b45309;
+.feedback-chip-amber .feedback-chip-edit,
+.feedback-chip-gradient .feedback-chip-edit {
+    background: rgba(107, 114, 128, 0.1);
+    color: #374151;
 }
 
+.feedback-chip-green .feedback-chip-edit:hover,
 .feedback-chip-yellow .feedback-chip-edit:hover,
 .feedback-chip-red .feedback-chip-edit:hover,
-.feedback-chip-amber .feedback-chip-edit:hover {
-    background: rgba(245, 158, 11, 0.25);
-}
-
-.feedback-chip-gradient .feedback-chip-edit {
-    background: rgba(100, 100, 100, 0.1);
-    color: #525252;
-}
-
+.feedback-chip-amber .feedback-chip-edit:hover,
 .feedback-chip-gradient .feedback-chip-edit:hover {
-    background: rgba(100, 100, 100, 0.2);
+    background: rgba(107, 114, 128, 0.2);
 }
 
 /* Chip text - inline editable */
@@ -1069,9 +1096,10 @@ body:has(.feedback-chip.active) #essay-content::selection {
     border-radius: 8px;
     font-size: 13px;
     font-weight: 700;
-    color: white;
+    color: #374151;
+    background-color: white;
     white-space: normal !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
     z-index: 1000;
     pointer-events: auto;
     min-width: 200px;
@@ -1113,11 +1141,11 @@ body:has(.feedback-chip.active) #essay-content::selection {
 }
 
 .bubble-text:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.15);
 }
 
 .bubble-text:focus {
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.25);
 }
 
 .highlight-bubble.editing {
@@ -1188,26 +1216,26 @@ body:has(.feedback-chip.active) #essay-content::selection {
 .bubble-edit-input {
     flex: 1;
     border: none;
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(0, 0, 0, 0.05);
     border-radius: 4px;
     padding: 4px 8px;
     font-size: 13px;
     font-weight: 600;
-    color: white;
+    color: #374151;
     outline: none;
 }
 
 .bubble-edit-input::placeholder {
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(0, 0, 0, 0.4);
 }
 
 .bubble-save-btn {
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.3);
+    background: rgba(0, 0, 0, 0.1);
     border: none;
-    color: white;
+    color: #374151;
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
@@ -1221,7 +1249,7 @@ body:has(.feedback-chip.active) #essay-content::selection {
 }
 
 .bubble-save-btn:hover {
-    background: rgba(255, 255, 255, 0.5);
+    background: rgba(0, 0, 0, 0.2);
     transform: scale(1.1);
 }
 
@@ -1246,6 +1274,7 @@ body:has(.feedback-chip.active) #essay-content::selection {
     height: 0;
     border-left: 8px solid transparent;
     border-right: 8px solid transparent;
+    border-top: 8px solid white;
 }
 
 /* Arrow styles for top left */
@@ -1259,6 +1288,7 @@ body:has(.feedback-chip.active) #essay-content::selection {
     height: 0;
     border-left: 8px solid transparent;
     border-right: 8px solid transparent;
+    border-top: 8px solid white;
 }
 
 /* Arrow styles for top right */
@@ -1272,6 +1302,7 @@ body:has(.feedback-chip.active) #essay-content::selection {
     height: 0;
     border-left: 8px solid transparent;
     border-right: 8px solid transparent;
+    border-top: 8px solid white;
 }
 
 /* Arrow styles for bottom center */
@@ -1285,6 +1316,7 @@ body:has(.feedback-chip.active) #essay-content::selection {
     height: 0;
     border-left: 8px solid transparent;
     border-right: 8px solid transparent;
+    border-bottom: 8px solid white;
 }
 
 /* Arrow styles for bottom left */
@@ -1298,6 +1330,7 @@ body:has(.feedback-chip.active) #essay-content::selection {
     height: 0;
     border-left: 8px solid transparent;
     border-right: 8px solid transparent;
+    border-bottom: 8px solid white;
 }
 
 /* Arrow styles for bottom right */
@@ -1311,60 +1344,53 @@ body:has(.feedback-chip.active) #essay-content::selection {
     height: 0;
     border-left: 8px solid transparent;
     border-right: 8px solid transparent;
+    border-bottom: 8px solid white;
 }
 
+/* Green bubble styling */
 .bubble-green {
     background-color: #10b981;
+    color: white;
 }
 
-/* Green arrows for top positions */
 .bubble-green.bubble-pos-top-center::after,
 .bubble-green.bubble-pos-top-left::after,
 .bubble-green.bubble-pos-top-right::after,
 .bubble-green:not([class*="bubble-pos-"])::after {
-    border-top: 8px solid #10b981;
+    border-top-color: #10b981;
 }
 
-/* Green arrow for bottom positions */
 .bubble-green.bubble-pos-bottom-center::after,
 .bubble-green.bubble-pos-bottom-left::after,
 .bubble-green.bubble-pos-bottom-right::after {
-    border-bottom: 8px solid #10b981;
+    border-bottom-color: #10b981;
 }
 
+/* Yellow/Amber bubble styling */
 .bubble-yellow,
-.bubble-red,
 .bubble-amber {
     background-color: #f59e0b;
+    color: white;
 }
 
-/* Amber arrows for top positions */
 .bubble-yellow.bubble-pos-top-center::after,
 .bubble-yellow.bubble-pos-top-left::after,
 .bubble-yellow.bubble-pos-top-right::after,
 .bubble-yellow:not([class*="bubble-pos-"])::after,
-.bubble-red.bubble-pos-top-center::after,
-.bubble-red.bubble-pos-top-left::after,
-.bubble-red.bubble-pos-top-right::after,
-.bubble-red:not([class*="bubble-pos-"])::after,
 .bubble-amber.bubble-pos-top-center::after,
 .bubble-amber.bubble-pos-top-left::after,
 .bubble-amber.bubble-pos-top-right::after,
 .bubble-amber:not([class*="bubble-pos-"])::after {
-    border-top: 8px solid #f59e0b;
+    border-top-color: #f59e0b;
 }
 
-/* Amber arrow for bottom positions */
 .bubble-yellow.bubble-pos-bottom-center::after,
 .bubble-yellow.bubble-pos-bottom-left::after,
 .bubble-yellow.bubble-pos-bottom-right::after,
-.bubble-red.bubble-pos-bottom-center::after,
-.bubble-red.bubble-pos-bottom-left::after,
-.bubble-red.bubble-pos-bottom-right::after,
 .bubble-amber.bubble-pos-bottom-center::after,
 .bubble-amber.bubble-pos-bottom-left::after,
 .bubble-amber.bubble-pos-bottom-right::after {
-    border-bottom: 8px solid #f59e0b;
+    border-bottom-color: #f59e0b;
 }
 
 @keyframes bubbleAppear {
@@ -2750,13 +2776,12 @@ body:has(.feedback-chip.active) #essay-content::selection {
     border: 1.5px dashed currentColor !important;
 }
 
+/* Neutral draft chip borders */
 .draft-chip.feedback-chip-amber,
-.draft-chip.feedback-chip-yellow {
-    border-color: #d97706 !important;
-}
-
-.draft-chip.feedback-chip-green {
-    border-color: #059669 !important;
+.draft-chip.feedback-chip-yellow,
+.draft-chip.feedback-chip-green,
+.draft-chip.feedback-chip-gradient {
+    border-color: #9ca3af !important;
 }
 
 /* Placeholder text for empty draft */

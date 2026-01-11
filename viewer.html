@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Essay Feedback Viewer</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style.css?v=58">
+    <link rel="stylesheet" href="style.css?v=61">
 </head>
 <body class="bg-gray-50 min-h-screen">
     <main class="w-full flex h-screen">
@@ -56,40 +56,52 @@
         </aside>
 
         <div class="flex-1 flex gap-0 px-6 py-8 max-w-[1800px] mx-auto" id="main-content">
-            <!-- Stimulus Panel - Hidden by default, shown for Section B essays -->
-            <div class="stimulus-panel hidden" id="stimulus-panel">
-                <div class="stimulus-panel-header">
-                    <span class="stimulus-panel-title">Stimulus</span>
-                    <div class="stimulus-panel-actions">
-                        <button class="stimulus-action-btn" id="stimulus-expand" title="Expand panel">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <polyline points="15 3 21 3 21 9"></polyline>
-                                <polyline points="9 21 3 21 3 15"></polyline>
-                                <line x1="21" y1="3" x2="14" y2="10"></line>
-                                <line x1="3" y1="21" x2="10" y2="14"></line>
-                            </svg>
-                        </button>
-                        <button class="stimulus-action-btn" id="stimulus-open-tab" title="Open in new tab">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                <polyline points="15 3 21 3 21 9"></polyline>
-                                <line x1="10" y1="14" x2="21" y2="3"></line>
-                            </svg>
-                        </button>
-                        <button class="stimulus-action-btn" id="stimulus-toggle" title="Collapse panel">
-                            <svg class="stimulus-toggle-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <polyline points="15 18 9 12 15 6"></polyline>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-                <div class="stimulus-panel-content">
-                    <img id="stimulus-image" src="" alt="Stimulus image" class="stimulus-image" />
-                </div>
-            </div>
-
             <!-- Essay Column - Full width initially -->
             <div class="essay-column flex-1 bg-white rounded-lg shadow-lg overflow-clip transition-all duration-300 relative" id="essay-column">
+                <!-- Stimulus Panel - Hidden by default, shown for Section B essays -->
+                <!-- When collapsed: floats as button in top-left of essay -->
+                <!-- When expanded: fixed position side panel -->
+                <div class="stimulus-panel hidden" id="stimulus-panel">
+                    <div class="stimulus-panel-header">
+                        <span class="stimulus-panel-title">Stimulus</span>
+                        <div class="stimulus-panel-actions">
+                            <button class="stimulus-action-btn" id="stimulus-expand" title="Expand panel">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="15 3 21 3 21 9"></polyline>
+                                    <polyline points="9 21 3 21 3 15"></polyline>
+                                    <line x1="21" y1="3" x2="14" y2="10"></line>
+                                    <line x1="3" y1="21" x2="10" y2="14"></line>
+                                </svg>
+                            </button>
+                            <button class="stimulus-action-btn" id="stimulus-open-tab" title="Open in new tab">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    <polyline points="15 3 21 3 21 9"></polyline>
+                                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                                </svg>
+                            </button>
+                            <button class="stimulus-action-btn" id="stimulus-toggle" title="Collapse panel">
+                                <svg class="stimulus-toggle-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="15 18 9 12 15 6"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="stimulus-panel-content">
+                        <img id="stimulus-image" src="" alt="Stimulus image" class="stimulus-image" />
+                    </div>
+                    <!-- Collapsed state content - shown only when panel is collapsed -->
+                    <div class="stimulus-collapsed-content">
+                        <div class="stimulus-collapsed-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21 15 16 10 5 21"></polyline>
+                            </svg>
+                        </div>
+                        <span class="stimulus-collapsed-label">View Stimulus</span>
+                    </div>
+                </div>
                 <!-- Highlight Color Selector (only visible in annotation mode) -->
                 <div id="highlight-color-selector" class="highlight-color-selector hidden">
                     <button class="highlight-color-btn highlight-color-btn-green" data-color="green" title="Highlight something good">
@@ -223,6 +235,6 @@
         </div>
     </div>
 
-    <script type="module" src="src/main.js?v=7"></script>
+    <script type="module" src="src/main.js?v=8"></script></invoke>
 </body>
 </html>
