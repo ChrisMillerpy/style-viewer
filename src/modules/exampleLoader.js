@@ -316,65 +316,6 @@ function hasSourceTeacherFeedback(data) {
     return data.teacherFeedback && Array.isArray(data.teacherFeedback) && data.teacherFeedback.length > 0;
 }
 
-/**
- * Normalize Section B feedback to Section A format
- * Converts content with cite tags into points with nested highlights
- */
-function normalizeFeedbackFormat(data) {
-    if (!data || !data.aiFeedback) return data;
-
-    // Check if this is Section B format (has top-level highlights)
-    if (!data.highlights || typeof data.highlights !== 'object') {
-        return data; // Already Section A format
-    }
-
-    // Transform each feedback section
-    const normalizedFeedback = data.aiFeedback.map((section, sectionIndex) => {
-        // Skip if already has points
-        if (section.points) return section;
-
-        // Parse content bullets into points
-        if (section.content && section.content.includes(' - <cite')) {
-            const bullets = section.content.split(/\n?\s*-\s*/).filter(b => b.trim());
-
-            const points = bullets.map(bullet => {
-                const citeMatch = bullet.match(/<cite data-cite="([\w]+)" data-type="(green|amber|yellow|red)">(.*?)<\/cite>/);
-
-                if (citeMatch) {
-                    const citeId = citeMatch[1];
-                    const text = citeMatch[3].trim();
-
-                    // Pull highlights from top-level highlights object
-                    const highlightsForCite = data.highlights[citeId] || [];
-
-                    // Convert to Section A format with sectionIndex
-                    const highlights = highlightsForCite.map(h => ({
-                        text: h.text,
-                        comment: h.comment,
-                        sectionIndex: sectionIndex  // Add for color derivation
-                    }));
-
-                    return { text, highlights };
-                }
-                return null;
-            }).filter(p => p !== null);
-
-            return {
-                title: section.title,
-                points: points
-            };
-        }
-
-        // Keep content as-is for non-bullet sections (like "Next Steps")
-        return section;
-    });
-
-    return {
-        ...data,
-        aiFeedback: normalizedFeedback
-        // Keep original highlights for reference but won't be used
-    };
-}
 
 /**
  * Main content rendering
@@ -383,22 +324,19 @@ function renderContent(essayText, data) {
     setActiveHighlight(null);
     _currentEssayText = essayText;
 
-    // Normalize Section B format to Section A
-    const normalizedData = normalizeFeedbackFormat(data);
-
     // Initialize AI grades from data
-    initGradesFromData(normalizedData);
+    initGradesFromData(data);
 
     // Get feedback source
-    const feedbackForHighlights = getSourceFeedback(normalizedData);
-    const highlights = extractHighlightsFromFeedback(feedbackForHighlights) || normalizedData.highlights || {};
-    
+    const feedbackForHighlights = getSourceFeedback(data);
+    const highlights = extractHighlightsFromFeedback(feedbackForHighlights) || {};
+
     // Render essay with highlights
     renderEssayText(essayText, highlights);
 
     // Check for saved reveal stage or if this is a reviewed export
     const savedStage = getSavedRevealStage();
-    const isReviewedExport = hasSourceTeacherFeedback(normalizedData);
+    const isReviewedExport = hasSourceTeacherFeedback(data);
 
     // DEV_MODE: Skip to Stage 3 immediately
     if (IS_LOCALHOST && DEV_MODE) {
@@ -406,7 +344,7 @@ function renderContent(essayText, data) {
         if (!hasTeacherFeedback()) {
             initTeacherFeedback(feedbackForHighlights);
         }
-        showFeedbackStage(feedbackForHighlights, normalizedData.justification);
+        showFeedbackStage(feedbackForHighlights, data.justification);
         showGradesStage();
         return;
     }
@@ -415,9 +353,9 @@ function renderContent(essayText, data) {
     if (isReviewedExport) {
         setRevealStage(REVEAL_STAGE.COMPLETE);
         if (!hasTeacherFeedback()) {
-            initTeacherFeedback(normalizedData.teacherFeedback);
+            initTeacherFeedback(data.teacherFeedback);
         }
-        showFeedbackStage(normalizedData.teacherFeedback, normalizedData.justification);
+        showFeedbackStage(data.teacherFeedback, data.justification);
         showGradesStage();
         return;
     }
@@ -429,7 +367,7 @@ function renderContent(essayText, data) {
             initTeacherFeedback(feedbackForHighlights);
         }
         const feedbackToShow = getTeacherFeedback() || feedbackForHighlights;
-        showFeedbackStage(feedbackToShow, normalizedData.justification);
+        showFeedbackStage(feedbackToShow, data.justification);
 
         if (savedStage >= REVEAL_STAGE.COMPLETE) {
             showGradesStage();

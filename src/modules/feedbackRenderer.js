@@ -222,9 +222,8 @@ export function renderFeedback(feedbackSections, justification, options = {}) {
             if (displayContent === undefined) {
                 displayContent = section.content;
             }
-            const processedContent = processCiteTags(displayContent);
             html += `<div class="feedback-content-wrapper" data-section="${index}">`;
-            html += `<div class="text-sm text-gray-900 leading-relaxed feedback-content-text" data-section="${index}">${processedContent}</div>`;
+            html += `<div class="text-sm text-gray-900 leading-relaxed feedback-content-text" data-section="${index}">${displayContent}</div>`;
             html += `</div>`;
         }
         
@@ -232,34 +231,4 @@ export function renderFeedback(feedbackSections, justification, options = {}) {
     });
     
     feedbackContent.innerHTML = html;
-}
-
-// ============= CITE TAG PROCESSING =============
-
-/**
- * Process <cite> tags into citation circles
- */
-export function processCiteTags(content) {
-    if (!/<cite/.test(content) && !/<span class="text-/.test(content)) {
-        return content;
-    }
-
-    let processedContent = content.replace(
-        /<cite data-cite="([\w]+)" data-type="(green|amber|yellow|red)">(.*?)<\/cite>/g,
-        (match, citeId, type, text) => {
-            const color = type === 'green' ? 'bg-emerald-500' :
-                          type === 'red' ? 'bg-red-500' :
-                          'bg-amber-500';
-            if (text === '') {
-                return `<span class="citation-circle ${color}" data-cite="${citeId}" data-type="${type}">${citeId}</span>`;
-            } else {
-                const textColor = type === 'green' ? 'citation-text-green' :
-                                  type === 'red' ? 'citation-text-red' :
-                                  'citation-text-amber';
-                return `<span class="citation-wrapper ${textColor}">${text} <span class="citation-circle ${color}" data-cite="${citeId}" data-type="${type}">${citeId}</span></span>`;
-            }
-        }
-    );
-
-    return processedContent;
 }

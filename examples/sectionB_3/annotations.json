@@ -11,101 +11,110 @@
   "aiFeedback": [
     {
       "title": "Ideas from framework, title, and stimulus",
-      "content": " - <cite data-cite=\"1\" data-type=\"green\">You effectively explore the idea of not belonging in a new place through the beach setting.</cite>\n - <cite data-cite=\"2\" data-type=\"amber\">While you mention 'feeling' and 'peace,' you never explicitly engage with Stimulus 3's central idea: \"Home is not a place, but a feeling.\" Reference this stimulus directly in your piece and explore what it means for your character - how the beach became a feeling of home, not just a physical location.</cite>"
+      "points": [
+        {
+          "text": "You effectively explore the idea of not belonging in a new place through the beach setting.",
+          "highlights": [
+            {
+              "text": "It was a feeling unfamiliar to her, a feeling of discomfort",
+              "comment": "Shows unfamiliarity and not belonging"
+            },
+            {
+              "text": "She found herself in hallways, on courts and in houses where everything moved too fast for her to keep up",
+              "comment": "Explores not belonging in new place"
+            }
+          ]
+        },
+        {
+          "text": "While you mention 'feeling' and 'peace,' you never explicitly engage with Stimulus 3's central idea: \"Home is not a place, but a feeling.\" Reference this stimulus directly in your piece and explore what it means for your character - how the beach became a feeling of home, not just a physical location.",
+          "highlights": [
+            {
+              "text": "she found peace after feeling discomfort at that spot on the beach",
+              "comment": "Mentions feeling but could explicitly connect to stimulus 'Home is not a place, but a feeling'"
+            },
+            {
+              "text": "the peace she felt at home, in her spot, on the beach",
+              "comment": "Could develop connection between place and feeling more"
+            }
+          ]
+        }
+      ]
     },
     {
       "title": "Purpose and voice",
-      "content": " - <cite data-cite=\"3\" data-type=\"amber\">The jump to adulthood (\"she found herself in the big city working 9-5\") is immediate and poorly motivated. Try to motivate this transition with more development of the intervening years or a clear structural break.</cite>\n - <cite data-cite=\"3a\" data-type=\"amber\">The middle section (friends, boyfriend, netball) reads as a rushed summary listing events. Instead, develop one or two key moments in detail with dialogue and specific scenes that show her finding belonging.</cite>"
+      "points": [
+        {
+          "text": "The jump to adulthood (\"she found herself in the big city working 9-5\") is immediate and poorly motivated. Try to motivate this transition with more development of the intervening years or a clear structural break.",
+          "highlights": [
+            {
+              "text": "More time passed and she found herself in the big city working 9-5, 5 days a week.",
+              "comment": "Abrupt jump from teenager to adult - needs transition or development"
+            }
+          ]
+        },
+        {
+          "text": "The middle section (friends, boyfriend, netball) reads as a rushed summary listing events. Instead, develop one or two key moments in detail with dialogue and specific scenes that show her finding belonging.",
+          "highlights": [
+            {
+              "text": "Time passed and she found her people, She made friends, got a boyfriend and joined a netball team.",
+              "comment": "Rushed summary listing events - develop one specific moment instead"
+            }
+          ]
+        }
+      ]
     },
     {
       "title": "Use of text structures and language features",
-      "content": " - <cite data-cite=\"4\" data-type=\"green\">You have some nice moments of showing like \"The Salty wind tugged at her hair\" that create vivid imagery.</cite>\n - <cite data-cite=\"5\" data-type=\"amber\">However, a lot of the character's feeling and emotion is stated rather than demonstrated. Show don't tell more - use actions, dialogue, and sensory details instead of stating feelings directly.</cite>\n - <cite data-cite=\"5a\" data-type=\"amber\">Watch for repetitive phrasing - 'she found' appears frequently ('found her people,' 'found herself back,' 'found peace,' 'found them discussing'). Vary your sentence structures and word choices.</cite>"
+      "points": [
+        {
+          "text": "You have some nice moments of showing like \"The Salty wind tugged at her hair\" that create vivid imagery.",
+          "highlights": [
+            {
+              "text": "The Salty wind tugged at her hair",
+              "comment": "Good showing - vivid sensory detail"
+            },
+            {
+              "text": "The sand slipped between her toes",
+              "comment": "Nice sensory imagery"
+            }
+          ]
+        },
+        {
+          "text": "However, a lot of the character's feeling and emotion is stated rather than demonstrated. Show don't tell more - use actions, dialogue, and sensory details instead of stating feelings directly.",
+          "highlights": [
+            {
+              "text": "she slowly felt more alone",
+              "comment": "Telling emotion - could show through actions/behavior"
+            },
+            {
+              "text": "she found peace",
+              "comment": "Telling - show what peace looks like through details"
+            },
+            {
+              "text": "She shared and reflected on how she found peace after feeling discomfort",
+              "comment": "Stating feelings - demonstrate through specific actions or dialogue"
+            }
+          ]
+        },
+        {
+          "text": "Watch for repetitive phrasing - 'she found' appears frequently ('found her people,' 'found herself back,' 'found peace,' 'found them discussing'). Vary your sentence structures and word choices.",
+          "highlights": [
+            {
+              "text": "she found her people, She made friends, got a boyfriend and joined a netball team. She found herself back",
+              "comment": "Repetitive 'found' - varies structure"
+            },
+            {
+              "text": "found them discussing",
+              "comment": "Another 'found'"
+            },
+            {
+              "text": "she found peace",
+              "comment": "Yet another 'found'"
+            }
+          ]
+        }
+      ]
     }
   ],
-  "highlights": {
-    "1": [
-      {
-        "text": "It was a feeling unfamiliar to her, a feeling of discomfort",
-        "type": "green",
-        "comment": "Shows unfamiliarity and not belonging"
-      },
-      {
-        "text": "She found herself in hallways, on courts and in houses where everything moved too fast for her to keep up",
-        "type": "green",
-        "comment": "Explores not belonging in new place"
-      }
-    ],
-    "2": [
-      {
-        "text": "she found peace after feeling discomfort at that spot on the beach",
-        "type": "amber",
-        "comment": "Mentions feeling but could explicitly connect to stimulus 'Home is not a place, but a feeling'"
-      },
-      {
-        "text": "the peace she felt at home, in her spot, on the beach",
-        "type": "amber",
-        "comment": "Could develop connection between place and feeling more"
-      }
-    ],
-    "3": [
-      {
-        "text": "More time passed and she found herself in the big city working 9-5, 5 days a week.",
-        "type": "amber",
-        "comment": "Abrupt jump from teenager to adult - needs transition or development"
-      }
-    ],
-    "3a": [
-      {
-        "text": "Time passed and she found her people, She made friends, got a boyfriend and joined a netball team.",
-        "type": "amber",
-        "comment": "Rushed summary listing events - develop one specific moment instead"
-      }
-    ],
-    "4": [
-      {
-        "text": "The Salty wind tugged at her hair",
-        "type": "green",
-        "comment": "Good showing - vivid sensory detail"
-      },
-      {
-        "text": "The sand slipped between her toes",
-        "type": "green",
-        "comment": "Nice sensory imagery"
-      }
-    ],
-    "5": [
-      {
-        "text": "she slowly felt more alone",
-        "type": "amber",
-        "comment": "Telling emotion - could show through actions/behavior"
-      },
-      {
-        "text": "she found peace",
-        "type": "amber",
-        "comment": "Telling - show what peace looks like through details"
-      },
-      {
-        "text": "She shared and reflected on how she found peace after feeling discomfort",
-        "type": "amber",
-        "comment": "Stating feelings - demonstrate through specific actions or dialogue"
-      }
-    ],
-    "5a": [
-      {
-        "text": "she found her people, She made friends, got a boyfriend and joined a netball team. She found herself back",
-        "type": "amber",
-        "comment": "Repetitive 'found' - varies structure"
-      },
-      {
-        "text": "found them discussing",
-        "type": "amber",
-        "comment": "Another 'found'"
-      },
-      {
-        "text": "she found peace",
-        "type": "amber",
-        "comment": "Yet another 'found'"
-      }
-    ]
-  }
+  "teacherFeedback": null
 }

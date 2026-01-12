@@ -11,94 +11,101 @@
   "aiFeedback": [
     {
       "title": "Ideas from framework, title, and stimulus",
-      "content": " - <cite data-cite=\"1\" data-type=\"green\">You identified a theme related to the title by discussing a lack of belonging in a new place.</cite>\n - <cite data-cite=\"2\" data-type=\"amber\">Your opening \"this is not my home\" echoes Stimulus 3 (\"Home is not a place, but a feeling\"). Make this connection explicit in your piece - explore HOW this place fails to inspire the feeling of home despite being where you live.</cite>\n - <cite data-cite=\"2a\" data-type=\"red\">The piece is only approximately 150 words when the requirement is 800-1000 words. This severely limits your ability to develop ideas and demonstrate your writing skills.</cite>"
+      "points": [
+        {
+          "text": "You identified a theme related to the title by discussing a lack of belonging in a new place.",
+          "highlights": [
+            {
+              "text": "but this is not my home",
+              "comment": "Theme of not belonging"
+            },
+            {
+              "text": "but this is not home",
+              "comment": "Repetition emphasizes lack of belonging"
+            }
+          ]
+        },
+        {
+          "text": "Your opening \"this is not my home\" echoes Stimulus 3 (\"Home is not a place, but a feeling\"). Make this connection explicit in your piece - explore HOW this place fails to inspire the feeling of home despite being where you live.",
+          "highlights": [
+            {
+              "text": "I have lived here for almost three years now, but this is not my home.",
+              "comment": "Missing that final step that links this to the difference between the place and feeling"
+            },
+            {
+              "text": "The soft sand",
+              "comment": "Reference to stimulus 2 (derelict house with sand)"
+            }
+          ]
+        },
+        {
+          "text": "The piece is only approximately 150 words when the requirement is 800-1000 words. This severely limits your ability to develop ideas and demonstrate your writing skills.",
+          "highlights": [
+            {
+              "text": "but if you look past it you get a glimpse of the feilds of grass.",
+              "comment": "Essay ends here at ~150 words - needs 650+ more words to meet requirement"
+            }
+          ]
+        }
+      ]
     },
     {
       "title": "Purpose and voice",
-      "content": " - <cite data-cite=\"3\" data-type=\"amber\">You use a downbeat longing tone which is good, but the essay is too short to demonstrate any other purpose beyond an introduction to the displaced character. This reads like the opening of a larger piece.</cite>"
+      "points": [
+        {
+          "text": "You use a downbeat longing tone which is good, but the essay is too short to demonstrate any other purpose beyond an introduction to the displaced character. This reads like the opening of a larger piece.",
+          "highlights": [
+            {
+              "text": "I could hear the crickets chirping from every direction",
+              "comment": "Nostalgic longing tone"
+            },
+            {
+              "text": "I hear no crickets, just cars, horns and people talking",
+              "comment": "Downbeat contrast"
+            },
+            {
+              "text": "but if you look past it you get a glimpse of the feilds of grass.",
+              "comment": "Essay ends abruptly - needs more development"
+            }
+          ]
+        }
+      ]
     },
     {
       "title": "Use of text structures and language features",
-      "content": " - <cite data-cite=\"4\" data-type=\"green\">There is some nice imagery of the unfamiliar feeling of the place.</cite>\n - <cite data-cite=\"4a\" data-type=\"amber\">The past vs. present contrast structure is effective as a framework, but needs expansion. Instead of listing differences, develop full scenes - show us a complete moment at 'home' and a complete moment 'here' with dialogue, actions, and sensory details.</cite>"
+      "points": [
+        {
+          "text": "There is some nice imagery of the unfamiliar feeling of the place.",
+          "highlights": [
+            {
+              "text": "the water is flat, murky and filled with rocks",
+              "comment": "Imagery of unfamiliar, unpleasant place"
+            },
+            {
+              "text": "the lights from the passing cars and the city, are every where",
+              "comment": "Unfamiliar urban environment"
+            },
+            {
+              "text": "he just lies nex to the window and looks outside",
+              "comment": "Even the dog feels displaced"
+            }
+          ]
+        },
+        {
+          "text": "The past vs. present contrast structure is effective as a framework, but needs expansion. Instead of listing differences, develop full scenes - show us a complete moment at 'home' and a complete moment 'here' with dialogue, actions, and sensory details.",
+          "highlights": [
+            {
+              "text": "At home I could walk five minutes to the beach and swim for hours in the cold water.",
+              "comment": "This could be a full scene - who did you go with? What did you feel touching the water? What happened there?"
+            },
+            {
+              "text": "Muffin would greet me at the gate by wagging his tail",
+              "comment": "Nice detail - could be expanded into a full moment with dialogue and actions"
+            }
+          ]
+        }
+      ]
     }
   ],
-  "highlights": {
-    "1": [
-      {
-        "text": "but this is not my home",
-        "type": "green",
-        "comment": "Theme of not belonging"
-      },
-      {
-        "text": "but this is not home",
-        "type": "green",
-        "comment": "Repetition emphasizes lack of belonging"
-      }
-    ],
-    "2": [
-      {
-        "text": "I have lived here for almost three years now, but this is not my home.",
-        "type": "amber",
-        "comment": "Missing that final step that links this to the difference between the place and feeling"
-      },
-      {
-        "text": "The soft sand",
-        "type": "green",
-        "comment": "Reference to stimulus 2 (derelict house with sand)"
-      }
-    ],
-    "2a": [
-      {
-        "text": "but if you look past it you get a glimpse of the feilds of grass.",
-        "type": "red",
-        "comment": "Essay ends here at ~150 words - needs 650+ more words to meet requirement"
-      }
-    ],
-    "3": [
-      {
-        "text": "I could hear the crickets chirping from every direction",
-        "type": "amber",
-        "comment": "Nostalgic longing tone"
-      },
-      {
-        "text": "I hear no crickets, just cars, horns and people talking",
-        "type": "amber",
-        "comment": "Downbeat contrast"
-      },
-      {
-        "text": "but if you look past it you get a glimpse of the feilds of grass.",
-        "type": "amber",
-        "comment": "Essay ends abruptly - needs more development"
-      }
-    ],
-    "4": [
-      {
-        "text": "the water is flat, murky and filled with rocks",
-        "type": "green",
-        "comment": "Imagery of unfamiliar, unpleasant place"
-      },
-      {
-        "text": "the lights from the passing cars and the city, are every where",
-        "type": "green",
-        "comment": "Unfamiliar urban environment"
-      },
-      {
-        "text": "he just lies nex to the window and looks outside",
-        "type": "green",
-        "comment": "Even the dog feels displaced"
-      }
-    ],
-    "4a": [
-      {
-        "text": "At home I could walk five minutes to the beach and swim for hours in the cold water.",
-        "type": "amber",
-        "comment": "This could be a full scene - who did you go with? What did you feel touching the water? What happened there?"
-      },
-      {
-        "text": "Muffin would greet me at the gate by wagging his tail",
-        "type": "amber",
-        "comment": "Nice detail - could be expanded into a full moment with dialogue and actions"
-      }
-    ]
-  }
+  "teacherFeedback": null
 }
