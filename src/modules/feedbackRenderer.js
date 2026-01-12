@@ -208,13 +208,13 @@ export function renderFeedback(feedbackSections, justification, options = {}) {
                 const chipClass = getChipClassFromSection(index);
                 const chipColor = getCriterionColorName(index);
                 let displayText = getEditedFeedbackText(citeId) || point.text;
-                
+
                 html += `<div class="feedback-chip ${chipClass}" data-cite="${citeId}" data-section="${index}" data-color="${chipColor}" data-point="${pointIndex}">`;
                 html += `<span class="feedback-chip-text" contenteditable="true" spellcheck="false">${displayText}</span>`;
                 html += `<button class="feedback-chip-delete" title="Remove">×</button>`;
                 html += '</div>';
             });
-            
+
             html += `<button class="feedback-add-btn" data-section="${index}" title="Add custom feedback">+</button>`;
             html += '</div>';
         } else if (section.content) {
@@ -243,19 +243,23 @@ export function processCiteTags(content) {
     if (!/<cite/.test(content) && !/<span class="text-/.test(content)) {
         return content;
     }
-    
+
     let processedContent = content.replace(
-        /<cite data-cite="(\d+)" data-type="(green|amber|yellow)">(.*?)<\/cite>/g,
+        /<cite data-cite="([\w]+)" data-type="(green|amber|yellow|red)">(.*?)<\/cite>/g,
         (match, citeId, type, text) => {
-            const color = type === 'green' ? 'bg-emerald-500' : 'bg-amber-500';
+            const color = type === 'green' ? 'bg-emerald-500' :
+                          type === 'red' ? 'bg-red-500' :
+                          'bg-amber-500';
             if (text === '') {
                 return `<span class="citation-circle ${color}" data-cite="${citeId}" data-type="${type}">${citeId}</span>`;
             } else {
-                const textColor = type === 'green' ? 'citation-text-green' : 'citation-text-amber';
+                const textColor = type === 'green' ? 'citation-text-green' :
+                                  type === 'red' ? 'citation-text-red' :
+                                  'citation-text-amber';
                 return `<span class="citation-wrapper ${textColor}">${text} <span class="citation-circle ${color}" data-cite="${citeId}" data-type="${type}">${citeId}</span></span>`;
             }
         }
     );
-    
+
     return processedContent;
 }

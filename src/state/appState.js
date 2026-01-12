@@ -19,8 +19,8 @@ export const REVEAL_STAGE = {
 };
 
 // Examples organized by section
-export const SECTION_A_EXAMPLES = ['06', '22', '66', '67', '87', '95', '8529', '38795', '5775', '5792'];
-export const SECTION_B_EXAMPLES = ['22b'];
+export const SECTION_A_EXAMPLES = ['06', '22', '66', '67'];
+export const SECTION_B_EXAMPLES = ['sectionB_1', 'sectionB_2', 'sectionB_3', 'sectionB_4'];
 export const EXAMPLES = [...SECTION_A_EXAMPLES, ...SECTION_B_EXAMPLES];
 export const STORAGE_KEY = 'essayFeedbackViewerState';
 
@@ -30,7 +30,7 @@ export const DEV_MODE = false;
 // ============= APPLICATION STATE =============
 
 // Current example being viewed
-let _currentExample = '8529';
+let _currentExample = '06';
 
 // Currently active highlight ID
 let _activeHighlight = null;

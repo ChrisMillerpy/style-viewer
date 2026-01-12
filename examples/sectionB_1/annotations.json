@@ -1,0 +1,132 @@
+{
+  "id": "sectionB_1",
+  "grades": {
+    "aiSuggested": {
+      "finalGrade": 7,
+      "sacGrade": 30
+    },
+    "teacherInitial": null,
+    "teacherFinal": null
+  },
+  "aiFeedback": [
+    {
+      "title": "Ideas from framework, title, and stimulus",
+      "content": " - <cite data-cite=\"1\" data-type=\"green\">You delve into the ideas of stimulus 3 and explore them well, the introduction packs many ideas into a short space and sets the theme of the piece.</cite>\n - <cite data-cite=\"1a\" data-type=\"green\">Your piece successfully explores \"connection to country\" through the Palawa people's relationship to the Bass Strait and the land, which directly addresses what the question asks for.</cite>\n - <cite data-cite=\"2\" data-type=\"amber\">The title \"belonging\" is referenced in your introduction and conclusion but could be woven into the middle sections. For example, when discussing the Frontier Wars or Bass Strait, explicitly connect these historical moments to how the Palawa people belonged to country despite displacement.</cite>"
+    },
+    {
+      "title": "Purpose and voice",
+      "content": " - <cite data-cite=\"3\" data-type=\"green\">The purpose of the piece is consistent and achieves the task of educating the audience about the Palawa people and their heritage well.</cite>\n - <cite data-cite=\"3a\" data-type=\"green\">Your deep cultural knowledge and personal connection to the Palawa people creates an authentic, authoritative voice - this is a significant strength of the piece.</cite>\n - <cite data-cite=\"4\" data-type=\"amber\">Your voice is also consistent and appropriate to the text but could be more engaging. At times the piece reads slightly monotonously in the historical sections.</cite>"
+    },
+    {
+      "title": "Use of text structures and language features",
+      "content": " - <cite data-cite=\"5\" data-type=\"green\">You describe Old Dar with vivid, specific details that create a clear picture of him as a person.</cite>\n - <cite data-cite=\"5a\" data-type=\"amber\">However, other sections like the Bass Strait paragraph provide factual information (it 'filled their lakes, rivers, ponds and dams') rather than evocative imagery. Try using sensory details: how did the waters look, sound, feel to the Palawa people?</cite>\n - <cite data-cite=\"6\" data-type=\"amber\">The use of a simile is appreciated in the second last paragraph but it leaves a confused impression of the school of fish. The fish belong in the water but the European settlers are displacers and foreign to the waters. This contradiction could be resolved with a more appropriate use of imagery.</cite>\n - <cite data-cite=\"7\" data-type=\"green\">The text structure is clear and appropriate to the piece.</cite>"
+    }
+  ],
+  "highlights": {
+    "1": [
+      {
+        "text": "Home is not a place but a feeling. Home is not a place but has meaning. Home is not a place but gives purpose.",
+        "type": "green",
+        "comment": "Explores stimulus 3 effectively through repetition"
+      },
+      {
+        "text": "My piece reflects upon a book titled \"Old Dar\"",
+        "type": "green",
+        "comment": "Sets clear theme of the piece"
+      }
+    ],
+    "1a": [
+      {
+        "text": "Their connection to country showed great efforts during these times of war",
+        "type": "green",
+        "comment": "Addresses 'connection to country' from the question"
+      },
+      {
+        "text": "Home is not a place but what spiritually connects me to country",
+        "type": "green",
+        "comment": "Explicitly explores connection to country"
+      }
+    ],
+    "2": [
+      {
+        "text": "allows a sense of belonging",
+        "type": "amber",
+        "comment": "Belonging mentioned in intro"
+      },
+      {
+        "text": "All these events shape how I feel I belong",
+        "type": "amber",
+        "comment": "Belonging only returns at the very end - needs more throughout"
+      }
+    ],
+    "3": [
+      {
+        "text": "the Palawa people, my people",
+        "type": "green",
+        "comment": "Personal connection to Palawa heritage"
+      },
+      {
+        "text": "Events such as the Frontier Wars, which refers to conflicts between European Settlers and Aboriginal tribes",
+        "type": "green",
+        "comment": "Historical education about Palawa people"
+      }
+    ],
+    "3a": [
+      {
+        "text": "the community to which I was born into, the Palawa people, my people",
+        "type": "green",
+        "comment": "Authentic cultural voice"
+      },
+      {
+        "text": "One of these children being my Poppy, Darrell Olsen",
+        "type": "green",
+        "comment": "Personal family history creates authority"
+      }
+    ],
+    "4": [
+      {
+        "text": "The Palawa people were mainly descendants of white sealers and Tasmania Aboriginal woman, after Silos' migration to Tasmania he married my great great Grandmother, Ella.",
+        "type": "amber",
+        "comment": "Factual recounting - could be more engaging"
+      },
+      {
+        "text": "The history of Tasmania is rich and complex, knowing the significant events and conflicts of the past has been crucial",
+        "type": "amber",
+        "comment": "Reads slightly monotonously in historical sections"
+      }
+    ],
+    "5": [
+      {
+        "text": "a strong, honest, thorough gentleman who barely ever wore shoes and was extremely tough with his hands",
+        "type": "green",
+        "comment": "Vivid description of Old Dar"
+      }
+    ],
+    "5a": [
+      {
+        "text": "it filled their lakes, rivers, ponds and dams, gave them water to drink and assisted in growing their crops",
+        "type": "amber",
+        "comment": "Factual listing - lacks sensory/evocative detail"
+      }
+    ],
+    "6": [
+      {
+        "text": "Schools of fish swim freely through the seas, like the ships that sailed into the coasts of Australia",
+        "type": "amber",
+        "comment": "Simile creates confusion - fish belong but ships/settlers don't"
+      }
+    ],
+    "7": [
+      {
+        "text": "Home is not a place but is safety.",
+        "type": "green",
+        "comment": "Structural marker - closes paragraph effectively"
+      },
+      {
+        "text": "My People, the Palawa People.",
+        "type": "green",
+        "comment": "Clear structural transition to conclusion"
+      }
+    ]
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "sectionB_4",
+  "grades": {
+    "aiSuggested": {
+      "finalGrade": 4,
+      "sacGrade": 23
+    },
+    "teacherInitial": null,
+    "teacherFinal": null
+  },
+  "aiFeedback": [
+    {
+      "title": "Ideas from framework, title, and stimulus",
+      "content": " - <cite data-cite=\"1\" data-type=\"green\">You successfully sustain the orchard metaphor throughout the piece, creating thematic coherence from opening to conclusion.</cite>\n - <cite data-cite=\"1a\" data-type=\"amber\">You discuss stimulus 1 and attempt to tie your points to it. Try to unpack this quote more and explore ideas more deeply rather than in a solely literal sense.</cite>\n - <cite data-cite=\"2\" data-type=\"amber\">There is no attempt to link to the title. You delve into how Rousseau's quote establishes a relationship between experiencing the beauty of nature and owning it, but miss the opportunity to link to the title with a reference to the idea of belonging.</cite>\n - <cite data-cite=\"2a\" data-type=\"amber\">The question asks you to explore 'country' but your piece discusses 'nature' generally. 'Country' has specific cultural meanings (especially in Indigenous Australian contexts) - consider place, land, and cultural connection rather than just environmental resources.</cite>"
+    },
+    {
+      "title": "Purpose and voice",
+      "content": " - <cite data-cite=\"3\" data-type=\"amber\">You have the foundations of a piece reflecting on the nature of society's relationship to the world but make your points with claims that do not flow clearly or seem motivated by analyzing the quote directly.</cite>\n - <cite data-cite=\"3a\" data-type=\"amber\">'Studies have proven that us humans are much happier when we can all enjoy natures gifts' is an unsupported claim. In persuasive writing, either cite specific evidence or remove unsubstantiated generalizations.</cite>\n - <cite data-cite=\"4\" data-type=\"amber\">A basic matter-of-fact tone is used throughout. While the consistency is good, a richer voice would use the words to add more meaning to the statements.</cite>"
+    },
+    {
+      "title": "Use of text structures and language features",
+      "content": " - <cite data-cite=\"5\" data-type=\"amber\">You aim to use imagery in your piece but do so with instructions to the reader. Use language techniques like metaphors and similes to spark imagination instead of telling the reader to use theirs.</cite>"
+    }
+  ],
+  "highlights": {
+    "1": [
+      {
+        "text": "Imagine standing in a beautiful orchard",
+        "type": "green",
+        "comment": "Opens with orchard metaphor"
+      },
+      {
+        "text": "However if we imagine nature as an orchard",
+        "type": "green",
+        "comment": "Returns to metaphor in middle"
+      },
+      {
+        "text": "just like we share the fruits from a beautiful tree inside of an orchard",
+        "type": "green",
+        "comment": "Concludes with orchard - sustained throughout"
+      }
+    ],
+    "1a": [
+      {
+        "text": "With this quote, Rousseau invites us to believe that our natural resources are extremely valuable, and should be shared amongst us",
+        "type": "amber",
+        "comment": "Literal interpretation - could explore deeper meaning"
+      },
+      {
+        "text": "Just like how an orchard offers its fruits to anyone who is able to harvest and enjoy them",
+        "type": "amber",
+        "comment": "Surface-level comparison to stimulus"
+      }
+    ],
+    "2": [
+      {
+        "text": "you forget that the fruits belong to all and that the land belongs to no one.",
+        "type": "amber",
+        "comment": "Uses Rousseau's quote but doesn't connect 'belong' to the title's theme of belonging"
+      },
+      {
+        "text": "This is an interesting perspective, as humans have been claiming land and owning or withholding resources from others",
+        "type": "amber",
+        "comment": "Discusses ownership - missed chance to link to belonging"
+      }
+    ],
+    "2a": [
+      {
+        "text": "Nature provides us with some incredible resources",
+        "type": "amber",
+        "comment": "Discusses 'nature' not 'country' - question asks about country"
+      },
+      {
+        "text": "the fruits of nature",
+        "type": "amber",
+        "comment": "'Nature' - could explore 'country' (land, place, cultural connection)"
+      },
+      {
+        "text": "Rosseau",
+        "type": "red",
+        "comment": "Spelling error: Rousseau"
+      }
+    ],
+    "3": [
+      {
+        "text": "This greediness can prove to be disastrous for our natural resources and also for humans ourselves.",
+        "type": "amber",
+        "comment": "Vague claim - unclear connection"
+      }
+    ],
+    "3a": [
+      {
+        "text": "Studies have proven that us humans are much happier when we can all enjoy natures gifts.",
+        "type": "amber",
+        "comment": "Unsupported claim - needs citation or removal"
+      }
+    ],
+    "4": [
+      {
+        "text": "Nature provides us with some incredible resources. From the lush rainforests, to the gorgeous waterfalls, nature has many different gifts to offer for everyone.",
+        "type": "amber",
+        "comment": "Basic listing - could be more engaging"
+      },
+      {
+        "text": "This lowers our happiness levels and makes the world a worse place.",
+        "type": "amber",
+        "comment": "Simple statement - lacks rich voice"
+      }
+    ],
+    "5": [
+      {
+        "text": "Imagine standing in a beautiful orchard",
+        "type": "amber",
+        "comment": "Instructing reader to imagine"
+      },
+      {
+        "text": "Imagine if the trees and fruits of an orchard were to only be kept to certain people",
+        "type": "amber",
+        "comment": "Another instruction instead of using imagery"
+      }
+    ]
+  }
+}
